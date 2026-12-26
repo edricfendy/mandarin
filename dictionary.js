@@ -143,7 +143,7 @@
       p:"bà",
       t:["壩"],
       m:[
-        "Noun: a dam; a dike; an embankment",
+        "Noun: a dam, dike or embankment",
         "Regional: a plain or flat area, especially in place names in Southwest China",
         "Dialectal: a sandbar; a shoal"
       ],
