@@ -7,6 +7,7 @@ const dist = path.join(root, "dist");
 const entries = [
   ["index.html", "index.html"],
   ["style.css", "style.css"],
+  ["learning-enhancements.css", "learning-enhancements.css"],
   ["app.js", "app.js"],
   ["learn.js", "learn.js"],
   ["data", "data"],

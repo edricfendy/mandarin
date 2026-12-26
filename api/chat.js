@@ -114,6 +114,22 @@ function buildInstructions(level, inputMode, topic) {
   ].join(" ");
 }
 
+function buildSentenceCheckInstructions(level) {
+  return [
+    "You are a careful Mandarin Chinese writing assessor.",
+    "The learner's level is " + level + ".",
+    "Evaluate the learner's sentence against the requested writing prompt and required connecting expression.",
+    "Check whether the Chinese is grammatical, meaningful, natural, correctly ordered, and uses the connecting expression correctly.",
+    "Accept reasonable alternative wording and do not penalise minor typos that do not change meaning.",
+    "Return only one valid JSON object with exactly these keys: score, correct, feedback, correction, pinyin, translation.",
+    "score must be an integer from 0 to 10. Award points for grammar, natural word choice, correct connector use, sentence completeness and relevance to the prompt.",
+    "correct must be true only if the sentence is understandable, sufficiently grammatical, and uses the connector correctly.",
+    "feedback must be concise English feedback. correction must be a corrected natural simplified-Chinese sentence, or an empty string if no correction is needed. pinyin must be tone-marked Hanyu Pinyin for correction. translation must be its concise English translation.",
+    "If the learner's sentence is too short, not Chinese, or does not use the required connector, explain that clearly and award a proportionate score.",
+    "Do not include Markdown fences or any text outside the JSON object."
+  ].join(" ");
+}
+
 function resolveProvider() {
   const requested = String(process.env.AI_PROVIDER || "").toLowerCase().trim();
   if (requested && PROVIDERS[requested]) return { name: requested, config: PROVIDERS[requested] };
@@ -217,16 +233,32 @@ module.exports = async function handler(req, res) {
 
   const body = parseBody(req);
   const level = ["beginner", "intermediate", "advanced"].includes(body.level) ? body.level : "intermediate";
-  const inputMode = ["typed", "speech"].includes(body.inputMode) ? body.inputMode : "typed";
-  const topic = ["surprise", "daily", "food", "work", "travel", "friends", "shopping", "culture"].includes(body.topic) ? body.topic : "surprise";
-  const messages = sanitizeMessages(body.messages);
-  const latest = messages[messages.length - 1];
+  const mode = body.mode === "sentence-check" ? "sentence-check" : "tutor";
+  let messages;
+  let instructions;
 
-  if (!latest || latest.role !== "user" || !latest.content.trim()) {
-    return sendJson(res, 400, { error: "Send a Mandarin practice message first." });
+  if (mode === "sentence-check") {
+    const sentence = String(body.sentence || "").trim().slice(0, 800);
+    const connector = String(body.connector || "").trim().slice(0, 100);
+    const prompt = String(body.prompt || "").trim().slice(0, 500);
+    if (!sentence || !connector || !prompt) {
+      return sendJson(res, 400, { error: "A sentence, connector and writing prompt are required." });
+    }
+    messages = [{
+      role: "user",
+      content: "Required connector: " + connector + "\nWriting prompt: " + prompt + "\nLearner sentence: " + sentence
+    }];
+    instructions = buildSentenceCheckInstructions(level);
+  } else {
+    const inputMode = ["typed", "speech"].includes(body.inputMode) ? body.inputMode : "typed";
+    const topic = ["surprise", "daily", "food", "work", "travel", "friends", "shopping", "culture"].includes(body.topic) ? body.topic : "surprise";
+    messages = sanitizeMessages(body.messages);
+    const latest = messages[messages.length - 1];
+    if (!latest || latest.role !== "user" || !latest.content.trim()) {
+      return sendJson(res, 400, { error: "Send a Mandarin practice message first." });
+    }
+    instructions = buildInstructions(level, inputMode, topic);
   }
-
-  const instructions = buildInstructions(level, inputMode, topic);
   const model = providerModel(providerName, config);
   const request =
     config.mode === "responses"

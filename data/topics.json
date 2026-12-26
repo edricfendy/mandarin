@@ -1,1 +1,2628 @@
-[{"id":"food","name":"Food & Drink","icon":"🍜","words":[{"h":"米饭","p":"mǐ fàn","e":"cooked rice"},{"h":"米","p":"mǐ","e":"rice"},{"h":"面条","p":"miàn tiáo","e":"noodles"},{"h":"面包","p":"miàn bāo","e":"bread"},{"h":"鸡蛋","p":"jī dàn","e":"egg"},{"h":"牛奶","p":"niú nǎi","e":"milk"},{"h":"水","p":"shuǐ","e":"water"},{"h":"茶","p":"chá","e":"tea"},{"h":"咖啡","p":"kā fēi","e":"coffee"},{"h":"啤酒","p":"pí jiǔ","e":"beer"},{"h":"果汁","p":"guǒ zhī","e":"fruit juice"},{"h":"水果","p":"shuǐ guǒ","e":"fruit"},{"h":"苹果","p":"píng guǒ","e":"apple"},{"h":"香蕉","p":"xiāng jiāo","e":"banana"},{"h":"西瓜","p":"xī guā","e":"watermelon"},{"h":"葡萄","p":"pú tao","e":"grape"},{"h":"蔬菜","p":"shū cài","e":"vegetables"},{"h":"土豆","p":"tǔ dòu","e":"potato"},{"h":"西红柿","p":"xī hóng shì","e":"tomato"},{"h":"豆腐","p":"dòu fu","e":"tofu"},{"h":"豆","p":"dòu","e":"bean"},{"h":"肉","p":"ròu","e":"meat"},{"h":"鸡","p":"jī","e":"chicken"},{"h":"牛肉","p":"niú ròu","e":"beef"},{"h":"猪肉","p":"zhū ròu","e":"pork"},{"h":"羊肉","p":"yáng ròu","e":"mutton"},{"h":"鱼","p":"yú","e":"fish"},{"h":"汤","p":"tāng","e":"soup"},{"h":"饺子","p":"jiǎo zi","e":"dumplings"},{"h":"包子","p":"bāo zi","e":"steamed bun"},{"h":"蛋糕","p":"dàn gāo","e":"cake"},{"h":"糖","p":"táng","e":"sugar, candy"},{"h":"盐","p":"yán","e":"salt"},{"h":"油","p":"yóu","e":"oil"},{"h":"菜","p":"cài","e":"dish"},{"h":"早饭","p":"zǎo fàn","e":"breakfast"},{"h":"午饭","p":"wǔ fàn","e":"lunch"},{"h":"晚饭","p":"wǎn fàn","e":"dinner"},{"h":"饭店","p":"fàn diàn","e":"restaurant"},{"h":"菜单","p":"cài dān","e":"menu"},{"h":"筷子","p":"kuài zi","e":"chopsticks"},{"h":"碗","p":"wǎn","e":"bowl"},{"h":"杯子","p":"bēi zi","e":"cup"},{"h":"盘子","p":"pán zi","e":"plate"},{"h":"服务员","p":"fú wù yuán","e":"waiter"},{"h":"好吃","p":"hǎo chī","e":"tasty"},{"h":"饿","p":"è","e":"hungry"},{"h":"渴","p":"kě","e":"thirsty"},{"h":"甜","p":"tián","e":"sweet"},{"h":"辣","p":"là","e":"spicy"},{"h":"酸","p":"suān","e":"sour"},{"h":"苦","p":"kǔ","e":"bitter"},{"h":"咸","p":"xián","e":"salty"},{"h":"吃","p":"chī","e":"to eat"},{"h":"喝","p":"hē","e":"to drink"}]},{"id":"travel","name":"Travel & Transport","icon":"✈️","words":[{"h":"旅游","p":"lǚ yóu","e":"to travel"},{"h":"机场","p":"jī chǎng","e":"airport"},{"h":"飞机","p":"fēi jī","e":"airplane"},{"h":"火车","p":"huǒ chē","e":"train"},{"h":"火车站","p":"huǒ chē zhàn","e":"train station"},{"h":"地铁","p":"dì tiě","e":"subway"},{"h":"公共汽车","p":"gōng gòng qì chē","e":"bus"},{"h":"出租车","p":"chū zū chē","e":"taxi"},{"h":"汽车","p":"qì chē","e":"car"},{"h":"自行车","p":"zì xíng chē","e":"bicycle"},{"h":"船","p":"chuán","e":"boat"},{"h":"车站","p":"chē zhàn","e":"station, stop"},{"h":"机票","p":"jī piào","e":"plane ticket"},{"h":"票","p":"piào","e":"ticket"},{"h":"护照","p":"hù zhào","e":"passport"},{"h":"签证","p":"qiān zhèng","e":"visa"},{"h":"行李","p":"xíng li","e":"luggage"},{"h":"宾馆","p":"bīn guǎn","e":"guesthouse"},{"h":"酒店","p":"jiǔ diàn","e":"hotel"},{"h":"房间","p":"fáng jiān","e":"room"},{"h":"地图","p":"dì tú","e":"map"},{"h":"路","p":"lù","e":"road"},{"h":"街道","p":"jiē dào","e":"street"},{"h":"左边","p":"zuǒ bian","e":"left side"},{"h":"右边","p":"yòu bian","e":"right side"},{"h":"前面","p":"qián miàn","e":"front"},{"h":"后面","p":"hòu mian","e":"back"},{"h":"北方","p":"běi fāng","e":"north"},{"h":"南方","p":"nán fāng","e":"south"},{"h":"东西","p":"dōng xi","e":"things"},{"h":"起飞","p":"qǐ fēi","e":"to take off"},{"h":"降落","p":"jiàng luò","e":"to land"},{"h":"出发","p":"chū fā","e":"to set off"},{"h":"到达","p":"dào dá","e":"to arrive"},{"h":"迷路","p":"mí lù","e":"to get lost"},{"h":"远","p":"yuǎn","e":"far"},{"h":"近","p":"jìn","e":"near"},{"h":"导游","p":"dǎo yóu","e":"tour guide"},{"h":"景色","p":"jǐng sè","e":"scenery"},{"h":"海关","p":"hǎi guān","e":"customs"},{"h":"城市","p":"chéng shì","e":"city"},{"h":"国家","p":"guó jiā","e":"country"}]},{"id":"shopping","name":"Shopping & Money","icon":"🛍️","words":[{"h":"买","p":"mǎi","e":"to buy"},{"h":"卖","p":"mài","e":"to sell"},{"h":"商店","p":"shāng diàn","e":"shop"},{"h":"超市","p":"chāo shì","e":"supermarket"},{"h":"市场","p":"shì chǎng","e":"market"},{"h":"钱","p":"qián","e":"money"},{"h":"价格","p":"jià gé","e":"price"},{"h":"贵","p":"guì","e":"expensive"},{"h":"便宜","p":"pián yi","e":"cheap"},{"h":"打折","p":"dǎ zhé","e":"to discount"},{"h":"现金","p":"xiàn jīn","e":"cash"},{"h":"信用卡","p":"xìn yòng kǎ","e":"credit card"},{"h":"银行","p":"yín háng","e":"bank"},{"h":"付款","p":"fù kuǎn","e":"to pay"},{"h":"发票","p":"fā piào","e":"invoice"},{"h":"衣服","p":"yī fu","e":"clothes"},{"h":"裤子","p":"kù zi","e":"trousers"},{"h":"裙子","p":"qún zi","e":"skirt"},{"h":"衬衫","p":"chèn shān","e":"shirt"},{"h":"鞋","p":"xié","e":"shoes"},{"h":"帽子","p":"mào zi","e":"hat"},{"h":"袜子","p":"wà zi","e":"socks"},{"h":"手表","p":"shǒu biǎo","e":"wristwatch"},{"h":"礼物","p":"lǐ wù","e":"gift"},{"h":"颜色","p":"yán sè","e":"color"},{"h":"红色","p":"hóng sè","e":"red"},{"h":"白色","p":"bái sè","e":"white"},{"h":"黑色","p":"hēi sè","e":"black"},{"h":"试","p":"shì","e":"to try"},{"h":"合适","p":"hé shì","e":"suitable"},{"h":"顾客","p":"gù kè","e":"customer"}]},{"id":"home","name":"Home & Daily Life","icon":"🏠","words":[{"h":"家","p":"jiā","e":"home"},{"h":"房子","p":"fáng zi","e":"house"},{"h":"门","p":"mén","e":"door"},{"h":"窗户","p":"chuāng hu","e":"window"},{"h":"桌子","p":"zhuō zi","e":"table"},{"h":"椅子","p":"yǐ zi","e":"chair"},{"h":"床","p":"chuáng","e":"bed"},{"h":"沙发","p":"shā fā","e":"sofa"},{"h":"厨房","p":"chú fáng","e":"kitchen"},{"h":"洗手间","p":"xǐ shǒu jiān","e":"restroom"},{"h":"冰箱","p":"bīng xiāng","e":"refrigerator"},{"h":"洗衣机","p":"xǐ yī jī","e":"washing machine"},{"h":"空调","p":"kōng tiáo","e":"air conditioner"},{"h":"电视","p":"diàn shì","e":"television"},{"h":"电脑","p":"diàn nǎo","e":"computer"},{"h":"手机","p":"shǒu jī","e":"mobile phone"},{"h":"电话","p":"diàn huà","e":"telephone"},{"h":"钥匙","p":"yào shi","e":"key"},{"h":"灯","p":"dēng","e":"lamp"},{"h":"镜子","p":"jìng zi","e":"mirror"},{"h":"毛巾","p":"máo jīn","e":"towel"},{"h":"睡觉","p":"shuì jiào","e":"to sleep"},{"h":"起床","p":"qǐ chuáng","e":"to get up"},{"h":"洗澡","p":"xǐ zǎo","e":"to bathe"},{"h":"打扫","p":"dǎ sǎo","e":"to clean"},{"h":"做饭","p":"zuò fàn","e":"to cook"},{"h":"休息","p":"xiū xi","e":"to rest"},{"h":"邻居","p":"lín jū","e":"neighbor"},{"h":"干净","p":"gān jìng","e":"clean"}]},{"id":"family","name":"Family & People","icon":"👨‍👩‍👧","words":[{"h":"爸爸","p":"bà ba","e":"dad"},{"h":"妈妈","p":"mā ma","e":"mom"},{"h":"哥哥","p":"gē ge","e":"older brother"},{"h":"姐姐","p":"jiě jie","e":"older sister"},{"h":"弟弟","p":"dì di","e":"younger brother"},{"h":"妹妹","p":"mèi mei","e":"younger sister"},{"h":"爷爷","p":"yé ye","e":"grandpa"},{"h":"奶奶","p":"nǎi nai","e":"grandma"},{"h":"儿子","p":"ér zi","e":"son"},{"h":"女儿","p":"nǚ ér","e":"daughter"},{"h":"丈夫","p":"zhàng fu","e":"husband"},{"h":"妻子","p":"qī zǐ","e":"wife"},{"h":"孩子","p":"hái zi","e":"child"},{"h":"父亲","p":"fù qīn","e":"father"},{"h":"母亲","p":"mǔ qīn","e":"mother"},{"h":"叔叔","p":"shū shu","e":"uncle"},{"h":"阿姨","p":"ā yí","e":"aunt"},{"h":"朋友","p":"péng you","e":"friend"},{"h":"同学","p":"tóng xué","e":"classmate"},{"h":"同事","p":"tóng shì","e":"colleague"},{"h":"客人","p":"kè rén","e":"guest"},{"h":"先生","p":"xiān sheng","e":"Mr., sir"},{"h":"小姐","p":"xiǎo jie","e":"Miss"},{"h":"男人","p":"nán rén","e":"man"},{"h":"女人","p":"nǚ rén","e":"woman"},{"h":"结婚","p":"jié hūn","e":"to marry"},{"h":"年轻","p":"nián qīng","e":"young"}]},{"id":"work","name":"School & Work","icon":"📚","words":[{"h":"学校","p":"xué xiào","e":"school"},{"h":"大学","p":"dà xué","e":"university"},{"h":"老师","p":"lǎo shī","e":"teacher"},{"h":"学生","p":"xué sheng","e":"student"},{"h":"教室","p":"jiào shì","e":"classroom"},{"h":"书","p":"shū","e":"book"},{"h":"笔","p":"bǐ","e":"pen"},{"h":"纸","p":"zhǐ","e":"paper"},{"h":"作业","p":"zuò yè","e":"homework"},{"h":"考试","p":"kǎo shì","e":"exam"},{"h":"问题","p":"wèn tí","e":"question"},{"h":"回答","p":"huí dá","e":"to answer"},{"h":"学习","p":"xué xí","e":"to study"},{"h":"复习","p":"fù xí","e":"to review"},{"h":"汉语","p":"Hàn yǔ","e":"Chinese language"},{"h":"汉字","p":"hàn zì","e":"Chinese character"},{"h":"词典","p":"cí diǎn","e":"dictionary"},{"h":"图书馆","p":"tú shū guǎn","e":"library"},{"h":"公司","p":"gōng sī","e":"company"},{"h":"办公室","p":"bàn gōng shì","e":"office"},{"h":"工作","p":"gōng zuò","e":"work"},{"h":"经理","p":"jīng lǐ","e":"manager"},{"h":"会议","p":"huì yì","e":"meeting"},{"h":"工资","p":"gōng zī","e":"salary"},{"h":"上班","p":"shàng bān","e":"to go to work"},{"h":"下班","p":"xià bān","e":"to finish work"},{"h":"请假","p":"qǐng jià","e":"to ask for leave"},{"h":"邮件","p":"yóu jiàn","e":"email"},{"h":"忙","p":"máng","e":"busy"}]},{"id":"health","name":"Health & Body","icon":"🩺","words":[{"h":"身体","p":"shēn tǐ","e":"body"},{"h":"头","p":"tóu","e":"head"},{"h":"头发","p":"tóu fa","e":"hair"},{"h":"眼睛","p":"yǎn jing","e":"eyes"},{"h":"耳朵","p":"ěr duo","e":"ears"},{"h":"鼻子","p":"bí zi","e":"nose"},{"h":"嘴","p":"zuǐ","e":"mouth"},{"h":"牙","p":"yá","e":"tooth"},{"h":"手","p":"shǒu","e":"hand"},{"h":"脚","p":"jiǎo","e":"foot"},{"h":"腿","p":"tuǐ","e":"leg"},{"h":"肚子","p":"dù zi","e":"belly"},{"h":"心","p":"xīn","e":"heart"},{"h":"医生","p":"yī shēng","e":"doctor"},{"h":"护士","p":"hù shi","e":"nurse"},{"h":"医院","p":"yī yuàn","e":"hospital"},{"h":"药","p":"yào","e":"medicine"},{"h":"药店","p":"yào diàn","e":"pharmacy"},{"h":"感冒","p":"gǎn mào","e":"a cold"},{"h":"发烧","p":"fā shāo","e":"fever"},{"h":"咳嗽","p":"ké sou","e":"to cough"},{"h":"疼","p":"téng","e":"to hurt"},{"h":"生病","p":"shēng bìng","e":"to get sick"},{"h":"打针","p":"dǎ zhēn","e":"injection"},{"h":"健康","p":"jiàn kāng","e":"healthy"},{"h":"累","p":"lěi","e":"tired"},{"h":"锻炼","p":"duàn liàn","e":"to exercise"},{"h":"跑步","p":"pǎo bù","e":"to run"},{"h":"游泳","p":"yóu yǒng","e":"to swim"}]},{"id":"time","name":"Time & Weather","icon":"🌤️","words":[{"h":"今天","p":"jīn tiān","e":"today"},{"h":"明天","p":"míng tiān","e":"tomorrow"},{"h":"昨天","p":"zuó tiān","e":"yesterday"},{"h":"现在","p":"xiàn zài","e":"now"},{"h":"早上","p":"zǎo shang","e":"morning"},{"h":"上午","p":"shàng wǔ","e":"before noon"},{"h":"中午","p":"zhōng wǔ","e":"noon"},{"h":"下午","p":"xià wǔ","e":"afternoon"},{"h":"晚上","p":"wǎn shang","e":"evening"},{"h":"星期","p":"xīng qī","e":"week"},{"h":"月","p":"yuè","e":"month"},{"h":"年","p":"nián","e":"year"},{"h":"小时","p":"xiǎo shí","e":"hour"},{"h":"分钟","p":"fēn zhōng","e":"minute"},{"h":"周末","p":"zhōu mò","e":"weekend"},{"h":"春","p":"chūn","e":"spring"},{"h":"夏","p":"xià","e":"summer"},{"h":"秋","p":"qiū","e":"autumn"},{"h":"冬","p":"dōng","e":"winter"},{"h":"天气","p":"tiān qì","e":"weather"},{"h":"太阳","p":"tài yang","e":"sun"},{"h":"月亮","p":"yuè liang","e":"moon"},{"h":"下雨","p":"xià yǔ","e":"to rain"},{"h":"下雪","p":"xià xuě","e":"to snow"},{"h":"风","p":"fēng","e":"wind"},{"h":"云","p":"yún","e":"cloud"},{"h":"热","p":"rè","e":"hot"},{"h":"冷","p":"lěng","e":"cold"},{"h":"暖和","p":"nuǎn huo","e":"warm"},{"h":"凉快","p":"liáng kuai","e":"cool"}]},{"id":"nature","name":"Nature & Animals","icon":"🐼","words":[{"h":"山","p":"shān","e":"mountain"},{"h":"河","p":"hé","e":"river"},{"h":"湖","p":"hú","e":"lake"},{"h":"海","p":"hǎi","e":"sea"},{"h":"树","p":"shù","e":"tree"},{"h":"花","p":"huā","e":"flower"},{"h":"草","p":"cǎo","e":"grass"},{"h":"森林","p":"sēn lín","e":"forest"},{"h":"公园","p":"gōng yuán","e":"park"},{"h":"天空","p":"tiān kōng","e":"sky"},{"h":"星星","p":"xīng xing","e":"star"},{"h":"石头","p":"shí tou","e":"stone"},{"h":"木","p":"mù","e":"wood"},{"h":"火","p":"huǒ","e":"fire"},{"h":"土","p":"tǔ","e":"soil"},{"h":"动物","p":"dòng wù","e":"animal"},{"h":"狗","p":"gǒu","e":"dog"},{"h":"猫","p":"māo","e":"cat"},{"h":"马","p":"mǎ","e":"horse"},{"h":"牛","p":"niú","e":"cow"},{"h":"羊","p":"yáng","e":"sheep"},{"h":"猪","p":"zhū","e":"pig"},{"h":"鸟","p":"niǎo","e":"bird"},{"h":"熊猫","p":"xióng māo","e":"panda"},{"h":"老虎","p":"lǎo hǔ","e":"tiger"},{"h":"龙","p":"lóng","e":"dragon"},{"h":"蛇","p":"shé","e":"snake"},{"h":"兔子","p":"tù zi","e":"rabbit"},{"h":"环境","p":"huán jìng","e":"environment"}]},{"id":"feelings","name":"Feelings & Basics","icon":"💬","words":[{"h":"你好","p":"nǐ hǎo","e":"hello"},{"h":"谢谢","p":"xiè xie","e":"thank you"},{"h":"再见","p":"zài jiàn","e":"goodbye"},{"h":"对不起","p":"duì bu qǐ","e":"sorry"},{"h":"没关系","p":"méi guān xi","e":"it's all right"},{"h":"请","p":"qǐng","e":"please"},{"h":"高兴","p":"gāo xìng","e":"happy"},{"h":"快乐","p":"kuài lè","e":"joyful"},{"h":"难过","p":"nán guò","e":"sad"},{"h":"生气","p":"shēng qì","e":"angry"},{"h":"害怕","p":"hài pà","e":"afraid"},{"h":"担心","p":"dān xīn","e":"to worry"},{"h":"喜欢","p":"xǐ huan","e":"to like"},{"h":"爱","p":"ài","e":"to love"},{"h":"想","p":"xiǎng","e":"to want, to miss"},{"h":"希望","p":"xī wàng","e":"to hope"},{"h":"满意","p":"mǎn yì","e":"satisfied"},{"h":"紧张","p":"jǐn zhāng","e":"nervous"},{"h":"舒服","p":"shū fu","e":"comfortable"},{"h":"奇怪","p":"qí guài","e":"strange"},{"h":"有意思","p":"yǒu yì si","e":"interesting"},{"h":"无聊","p":"wú liáo","e":"bored"},{"h":"漂亮","p":"piào liang","e":"pretty"},{"h":"好","p":"hǎo","e":"good"},{"h":"大","p":"dà","e":"big"},{"h":"小","p":"xiǎo","e":"small"},{"h":"多","p":"duō","e":"many"},{"h":"少","p":"shǎo","e":"few"},{"h":"力","p":"lì","e":"power"}]}]
+[
+  {
+    "id": "food",
+    "name": "Food & Drink",
+    "icon": "🍜",
+    "words": [
+      {
+        "h": "米饭",
+        "p": "mǐ fàn",
+        "e": "cooked rice"
+      },
+      {
+        "h": "米",
+        "p": "mǐ",
+        "e": "rice"
+      },
+      {
+        "h": "面条",
+        "p": "miàn tiáo",
+        "e": "noodles"
+      },
+      {
+        "h": "面包",
+        "p": "miàn bāo",
+        "e": "bread"
+      },
+      {
+        "h": "鸡蛋",
+        "p": "jī dàn",
+        "e": "egg"
+      },
+      {
+        "h": "牛奶",
+        "p": "niú nǎi",
+        "e": "milk"
+      },
+      {
+        "h": "水",
+        "p": "shuǐ",
+        "e": "water"
+      },
+      {
+        "h": "茶",
+        "p": "chá",
+        "e": "tea"
+      },
+      {
+        "h": "咖啡",
+        "p": "kā fēi",
+        "e": "coffee"
+      },
+      {
+        "h": "啤酒",
+        "p": "pí jiǔ",
+        "e": "beer"
+      },
+      {
+        "h": "果汁",
+        "p": "guǒ zhī",
+        "e": "fruit juice"
+      },
+      {
+        "h": "水果",
+        "p": "shuǐ guǒ",
+        "e": "fruit"
+      },
+      {
+        "h": "苹果",
+        "p": "píng guǒ",
+        "e": "apple"
+      },
+      {
+        "h": "香蕉",
+        "p": "xiāng jiāo",
+        "e": "banana"
+      },
+      {
+        "h": "西瓜",
+        "p": "xī guā",
+        "e": "watermelon"
+      },
+      {
+        "h": "葡萄",
+        "p": "pú tao",
+        "e": "grape"
+      },
+      {
+        "h": "蔬菜",
+        "p": "shū cài",
+        "e": "vegetables"
+      },
+      {
+        "h": "土豆",
+        "p": "tǔ dòu",
+        "e": "potato"
+      },
+      {
+        "h": "西红柿",
+        "p": "xī hóng shì",
+        "e": "tomato"
+      },
+      {
+        "h": "豆腐",
+        "p": "dòu fu",
+        "e": "tofu"
+      },
+      {
+        "h": "豆",
+        "p": "dòu",
+        "e": "bean"
+      },
+      {
+        "h": "肉",
+        "p": "ròu",
+        "e": "meat"
+      },
+      {
+        "h": "鸡",
+        "p": "jī",
+        "e": "chicken"
+      },
+      {
+        "h": "牛肉",
+        "p": "niú ròu",
+        "e": "beef"
+      },
+      {
+        "h": "猪肉",
+        "p": "zhū ròu",
+        "e": "pork"
+      },
+      {
+        "h": "羊肉",
+        "p": "yáng ròu",
+        "e": "mutton"
+      },
+      {
+        "h": "鱼",
+        "p": "yú",
+        "e": "fish"
+      },
+      {
+        "h": "汤",
+        "p": "tāng",
+        "e": "soup"
+      },
+      {
+        "h": "饺子",
+        "p": "jiǎo zi",
+        "e": "dumplings"
+      },
+      {
+        "h": "包子",
+        "p": "bāo zi",
+        "e": "steamed bun"
+      },
+      {
+        "h": "蛋糕",
+        "p": "dàn gāo",
+        "e": "cake"
+      },
+      {
+        "h": "糖",
+        "p": "táng",
+        "e": "sugar, candy"
+      },
+      {
+        "h": "盐",
+        "p": "yán",
+        "e": "salt"
+      },
+      {
+        "h": "油",
+        "p": "yóu",
+        "e": "oil"
+      },
+      {
+        "h": "菜",
+        "p": "cài",
+        "e": "dish"
+      },
+      {
+        "h": "早饭",
+        "p": "zǎo fàn",
+        "e": "breakfast"
+      },
+      {
+        "h": "午饭",
+        "p": "wǔ fàn",
+        "e": "lunch"
+      },
+      {
+        "h": "晚饭",
+        "p": "wǎn fàn",
+        "e": "dinner"
+      },
+      {
+        "h": "饭店",
+        "p": "fàn diàn",
+        "e": "restaurant"
+      },
+      {
+        "h": "菜单",
+        "p": "cài dān",
+        "e": "menu"
+      },
+      {
+        "h": "筷子",
+        "p": "kuài zi",
+        "e": "chopsticks"
+      },
+      {
+        "h": "碗",
+        "p": "wǎn",
+        "e": "bowl"
+      },
+      {
+        "h": "杯子",
+        "p": "bēi zi",
+        "e": "cup"
+      },
+      {
+        "h": "盘子",
+        "p": "pán zi",
+        "e": "plate"
+      },
+      {
+        "h": "服务员",
+        "p": "fú wù yuán",
+        "e": "waiter"
+      },
+      {
+        "h": "好吃",
+        "p": "hǎo chī",
+        "e": "tasty"
+      },
+      {
+        "h": "饿",
+        "p": "è",
+        "e": "hungry"
+      },
+      {
+        "h": "渴",
+        "p": "kě",
+        "e": "thirsty"
+      },
+      {
+        "h": "甜",
+        "p": "tián",
+        "e": "sweet"
+      },
+      {
+        "h": "辣",
+        "p": "là",
+        "e": "spicy"
+      },
+      {
+        "h": "酸",
+        "p": "suān",
+        "e": "sour"
+      },
+      {
+        "h": "苦",
+        "p": "kǔ",
+        "e": "bitter"
+      },
+      {
+        "h": "咸",
+        "p": "xián",
+        "e": "salty"
+      },
+      {
+        "h": "吃",
+        "p": "chī",
+        "e": "to eat"
+      },
+      {
+        "h": "喝",
+        "p": "hē",
+        "e": "to drink"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "travel",
+    "name": "Travel & Transport",
+    "icon": "✈️",
+    "words": [
+      {
+        "h": "旅游",
+        "p": "lǚ yóu",
+        "e": "to travel"
+      },
+      {
+        "h": "机场",
+        "p": "jī chǎng",
+        "e": "airport"
+      },
+      {
+        "h": "飞机",
+        "p": "fēi jī",
+        "e": "airplane"
+      },
+      {
+        "h": "火车",
+        "p": "huǒ chē",
+        "e": "train"
+      },
+      {
+        "h": "火车站",
+        "p": "huǒ chē zhàn",
+        "e": "train station"
+      },
+      {
+        "h": "地铁",
+        "p": "dì tiě",
+        "e": "subway"
+      },
+      {
+        "h": "公共汽车",
+        "p": "gōng gòng qì chē",
+        "e": "bus"
+      },
+      {
+        "h": "出租车",
+        "p": "chū zū chē",
+        "e": "taxi"
+      },
+      {
+        "h": "汽车",
+        "p": "qì chē",
+        "e": "car"
+      },
+      {
+        "h": "自行车",
+        "p": "zì xíng chē",
+        "e": "bicycle"
+      },
+      {
+        "h": "船",
+        "p": "chuán",
+        "e": "boat"
+      },
+      {
+        "h": "车站",
+        "p": "chē zhàn",
+        "e": "station, stop"
+      },
+      {
+        "h": "机票",
+        "p": "jī piào",
+        "e": "plane ticket"
+      },
+      {
+        "h": "票",
+        "p": "piào",
+        "e": "ticket"
+      },
+      {
+        "h": "护照",
+        "p": "hù zhào",
+        "e": "passport"
+      },
+      {
+        "h": "签证",
+        "p": "qiān zhèng",
+        "e": "visa"
+      },
+      {
+        "h": "行李",
+        "p": "xíng li",
+        "e": "luggage"
+      },
+      {
+        "h": "宾馆",
+        "p": "bīn guǎn",
+        "e": "guesthouse"
+      },
+      {
+        "h": "酒店",
+        "p": "jiǔ diàn",
+        "e": "hotel"
+      },
+      {
+        "h": "房间",
+        "p": "fáng jiān",
+        "e": "room"
+      },
+      {
+        "h": "地图",
+        "p": "dì tú",
+        "e": "map"
+      },
+      {
+        "h": "路",
+        "p": "lù",
+        "e": "road"
+      },
+      {
+        "h": "街道",
+        "p": "jiē dào",
+        "e": "street"
+      },
+      {
+        "h": "左边",
+        "p": "zuǒ bian",
+        "e": "left side"
+      },
+      {
+        "h": "右边",
+        "p": "yòu bian",
+        "e": "right side"
+      },
+      {
+        "h": "前面",
+        "p": "qián miàn",
+        "e": "front"
+      },
+      {
+        "h": "后面",
+        "p": "hòu mian",
+        "e": "back"
+      },
+      {
+        "h": "北方",
+        "p": "běi fāng",
+        "e": "north"
+      },
+      {
+        "h": "南方",
+        "p": "nán fāng",
+        "e": "south"
+      },
+      {
+        "h": "东西",
+        "p": "dōng xi",
+        "e": "things"
+      },
+      {
+        "h": "起飞",
+        "p": "qǐ fēi",
+        "e": "to take off"
+      },
+      {
+        "h": "降落",
+        "p": "jiàng luò",
+        "e": "to land"
+      },
+      {
+        "h": "出发",
+        "p": "chū fā",
+        "e": "to set off"
+      },
+      {
+        "h": "到达",
+        "p": "dào dá",
+        "e": "to arrive"
+      },
+      {
+        "h": "迷路",
+        "p": "mí lù",
+        "e": "to get lost"
+      },
+      {
+        "h": "远",
+        "p": "yuǎn",
+        "e": "far"
+      },
+      {
+        "h": "近",
+        "p": "jìn",
+        "e": "near"
+      },
+      {
+        "h": "导游",
+        "p": "dǎo yóu",
+        "e": "tour guide"
+      },
+      {
+        "h": "景色",
+        "p": "jǐng sè",
+        "e": "scenery"
+      },
+      {
+        "h": "海关",
+        "p": "hǎi guān",
+        "e": "customs"
+      },
+      {
+        "h": "城市",
+        "p": "chéng shì",
+        "e": "city"
+      },
+      {
+        "h": "国家",
+        "p": "guó jiā",
+        "e": "country"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "shopping",
+    "name": "Shopping & Money",
+    "icon": "🛍️",
+    "words": [
+      {
+        "h": "买",
+        "p": "mǎi",
+        "e": "to buy"
+      },
+      {
+        "h": "卖",
+        "p": "mài",
+        "e": "to sell"
+      },
+      {
+        "h": "商店",
+        "p": "shāng diàn",
+        "e": "shop"
+      },
+      {
+        "h": "超市",
+        "p": "chāo shì",
+        "e": "supermarket"
+      },
+      {
+        "h": "市场",
+        "p": "shì chǎng",
+        "e": "market"
+      },
+      {
+        "h": "钱",
+        "p": "qián",
+        "e": "money"
+      },
+      {
+        "h": "价格",
+        "p": "jià gé",
+        "e": "price"
+      },
+      {
+        "h": "贵",
+        "p": "guì",
+        "e": "expensive"
+      },
+      {
+        "h": "便宜",
+        "p": "pián yi",
+        "e": "cheap"
+      },
+      {
+        "h": "打折",
+        "p": "dǎ zhé",
+        "e": "to discount"
+      },
+      {
+        "h": "现金",
+        "p": "xiàn jīn",
+        "e": "cash"
+      },
+      {
+        "h": "信用卡",
+        "p": "xìn yòng kǎ",
+        "e": "credit card"
+      },
+      {
+        "h": "银行",
+        "p": "yín háng",
+        "e": "bank"
+      },
+      {
+        "h": "付款",
+        "p": "fù kuǎn",
+        "e": "to pay"
+      },
+      {
+        "h": "发票",
+        "p": "fā piào",
+        "e": "invoice"
+      },
+      {
+        "h": "衣服",
+        "p": "yī fu",
+        "e": "clothes"
+      },
+      {
+        "h": "裤子",
+        "p": "kù zi",
+        "e": "trousers"
+      },
+      {
+        "h": "裙子",
+        "p": "qún zi",
+        "e": "skirt"
+      },
+      {
+        "h": "衬衫",
+        "p": "chèn shān",
+        "e": "shirt"
+      },
+      {
+        "h": "鞋",
+        "p": "xié",
+        "e": "shoes"
+      },
+      {
+        "h": "帽子",
+        "p": "mào zi",
+        "e": "hat"
+      },
+      {
+        "h": "袜子",
+        "p": "wà zi",
+        "e": "socks"
+      },
+      {
+        "h": "手表",
+        "p": "shǒu biǎo",
+        "e": "wristwatch"
+      },
+      {
+        "h": "礼物",
+        "p": "lǐ wù",
+        "e": "gift"
+      },
+      {
+        "h": "颜色",
+        "p": "yán sè",
+        "e": "color"
+      },
+      {
+        "h": "红色",
+        "p": "hóng sè",
+        "e": "red"
+      },
+      {
+        "h": "白色",
+        "p": "bái sè",
+        "e": "white"
+      },
+      {
+        "h": "黑色",
+        "p": "hēi sè",
+        "e": "black"
+      },
+      {
+        "h": "试",
+        "p": "shì",
+        "e": "to try"
+      },
+      {
+        "h": "合适",
+        "p": "hé shì",
+        "e": "suitable"
+      },
+      {
+        "h": "顾客",
+        "p": "gù kè",
+        "e": "customer"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "home",
+    "name": "Home & Daily Life",
+    "icon": "🏠",
+    "words": [
+      {
+        "h": "家",
+        "p": "jiā",
+        "e": "home"
+      },
+      {
+        "h": "房子",
+        "p": "fáng zi",
+        "e": "house"
+      },
+      {
+        "h": "门",
+        "p": "mén",
+        "e": "door"
+      },
+      {
+        "h": "窗户",
+        "p": "chuāng hu",
+        "e": "window"
+      },
+      {
+        "h": "桌子",
+        "p": "zhuō zi",
+        "e": "table"
+      },
+      {
+        "h": "椅子",
+        "p": "yǐ zi",
+        "e": "chair"
+      },
+      {
+        "h": "床",
+        "p": "chuáng",
+        "e": "bed"
+      },
+      {
+        "h": "沙发",
+        "p": "shā fā",
+        "e": "sofa"
+      },
+      {
+        "h": "厨房",
+        "p": "chú fáng",
+        "e": "kitchen"
+      },
+      {
+        "h": "洗手间",
+        "p": "xǐ shǒu jiān",
+        "e": "restroom"
+      },
+      {
+        "h": "冰箱",
+        "p": "bīng xiāng",
+        "e": "refrigerator"
+      },
+      {
+        "h": "洗衣机",
+        "p": "xǐ yī jī",
+        "e": "washing machine"
+      },
+      {
+        "h": "空调",
+        "p": "kōng tiáo",
+        "e": "air conditioner"
+      },
+      {
+        "h": "电视",
+        "p": "diàn shì",
+        "e": "television"
+      },
+      {
+        "h": "电脑",
+        "p": "diàn nǎo",
+        "e": "computer"
+      },
+      {
+        "h": "手机",
+        "p": "shǒu jī",
+        "e": "mobile phone"
+      },
+      {
+        "h": "电话",
+        "p": "diàn huà",
+        "e": "telephone"
+      },
+      {
+        "h": "钥匙",
+        "p": "yào shi",
+        "e": "key"
+      },
+      {
+        "h": "灯",
+        "p": "dēng",
+        "e": "lamp"
+      },
+      {
+        "h": "镜子",
+        "p": "jìng zi",
+        "e": "mirror"
+      },
+      {
+        "h": "毛巾",
+        "p": "máo jīn",
+        "e": "towel"
+      },
+      {
+        "h": "睡觉",
+        "p": "shuì jiào",
+        "e": "to sleep"
+      },
+      {
+        "h": "起床",
+        "p": "qǐ chuáng",
+        "e": "to get up"
+      },
+      {
+        "h": "洗澡",
+        "p": "xǐ zǎo",
+        "e": "to bathe"
+      },
+      {
+        "h": "打扫",
+        "p": "dǎ sǎo",
+        "e": "to clean"
+      },
+      {
+        "h": "做饭",
+        "p": "zuò fàn",
+        "e": "to cook"
+      },
+      {
+        "h": "休息",
+        "p": "xiū xi",
+        "e": "to rest"
+      },
+      {
+        "h": "邻居",
+        "p": "lín jū",
+        "e": "neighbor"
+      },
+      {
+        "h": "干净",
+        "p": "gān jìng",
+        "e": "clean"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "family",
+    "name": "Family & People",
+    "icon": "👨‍👩‍👧",
+    "words": [
+      {
+        "h": "爸爸",
+        "p": "bà ba",
+        "e": "dad"
+      },
+      {
+        "h": "妈妈",
+        "p": "mā ma",
+        "e": "mom"
+      },
+      {
+        "h": "哥哥",
+        "p": "gē ge",
+        "e": "older brother"
+      },
+      {
+        "h": "姐姐",
+        "p": "jiě jie",
+        "e": "older sister"
+      },
+      {
+        "h": "弟弟",
+        "p": "dì di",
+        "e": "younger brother"
+      },
+      {
+        "h": "妹妹",
+        "p": "mèi mei",
+        "e": "younger sister"
+      },
+      {
+        "h": "爷爷",
+        "p": "yé ye",
+        "e": "grandpa"
+      },
+      {
+        "h": "奶奶",
+        "p": "nǎi nai",
+        "e": "grandma"
+      },
+      {
+        "h": "儿子",
+        "p": "ér zi",
+        "e": "son"
+      },
+      {
+        "h": "女儿",
+        "p": "nǚ ér",
+        "e": "daughter"
+      },
+      {
+        "h": "丈夫",
+        "p": "zhàng fu",
+        "e": "husband"
+      },
+      {
+        "h": "妻子",
+        "p": "qī zǐ",
+        "e": "wife"
+      },
+      {
+        "h": "孩子",
+        "p": "hái zi",
+        "e": "child"
+      },
+      {
+        "h": "父亲",
+        "p": "fù qīn",
+        "e": "father"
+      },
+      {
+        "h": "母亲",
+        "p": "mǔ qīn",
+        "e": "mother"
+      },
+      {
+        "h": "叔叔",
+        "p": "shū shu",
+        "e": "uncle"
+      },
+      {
+        "h": "阿姨",
+        "p": "ā yí",
+        "e": "aunt"
+      },
+      {
+        "h": "朋友",
+        "p": "péng you",
+        "e": "friend"
+      },
+      {
+        "h": "同学",
+        "p": "tóng xué",
+        "e": "classmate"
+      },
+      {
+        "h": "同事",
+        "p": "tóng shì",
+        "e": "colleague"
+      },
+      {
+        "h": "客人",
+        "p": "kè rén",
+        "e": "guest"
+      },
+      {
+        "h": "先生",
+        "p": "xiān sheng",
+        "e": "Mr., sir"
+      },
+      {
+        "h": "小姐",
+        "p": "xiǎo jie",
+        "e": "Miss"
+      },
+      {
+        "h": "男人",
+        "p": "nán rén",
+        "e": "man"
+      },
+      {
+        "h": "女人",
+        "p": "nǚ rén",
+        "e": "woman"
+      },
+      {
+        "h": "结婚",
+        "p": "jié hūn",
+        "e": "to marry"
+      },
+      {
+        "h": "年轻",
+        "p": "nián qīng",
+        "e": "young"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "work",
+    "name": "School & Work",
+    "icon": "📚",
+    "words": [
+      {
+        "h": "学校",
+        "p": "xué xiào",
+        "e": "school"
+      },
+      {
+        "h": "大学",
+        "p": "dà xué",
+        "e": "university"
+      },
+      {
+        "h": "老师",
+        "p": "lǎo shī",
+        "e": "teacher"
+      },
+      {
+        "h": "学生",
+        "p": "xué sheng",
+        "e": "student"
+      },
+      {
+        "h": "教室",
+        "p": "jiào shì",
+        "e": "classroom"
+      },
+      {
+        "h": "书",
+        "p": "shū",
+        "e": "book"
+      },
+      {
+        "h": "笔",
+        "p": "bǐ",
+        "e": "pen"
+      },
+      {
+        "h": "纸",
+        "p": "zhǐ",
+        "e": "paper"
+      },
+      {
+        "h": "作业",
+        "p": "zuò yè",
+        "e": "homework"
+      },
+      {
+        "h": "考试",
+        "p": "kǎo shì",
+        "e": "exam"
+      },
+      {
+        "h": "问题",
+        "p": "wèn tí",
+        "e": "question"
+      },
+      {
+        "h": "回答",
+        "p": "huí dá",
+        "e": "to answer"
+      },
+      {
+        "h": "学习",
+        "p": "xué xí",
+        "e": "to study"
+      },
+      {
+        "h": "复习",
+        "p": "fù xí",
+        "e": "to review"
+      },
+      {
+        "h": "汉语",
+        "p": "Hàn yǔ",
+        "e": "Chinese language"
+      },
+      {
+        "h": "汉字",
+        "p": "hàn zì",
+        "e": "Chinese character"
+      },
+      {
+        "h": "词典",
+        "p": "cí diǎn",
+        "e": "dictionary"
+      },
+      {
+        "h": "图书馆",
+        "p": "tú shū guǎn",
+        "e": "library"
+      },
+      {
+        "h": "公司",
+        "p": "gōng sī",
+        "e": "company"
+      },
+      {
+        "h": "办公室",
+        "p": "bàn gōng shì",
+        "e": "office"
+      },
+      {
+        "h": "工作",
+        "p": "gōng zuò",
+        "e": "work"
+      },
+      {
+        "h": "经理",
+        "p": "jīng lǐ",
+        "e": "manager"
+      },
+      {
+        "h": "会议",
+        "p": "huì yì",
+        "e": "meeting"
+      },
+      {
+        "h": "工资",
+        "p": "gōng zī",
+        "e": "salary"
+      },
+      {
+        "h": "上班",
+        "p": "shàng bān",
+        "e": "to go to work"
+      },
+      {
+        "h": "下班",
+        "p": "xià bān",
+        "e": "to finish work"
+      },
+      {
+        "h": "请假",
+        "p": "qǐng jià",
+        "e": "to ask for leave"
+      },
+      {
+        "h": "邮件",
+        "p": "yóu jiàn",
+        "e": "email"
+      },
+      {
+        "h": "忙",
+        "p": "máng",
+        "e": "busy"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "health",
+    "name": "Health & Body",
+    "icon": "🩺",
+    "words": [
+      {
+        "h": "身体",
+        "p": "shēn tǐ",
+        "e": "body"
+      },
+      {
+        "h": "头",
+        "p": "tóu",
+        "e": "head"
+      },
+      {
+        "h": "头发",
+        "p": "tóu fa",
+        "e": "hair"
+      },
+      {
+        "h": "眼睛",
+        "p": "yǎn jing",
+        "e": "eyes"
+      },
+      {
+        "h": "耳朵",
+        "p": "ěr duo",
+        "e": "ears"
+      },
+      {
+        "h": "鼻子",
+        "p": "bí zi",
+        "e": "nose"
+      },
+      {
+        "h": "嘴",
+        "p": "zuǐ",
+        "e": "mouth"
+      },
+      {
+        "h": "牙",
+        "p": "yá",
+        "e": "tooth"
+      },
+      {
+        "h": "手",
+        "p": "shǒu",
+        "e": "hand"
+      },
+      {
+        "h": "脚",
+        "p": "jiǎo",
+        "e": "foot"
+      },
+      {
+        "h": "腿",
+        "p": "tuǐ",
+        "e": "leg"
+      },
+      {
+        "h": "肚子",
+        "p": "dù zi",
+        "e": "belly"
+      },
+      {
+        "h": "心",
+        "p": "xīn",
+        "e": "heart"
+      },
+      {
+        "h": "医生",
+        "p": "yī shēng",
+        "e": "doctor"
+      },
+      {
+        "h": "护士",
+        "p": "hù shi",
+        "e": "nurse"
+      },
+      {
+        "h": "医院",
+        "p": "yī yuàn",
+        "e": "hospital"
+      },
+      {
+        "h": "药",
+        "p": "yào",
+        "e": "medicine"
+      },
+      {
+        "h": "药店",
+        "p": "yào diàn",
+        "e": "pharmacy"
+      },
+      {
+        "h": "感冒",
+        "p": "gǎn mào",
+        "e": "a cold"
+      },
+      {
+        "h": "发烧",
+        "p": "fā shāo",
+        "e": "fever"
+      },
+      {
+        "h": "咳嗽",
+        "p": "ké sou",
+        "e": "to cough"
+      },
+      {
+        "h": "疼",
+        "p": "téng",
+        "e": "to hurt"
+      },
+      {
+        "h": "生病",
+        "p": "shēng bìng",
+        "e": "to get sick"
+      },
+      {
+        "h": "打针",
+        "p": "dǎ zhēn",
+        "e": "injection"
+      },
+      {
+        "h": "健康",
+        "p": "jiàn kāng",
+        "e": "healthy"
+      },
+      {
+        "h": "累",
+        "p": "lěi",
+        "e": "tired"
+      },
+      {
+        "h": "锻炼",
+        "p": "duàn liàn",
+        "e": "to exercise"
+      },
+      {
+        "h": "跑步",
+        "p": "pǎo bù",
+        "e": "to run"
+      },
+      {
+        "h": "游泳",
+        "p": "yóu yǒng",
+        "e": "to swim"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "time",
+    "name": "Time & Weather",
+    "icon": "🌤️",
+    "words": [
+      {
+        "h": "今天",
+        "p": "jīn tiān",
+        "e": "today"
+      },
+      {
+        "h": "明天",
+        "p": "míng tiān",
+        "e": "tomorrow"
+      },
+      {
+        "h": "昨天",
+        "p": "zuó tiān",
+        "e": "yesterday"
+      },
+      {
+        "h": "现在",
+        "p": "xiàn zài",
+        "e": "now"
+      },
+      {
+        "h": "早上",
+        "p": "zǎo shang",
+        "e": "morning"
+      },
+      {
+        "h": "上午",
+        "p": "shàng wǔ",
+        "e": "before noon"
+      },
+      {
+        "h": "中午",
+        "p": "zhōng wǔ",
+        "e": "noon"
+      },
+      {
+        "h": "下午",
+        "p": "xià wǔ",
+        "e": "afternoon"
+      },
+      {
+        "h": "晚上",
+        "p": "wǎn shang",
+        "e": "evening"
+      },
+      {
+        "h": "星期",
+        "p": "xīng qī",
+        "e": "week"
+      },
+      {
+        "h": "月",
+        "p": "yuè",
+        "e": "month"
+      },
+      {
+        "h": "年",
+        "p": "nián",
+        "e": "year"
+      },
+      {
+        "h": "小时",
+        "p": "xiǎo shí",
+        "e": "hour"
+      },
+      {
+        "h": "分钟",
+        "p": "fēn zhōng",
+        "e": "minute"
+      },
+      {
+        "h": "周末",
+        "p": "zhōu mò",
+        "e": "weekend"
+      },
+      {
+        "h": "春",
+        "p": "chūn",
+        "e": "spring"
+      },
+      {
+        "h": "夏",
+        "p": "xià",
+        "e": "summer"
+      },
+      {
+        "h": "秋",
+        "p": "qiū",
+        "e": "autumn"
+      },
+      {
+        "h": "冬",
+        "p": "dōng",
+        "e": "winter"
+      },
+      {
+        "h": "天气",
+        "p": "tiān qì",
+        "e": "weather"
+      },
+      {
+        "h": "太阳",
+        "p": "tài yang",
+        "e": "sun"
+      },
+      {
+        "h": "月亮",
+        "p": "yuè liang",
+        "e": "moon"
+      },
+      {
+        "h": "下雨",
+        "p": "xià yǔ",
+        "e": "to rain"
+      },
+      {
+        "h": "下雪",
+        "p": "xià xuě",
+        "e": "to snow"
+      },
+      {
+        "h": "风",
+        "p": "fēng",
+        "e": "wind"
+      },
+      {
+        "h": "云",
+        "p": "yún",
+        "e": "cloud"
+      },
+      {
+        "h": "热",
+        "p": "rè",
+        "e": "hot"
+      },
+      {
+        "h": "冷",
+        "p": "lěng",
+        "e": "cold"
+      },
+      {
+        "h": "暖和",
+        "p": "nuǎn huo",
+        "e": "warm"
+      },
+      {
+        "h": "凉快",
+        "p": "liáng kuai",
+        "e": "cool"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "nature",
+    "name": "Nature & Animals",
+    "icon": "🐼",
+    "words": [
+      {
+        "h": "山",
+        "p": "shān",
+        "e": "mountain"
+      },
+      {
+        "h": "河",
+        "p": "hé",
+        "e": "river"
+      },
+      {
+        "h": "湖",
+        "p": "hú",
+        "e": "lake"
+      },
+      {
+        "h": "海",
+        "p": "hǎi",
+        "e": "sea"
+      },
+      {
+        "h": "树",
+        "p": "shù",
+        "e": "tree"
+      },
+      {
+        "h": "花",
+        "p": "huā",
+        "e": "flower"
+      },
+      {
+        "h": "草",
+        "p": "cǎo",
+        "e": "grass"
+      },
+      {
+        "h": "森林",
+        "p": "sēn lín",
+        "e": "forest"
+      },
+      {
+        "h": "公园",
+        "p": "gōng yuán",
+        "e": "park"
+      },
+      {
+        "h": "天空",
+        "p": "tiān kōng",
+        "e": "sky"
+      },
+      {
+        "h": "星星",
+        "p": "xīng xing",
+        "e": "star"
+      },
+      {
+        "h": "石头",
+        "p": "shí tou",
+        "e": "stone"
+      },
+      {
+        "h": "木",
+        "p": "mù",
+        "e": "wood"
+      },
+      {
+        "h": "火",
+        "p": "huǒ",
+        "e": "fire"
+      },
+      {
+        "h": "土",
+        "p": "tǔ",
+        "e": "soil"
+      },
+      {
+        "h": "动物",
+        "p": "dòng wù",
+        "e": "animal"
+      },
+      {
+        "h": "狗",
+        "p": "gǒu",
+        "e": "dog"
+      },
+      {
+        "h": "猫",
+        "p": "māo",
+        "e": "cat"
+      },
+      {
+        "h": "马",
+        "p": "mǎ",
+        "e": "horse"
+      },
+      {
+        "h": "牛",
+        "p": "niú",
+        "e": "cow"
+      },
+      {
+        "h": "羊",
+        "p": "yáng",
+        "e": "sheep"
+      },
+      {
+        "h": "猪",
+        "p": "zhū",
+        "e": "pig"
+      },
+      {
+        "h": "鸟",
+        "p": "niǎo",
+        "e": "bird"
+      },
+      {
+        "h": "熊猫",
+        "p": "xióng māo",
+        "e": "panda"
+      },
+      {
+        "h": "老虎",
+        "p": "lǎo hǔ",
+        "e": "tiger"
+      },
+      {
+        "h": "龙",
+        "p": "lóng",
+        "e": "dragon"
+      },
+      {
+        "h": "蛇",
+        "p": "shé",
+        "e": "snake"
+      },
+      {
+        "h": "兔子",
+        "p": "tù zi",
+        "e": "rabbit"
+      },
+      {
+        "h": "环境",
+        "p": "huán jìng",
+        "e": "environment"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "feelings",
+    "name": "Feelings & Basics",
+    "icon": "💬",
+    "words": [
+      {
+        "h": "你好",
+        "p": "nǐ hǎo",
+        "e": "hello"
+      },
+      {
+        "h": "谢谢",
+        "p": "xiè xie",
+        "e": "thank you"
+      },
+      {
+        "h": "再见",
+        "p": "zài jiàn",
+        "e": "goodbye"
+      },
+      {
+        "h": "对不起",
+        "p": "duì bu qǐ",
+        "e": "sorry"
+      },
+      {
+        "h": "没关系",
+        "p": "méi guān xi",
+        "e": "it's all right"
+      },
+      {
+        "h": "请",
+        "p": "qǐng",
+        "e": "please"
+      },
+      {
+        "h": "高兴",
+        "p": "gāo xìng",
+        "e": "happy"
+      },
+      {
+        "h": "快乐",
+        "p": "kuài lè",
+        "e": "joyful"
+      },
+      {
+        "h": "难过",
+        "p": "nán guò",
+        "e": "sad"
+      },
+      {
+        "h": "生气",
+        "p": "shēng qì",
+        "e": "angry"
+      },
+      {
+        "h": "害怕",
+        "p": "hài pà",
+        "e": "afraid"
+      },
+      {
+        "h": "担心",
+        "p": "dān xīn",
+        "e": "to worry"
+      },
+      {
+        "h": "喜欢",
+        "p": "xǐ huan",
+        "e": "to like"
+      },
+      {
+        "h": "爱",
+        "p": "ài",
+        "e": "to love"
+      },
+      {
+        "h": "想",
+        "p": "xiǎng",
+        "e": "to want, to miss"
+      },
+      {
+        "h": "希望",
+        "p": "xī wàng",
+        "e": "to hope"
+      },
+      {
+        "h": "满意",
+        "p": "mǎn yì",
+        "e": "satisfied"
+      },
+      {
+        "h": "紧张",
+        "p": "jǐn zhāng",
+        "e": "nervous"
+      },
+      {
+        "h": "舒服",
+        "p": "shū fu",
+        "e": "comfortable"
+      },
+      {
+        "h": "奇怪",
+        "p": "qí guài",
+        "e": "strange"
+      },
+      {
+        "h": "有意思",
+        "p": "yǒu yì si",
+        "e": "interesting"
+      },
+      {
+        "h": "无聊",
+        "p": "wú liáo",
+        "e": "bored"
+      },
+      {
+        "h": "漂亮",
+        "p": "piào liang",
+        "e": "pretty"
+      },
+      {
+        "h": "好",
+        "p": "hǎo",
+        "e": "good"
+      },
+      {
+        "h": "大",
+        "p": "dà",
+        "e": "big"
+      },
+      {
+        "h": "小",
+        "p": "xiǎo",
+        "e": "small"
+      },
+      {
+        "h": "多",
+        "p": "duō",
+        "e": "many"
+      },
+      {
+        "h": "少",
+        "p": "shǎo",
+        "e": "few"
+      },
+      {
+        "h": "力",
+        "p": "lì",
+        "e": "power"
+      }
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "music",
+    "name": "Music & Performance",
+    "icon": "🎧",
+    "difficulty": "Intermediate",
+    "words": [
+      {
+        "h": "乐器",
+        "p": "yuè qì",
+        "e": "musical instrument"
+      },
+      {
+        "h": "旋律",
+        "p": "xuán lǜ",
+        "e": "melody"
+      },
+      {
+        "h": "歌词",
+        "p": "gē cí",
+        "e": "song lyric; lyrics"
+      },
+      {
+        "h": "演奏",
+        "p": "yǎn zòu",
+        "e": "to perform on a musical instrument"
+      },
+      {
+        "h": "音乐会",
+        "p": "yīn yuè huì",
+        "e": "concert"
+      },
+      {
+        "h": "钢琴",
+        "p": "gāng qín",
+        "e": "piano"
+      },
+      {
+        "h": "吉他",
+        "p": "jí tā",
+        "e": "guitar (loanword)"
+      },
+      {
+        "h": "小提琴",
+        "p": "xiǎo tí qín",
+        "e": "fiddle; violin"
+      },
+      {
+        "h": "录音",
+        "p": "lù yīn",
+        "e": "to record (sound); sound recording"
+      },
+      {
+        "h": "排练",
+        "p": "pái liàn",
+        "e": "to rehearse; rehearsal"
+      },
+      {
+        "h": "音响",
+        "p": "yīn xiǎng",
+        "e": "sound; acoustics; audio; hi-fi system; stereo sound system; abbr. for 组合音响"
+      },
+      {
+        "h": "音量",
+        "p": "yīn liàng",
+        "e": "loudness; volume"
+      },
+      {
+        "h": "歌剧",
+        "p": "gē jù",
+        "e": "Western opera"
+      },
+      {
+        "h": "合唱",
+        "p": "hé chàng",
+        "e": "chorus; to chorus"
+      },
+      {
+        "h": "乐谱",
+        "p": "yuè pǔ",
+        "e": "a musical score; sheet music"
+      },
+      {
+        "h": "伴奏",
+        "p": "bàn zòu",
+        "e": "to accompany (musically)"
+      },
+      {
+        "h": "录制",
+        "p": "lù zhì",
+        "e": "to record (video or audio)"
+      },
+      {
+        "h": "摇滚",
+        "p": "yáo gǔn",
+        "e": "rock 'n' roll (music); to rock; to fall off"
+      },
+      {
+        "h": "乐队",
+        "p": "yuè duì",
+        "e": "band; pop group"
+      },
+      {
+        "h": "节奏",
+        "p": "jié zòu",
+        "e": "rhythm; tempo; musical pulse; cadence; beat"
+      },
+      {
+        "h": "演唱",
+        "p": "yǎn chàng",
+        "e": "sung performance; to sing for an audience"
+      },
+      {
+        "h": "歌手",
+        "p": "gē shǒu",
+        "e": "singer"
+      },
+      {
+        "h": "欣赏",
+        "p": "xīn shǎng",
+        "e": "to appreciate; to enjoy; to admire"
+      },
+      {
+        "h": "舞台",
+        "p": "wǔ tái",
+        "e": "(lit. and fig.) stage; arena"
+      },
+      {
+        "h": "专辑",
+        "p": "zhuān jí",
+        "e": "album; record (music); special collection of printed or broadcast material"
+      },
+      {
+        "h": "表演",
+        "p": "biǎo yǎn",
+        "e": "play; show; performance; exhibition; to perform; to act; to demonstrate"
+      }
+    ]
+  },
+  {
+    "id": "travel-plus",
+    "name": "Travel & Local Culture",
+    "icon": "🧭",
+    "difficulty": "Intermediate",
+    "words": [
+      {
+        "h": "旅程",
+        "p": "lǚ chéng",
+        "e": "journey; trip"
+      },
+      {
+        "h": "目的地",
+        "p": "mù dì dì",
+        "e": "destination (location)"
+      },
+      {
+        "h": "行程",
+        "p": "xíng chéng",
+        "e": "journey; course of a journey; distance traveled; trajectory; itinerary; route; course (of history); stroke (of a piston); (Tw) (computing) process"
+      },
+      {
+        "h": "景点",
+        "p": "jǐng diǎn",
+        "e": "tourist attraction; scenic spot"
+      },
+      {
+        "h": "住宿",
+        "p": "zhù sù",
+        "e": "to stay at; lodging; accommodation"
+      },
+      {
+        "h": "预订",
+        "p": "yù dìng",
+        "e": "to place an order; to book ahead"
+      },
+      {
+        "h": "延误",
+        "p": "yán wu",
+        "e": "to delay; to be held up; to miss (an opportunity); delay; holdup"
+      },
+      {
+        "h": "转机",
+        "p": "zhuǎn jī",
+        "e": "(to take) a turn for the better; to change planes"
+      },
+      {
+        "h": "入境",
+        "p": "rù jìng",
+        "e": "to enter a country"
+      },
+      {
+        "h": "出境",
+        "p": "chū jìng",
+        "e": "to leave a country or region; outbound (tourism)"
+      },
+      {
+        "h": "海关",
+        "p": "hǎi guān",
+        "e": "customs (i.e. border crossing inspection)"
+      },
+      {
+        "h": "习俗",
+        "p": "xí sú",
+        "e": "custom; tradition; local tradition; convention"
+      },
+      {
+        "h": "旅行社",
+        "p": "lǚ xíng shè",
+        "e": "travel agency"
+      },
+      {
+        "h": "偏远",
+        "p": "piān yuǎn",
+        "e": "remote; far from civilization"
+      },
+      {
+        "h": "航班",
+        "p": "háng bān",
+        "e": "(scheduled) flight; (scheduled) sailing"
+      },
+      {
+        "h": "行李",
+        "p": "xíng li",
+        "e": "luggage"
+      },
+      {
+        "h": "导游",
+        "p": "dǎo yóu",
+        "e": "tour guide; guidebook; to conduct a tour"
+      },
+      {
+        "h": "登机",
+        "p": "dēng jī",
+        "e": "to board a plane"
+      },
+      {
+        "h": "登机牌",
+        "p": "dēng jī pái",
+        "e": "boarding pass"
+      },
+      {
+        "h": "海拔",
+        "p": "hǎi bá",
+        "e": "height above sea level; elevation"
+      },
+      {
+        "h": "旅馆",
+        "p": "lǚ guǎn",
+        "e": "hotel"
+      },
+      {
+        "h": "风味",
+        "p": "fēng wèi",
+        "e": "distinctive flavor; distinctive style"
+      },
+      {
+        "h": "纪念",
+        "p": "jì niàn",
+        "e": "to commemorate; to honor the memory of; memento; keepsake; souvenir"
+      },
+      {
+        "h": "景色",
+        "p": "jǐng sè",
+        "e": "scenery; scene; landscape; view"
+      }
+    ]
+  },
+  {
+    "id": "technology",
+    "name": "Technology & Digital Life",
+    "icon": "💻",
+    "difficulty": "Advanced",
+    "words": [
+      {
+        "h": "隐私",
+        "p": "yǐn sī",
+        "e": "secrets; private business; privacy"
+      },
+      {
+        "h": "账号",
+        "p": "zhàng hào",
+        "e": "account; username"
+      },
+      {
+        "h": "人工智能",
+        "p": "rén gōng zhì néng",
+        "e": "artificial intelligence (AI)"
+      },
+      {
+        "h": "效率",
+        "p": "xiào lǜ",
+        "e": "efficiency"
+      },
+      {
+        "h": "故障",
+        "p": "gù zhàng",
+        "e": "malfunction; breakdown; defect; shortcoming; fault; failure; impediment; error; bug (in software)"
+      },
+      {
+        "h": "更新",
+        "p": "gēng xīn",
+        "e": "to replace the old with new; to renew; to renovate; to upgrade; to update; to regenerate"
+      },
+      {
+        "h": "创新",
+        "p": "chuàng xīn",
+        "e": "to bring forth new ideas; to blaze new trails; innovation"
+      },
+      {
+        "h": "漏洞",
+        "p": "lòu dòng",
+        "e": "leak; hole; gap; loophole"
+      },
+      {
+        "h": "黑客",
+        "p": "hēi kè",
+        "e": "hacker (computing) (loanword)"
+      },
+      {
+        "h": "充电",
+        "p": "chōng diàn",
+        "e": "to recharge (a battery); (fig.) to recharge one's batteries (through leisure); to update one's skills and knowledge"
+      },
+      {
+        "h": "屏幕",
+        "p": "píng mù",
+        "e": "screen (TV, computer or movie)"
+      },
+      {
+        "h": "电池",
+        "p": "diàn chí",
+        "e": "battery"
+      },
+      {
+        "h": "用户",
+        "p": "yòng hù",
+        "e": "user; consumer; subscriber; customer"
+      },
+      {
+        "h": "程序",
+        "p": "chéng xù",
+        "e": "procedures; sequence; order; computer program"
+      },
+      {
+        "h": "系统",
+        "p": "xì tǒng",
+        "e": "system"
+      },
+      {
+        "h": "软件",
+        "p": "ruǎn jiàn",
+        "e": "(computer) software"
+      },
+      {
+        "h": "平台",
+        "p": "píng tái",
+        "e": "platform; terrace; flat-roofed building"
+      },
+      {
+        "h": "密码",
+        "p": "mì mǎ",
+        "e": "cipher; secret code; password; PIN"
+      },
+      {
+        "h": "下载",
+        "p": "xià zǎi",
+        "e": "to download; also pr. [xià zài]"
+      },
+      {
+        "h": "维修",
+        "p": "wéi xiū",
+        "e": "maintenance (of equipment); to protect and maintain"
+      },
+      {
+        "h": "设备",
+        "p": "shè bèi",
+        "e": "equipment; facilities; installations"
+      },
+      {
+        "h": "网络",
+        "p": "Wǎng luò",
+        "e": "Internet"
+      },
+      {
+        "h": "技术",
+        "p": "jì shù",
+        "e": "technology; technique; skill"
+      },
+      {
+        "h": "数据",
+        "p": "shù jù",
+        "e": "data"
+      },
+      {
+        "h": "直播",
+        "p": "zhí bō",
+        "e": "(TV, radio) to broadcast live; live broadcast; (Internet) to livestream; (agriculture) direct seeding"
+      }
+    ]
+  },
+  {
+    "id": "film",
+    "name": "Movies & Storytelling",
+    "icon": "🎬",
+    "difficulty": "Advanced",
+    "words": [
+      {
+        "h": "纪录片",
+        "p": "jì lù piàn",
+        "e": "newsreel; documentary (film or TV program)"
+      },
+      {
+        "h": "票房",
+        "p": "piào fáng",
+        "e": "box office"
+      },
+      {
+        "h": "剧情",
+        "p": "jù qíng",
+        "e": "story line; plot; drama (genre)"
+      },
+      {
+        "h": "情节",
+        "p": "qíng jié",
+        "e": "circumstances; plot; storyline"
+      },
+      {
+        "h": "导演",
+        "p": "dǎo yǎn",
+        "e": "to direct; director (film etc)"
+      },
+      {
+        "h": "演员",
+        "p": "yǎn yuán",
+        "e": "actor or actress; performer"
+      },
+      {
+        "h": "角色",
+        "p": "jué sè",
+        "e": "role; character in a novel; persona; also pr. [jiǎo sè]"
+      },
+      {
+        "h": "镜头",
+        "p": "jìng tóu",
+        "e": "camera lens; camera shot (in a movie etc); scene"
+      },
+      {
+        "h": "摄影",
+        "p": "shè yǐng",
+        "e": "to take a photograph; photography; to shoot (a movie)"
+      },
+      {
+        "h": "画面",
+        "p": "huà miàn",
+        "e": "scene; tableau; picture; image; screen (displayed by a computer); (motion picture) frame; field of view"
+      },
+      {
+        "h": "评价",
+        "p": "píng jià",
+        "e": "to evaluate; to assess"
+      },
+      {
+        "h": "获奖",
+        "p": "huò jiǎng",
+        "e": "to win an award"
+      },
+      {
+        "h": "作品",
+        "p": "zuò pǐn",
+        "e": "work (of art); opus"
+      },
+      {
+        "h": "主题",
+        "p": "zhǔ tí",
+        "e": "theme; subject"
+      },
+      {
+        "h": "经典",
+        "p": "jīng diǎn",
+        "e": "the classics; scriptures; classical; classic (example, case etc); typical"
+      },
+      {
+        "h": "观众",
+        "p": "guān zhòng",
+        "e": "spectators; audience; visitors (to an exhibition etc)"
+      },
+      {
+        "h": "表演",
+        "p": "biǎo yǎn",
+        "e": "play; show; performance; exhibition; to perform; to act; to demonstrate"
+      },
+      {
+        "h": "创作",
+        "p": "chuàng zuò",
+        "e": "to create; to produce; to write; creative work; creation"
+      },
+      {
+        "h": "上演",
+        "p": "shàng yǎn",
+        "e": "to screen (a movie); to stage (a play); a screening; a staging"
+      },
+      {
+        "h": "手法",
+        "p": "shǒu fǎ",
+        "e": "technique; trick; skill"
+      }
+    ]
+  },
+  {
+    "id": "work-plus",
+    "name": "Work & Communication",
+    "icon": "🗂️",
+    "difficulty": "Intermediate",
+    "words": [
+      {
+        "h": "进度",
+        "p": "jìn dù",
+        "e": "rate of progress"
+      },
+      {
+        "h": "期限",
+        "p": "qī xiàn",
+        "e": "time limit; deadline; allotted time"
+      },
+      {
+        "h": "反馈",
+        "p": "fǎn kuì",
+        "e": "to send back information; feedback"
+      },
+      {
+        "h": "评估",
+        "p": "píng gū",
+        "e": "to evaluate; to assess; assessment; evaluation"
+      },
+      {
+        "h": "方案",
+        "p": "fāng àn",
+        "e": "plan; program (for action etc); proposal; proposed bill"
+      },
+      {
+        "h": "监督",
+        "p": "jiān dū",
+        "e": "to control; to supervise; to inspect"
+      },
+      {
+        "h": "协调",
+        "p": "xié tiáo",
+        "e": "to coordinate; to harmonize; to fit together; to match (colors etc); harmonious; concerted"
+      },
+      {
+        "h": "创业",
+        "p": "chuàng yè",
+        "e": "to begin an undertaking; to start a major task; to initiate; to venture; venture; entrepreneurship"
+      },
+      {
+        "h": "成本",
+        "p": "chéng běn",
+        "e": "(manufacturing, production etc) costs"
+      },
+      {
+        "h": "销量",
+        "p": "xiāo liàng",
+        "e": "sales volume"
+      },
+      {
+        "h": "合作",
+        "p": "hé zuò",
+        "e": "to cooperate; to collaborate; to work together; cooperation"
+      },
+      {
+        "h": "提醒",
+        "p": "tí xǐng",
+        "e": "to remind; to call attention to; to warn of"
+      },
+      {
+        "h": "确认",
+        "p": "què rèn",
+        "e": "to confirm; to verify; confirmation"
+      },
+      {
+        "h": "负责",
+        "p": "fù zé",
+        "e": "to be in charge of; to take responsibility for; to be to blame; conscientious"
+      },
+      {
+        "h": "讨论",
+        "p": "tǎo lùn",
+        "e": "to discuss; to talk over"
+      },
+      {
+        "h": "建议",
+        "p": "jiàn yì",
+        "e": "to propose; to suggest; to recommend; proposal; suggestion; recommendation"
+      },
+      {
+        "h": "项目",
+        "p": "xiàng mù",
+        "e": "item; project; (sports) event"
+      },
+      {
+        "h": "安排",
+        "p": "ān pái",
+        "e": "to arrange; to plan; to set up; arrangements; plans"
+      },
+      {
+        "h": "提高",
+        "p": "tí gāo",
+        "e": "to raise; to increase; to improve"
+      },
+      {
+        "h": "执行",
+        "p": "zhí xíng",
+        "e": "to implement; to carry out; to execute; to run"
+      },
+      {
+        "h": "目标",
+        "p": "mù biāo",
+        "e": "target; goal; objective"
+      },
+      {
+        "h": "经验",
+        "p": "jīng yàn",
+        "e": "experience; to experience"
+      },
+      {
+        "h": "回应",
+        "p": "huí yìng",
+        "e": "to respond; response"
+      },
+      {
+        "h": "初步",
+        "p": "chū bù",
+        "e": "initial; preliminary; tentative"
+      },
+      {
+        "h": "焦点",
+        "p": "jiāo diǎn",
+        "e": "focal point; focus (lit. and fig.)"
+      },
+      {
+        "h": "效率",
+        "p": "xiào lǜ",
+        "e": "efficiency"
+      }
+    ]
+  },
+  {
+    "id": "society",
+    "name": "Society & Everyday Issues",
+    "icon": "🌏",
+    "difficulty": "Advanced",
+    "words": [
+      {
+        "h": "福利",
+        "p": "fú lì",
+        "e": "material benefit; benefit in kind; (social) welfare"
+      },
+      {
+        "h": "个别",
+        "p": "gè bié",
+        "e": "individually; one by one; just one or two; exceptional; rare"
+      },
+      {
+        "h": "否定",
+        "p": "fǒu dìng",
+        "e": "to negate; to deny; to reject; negative (answer); negation"
+      },
+      {
+        "h": "言论",
+        "p": "yán lùn",
+        "e": "expression of opinion; views; remarks; arguments"
+      },
+      {
+        "h": "主张",
+        "p": "zhǔ zhāng",
+        "e": "to advocate; to stand for; view; position; stand; proposition; viewpoint; assertion"
+      },
+      {
+        "h": "潮流",
+        "p": "cháo liú",
+        "e": "tide; current; trend"
+      },
+      {
+        "h": "分类",
+        "p": "fēn lèi",
+        "e": "to classify"
+      },
+      {
+        "h": "灵活",
+        "p": "líng huó",
+        "e": "flexible; nimble; agile"
+      },
+      {
+        "h": "应急",
+        "p": "yìng jí",
+        "e": "to respond to an emergency; to meet a contingency; (attributive) emergency"
+      },
+      {
+        "h": "自豪",
+        "p": "zì háo",
+        "e": "proud (of one's achievements etc)"
+      },
+      {
+        "h": "不可思议",
+        "p": "bù kě sī yì",
+        "e": "inconceivable (idiom); unimaginable; unfathomable"
+      },
+      {
+        "h": "罕见",
+        "p": "hǎn jiàn",
+        "e": "rare; rarely seen"
+      },
+      {
+        "h": "辉煌",
+        "p": "huī huáng",
+        "e": "splendid; glorious"
+      },
+      {
+        "h": "假设",
+        "p": "jiǎ shè",
+        "e": "to suppose; to presume; to assume; supposing that ...; if; hypothesis; conjecture"
+      },
+      {
+        "h": "挑战",
+        "p": "tiǎo zhàn",
+        "e": "to challenge; challenge"
+      },
+      {
+        "h": "观点",
+        "p": "guān diǎn",
+        "e": "point of view; viewpoint; standpoint"
+      },
+      {
+        "h": "态度",
+        "p": "tài du",
+        "e": "manner; bearing; attitude; approach"
+      },
+      {
+        "h": "尊重",
+        "p": "zūn zhòng",
+        "e": "to esteem; to respect; to honor; to value; eminent; serious; proper"
+      },
+      {
+        "h": "公平",
+        "p": "gōng píng",
+        "e": "fair; impartial"
+      },
+      {
+        "h": "污染",
+        "p": "wū rǎn",
+        "e": "to pollute; to contaminate (lit. and fig.)"
+      },
+      {
+        "h": "消费",
+        "p": "xiāo fèi",
+        "e": "to consume; to spend"
+      },
+      {
+        "h": "责任",
+        "p": "zé rèn",
+        "e": "responsibility; blame; duty"
+      },
+      {
+        "h": "影响",
+        "p": "yǐng xiǎng",
+        "e": "influence; effect; to influence; to affect (usually adversely); to disturb"
+      },
+      {
+        "h": "文化",
+        "p": "wén huà",
+        "e": "culture; civilization; cultural"
+      },
+      {
+        "h": "社会",
+        "p": "shè huì",
+        "e": "society"
+      },
+      {
+        "h": "环境",
+        "p": "huán jìng",
+        "e": "environment; circumstances; surroundings; ambient"
+      }
+    ]
+  },
+  {
+    "id": "wellbeing",
+    "name": "Health & Wellbeing",
+    "icon": "🌿",
+    "difficulty": "Intermediate",
+    "words": [
+      {
+        "h": "营养",
+        "p": "yíng yǎng",
+        "e": "nutrition; nourishment"
+      },
+      {
+        "h": "体力",
+        "p": "tǐ lì",
+        "e": "physical strength; physical power"
+      },
+      {
+        "h": "睡眠",
+        "p": "shuì mián",
+        "e": "sleep; to sleep; (computing) to enter sleep mode"
+      },
+      {
+        "h": "规律",
+        "p": "guī lǜ",
+        "e": "rule (e.g. of science); law of behavior; regular pattern; rhythm; discipline"
+      },
+      {
+        "h": "饮食",
+        "p": "yǐn shí",
+        "e": "eating and drinking; food and drink; diet"
+      },
+      {
+        "h": "预防",
+        "p": "yù fáng",
+        "e": "to prevent; to take precautions against; to protect; to guard against; precautionary; prophylactic"
+      },
+      {
+        "h": "疲劳",
+        "p": "pí láo",
+        "e": "fatigue; wearily; weariness; weary"
+      },
+      {
+        "h": "恢复",
+        "p": "huī fù",
+        "e": "to reinstate; to resume; to restore; to recover; to regain; to rehabilitate"
+      },
+      {
+        "h": "训练",
+        "p": "xùn liàn",
+        "e": "to train; to drill; training"
+      },
+      {
+        "h": "坚持",
+        "p": "jiān chí",
+        "e": "to persevere with; to persist in; to insist on"
+      },
+      {
+        "h": "放松",
+        "p": "fàng sōng",
+        "e": "to relax; to slacken; to loosen"
+      },
+      {
+        "h": "压力",
+        "p": "yā lì",
+        "e": "pressure"
+      },
+      {
+        "h": "健康",
+        "p": "jiàn kāng",
+        "e": "health; healthy"
+      },
+      {
+        "h": "精神",
+        "p": "jīng shén",
+        "e": "spirit; mind; consciousness; thought; mental; psychological; essence; gist"
+      },
+      {
+        "h": "免疫",
+        "p": "miǎn yì",
+        "e": "immunity (to disease)"
+      },
+      {
+        "h": "急救",
+        "p": "jí jiù",
+        "e": "to give emergency treatment; first aid"
+      },
+      {
+        "h": "骨折",
+        "p": "gǔ zhé",
+        "e": "to suffer a fracture; (of a bone) to break; fracture"
+      },
+      {
+        "h": "头晕",
+        "p": "tóu yūn",
+        "e": "dizzy"
+      },
+      {
+        "h": "受伤",
+        "p": "shòu shāng",
+        "e": "to sustain injuries; wounded (in an accident etc); harmed"
+      },
+      {
+        "h": "锻炼",
+        "p": "duàn liàn",
+        "e": "to toughen; to temper; to engage in physical exercise; to work out; (fig.) to develop one's skills; to train oneself"
+      },
+      {
+        "h": "运动",
+        "p": "yùn dòng",
+        "e": "to move; to exercise; sports; exercise; motion; movement; campaign"
+      }
+    ]
+  }
+]
