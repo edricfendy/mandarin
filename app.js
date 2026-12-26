@@ -1074,32 +1074,37 @@ function isWeakExample(item, pair) {
 
 function buildFallbackExamplePair(item, seed) {
   const hanzi = String(item.h || "").trim();
-  const rawMeaning = String(item.e || "this word").split(/[;；|]/)[0].trim();
-  const meaning = rawMeaning.replace(/^\([^)]*\)\s*/, "").replace(/^(?:to\s+)/i, "").replace(/[.;,]+$/, "").trim() || "this word";
-  const fullMeaning = rawMeaning.replace(/^\([^)]*\)\s*/, "").trim() || "this word";
+  const dictionaryText = String(item.e || "this word").trim();
+  const firstReading = dictionaryText.split(/\s*\|\s*/)[0].trim();
+  const fullMeaning = firstReading.replace(/^[^:]+:\s*/, "").trim() || dictionaryText;
+  const meaning = fullMeaning.split(/[;；]/)[0].replace(/^\([^)]*\)\s*/, "").replace(/[.;,]+$/, "").trim() || "this word";
   const meaningLower = fullMeaning.toLowerCase();
-  const idx = seededValue(hanzi, Number(seed || 0) + 31) % 6;
+  const idx = seededValue(hanzi, Number(seed || 0) + 31) % 5;
   const pick = function (examples) { return examples[idx % examples.length]; };
 
-  if (/particle|interjection|pronoun|preposition|conjunction|auxiliary|classifier|measure word|suffix|prefix|exclamation|modal word|grammatical marker/i.test(meaningLower)) {
+  if (/surname/i.test(meaningLower) && !/;/.test(meaningLower)) {
     return pick([
-      ["你刚才说的“" + hanzi + "”是什么意思？我想确认自己没有理解错。", "What did you mean by “" + fullMeaning + "” just now? I want to make sure I understood correctly."],
-      ["这句话加上“" + hanzi + "”以后，听起来更自然，也更有礼貌。", "Adding “" + fullMeaning + "” makes this sentence sound more natural and polite."],
-      ["我在电影里听到有人用“" + hanzi + "”，所以记下来了。", "I heard someone use “" + fullMeaning + "” in a film, so I wrote it down."],
-      ["这里为什么要用“" + hanzi + "”？换成别的词，意思会一样吗？", "Why is “" + fullMeaning + "” used here? Would another word mean the same thing?"],
-      ["老师没有直接告诉我们答案，而是让我们自己判断“" + hanzi + "”的语气。", "The teacher did not give us the answer directly, but asked us to work out the tone of “" + fullMeaning + "”. "],
-      ["平时聊天时，我常常听到别人说“" + hanzi + "”，现在也开始试着用了。", "I often hear people say “" + fullMeaning + "” in everyday conversation, and now I'm trying to use it too."]
+      ["我在大学时认识了一位姓“" + hanzi + "”的同学，后来我们虽然去了不同的城市，还是经常保持联系。", "I met a classmate with the surname " + hanzi + " at university. Although we later moved to different cities, we stayed in touch."],
+      ["这封邮件是姓“" + hanzi + "”的经理发来的，我想先确认一下他负责的是哪一个部门。", "This email came from a manager surnamed " + hanzi + ". I would like to confirm which department he is responsible for."]
     ]);
   }
 
-  if (/^to\s+/i.test(rawMeaning) || /\bverb\b|\(v[ti]?\)/i.test(meaningLower)) {
+  if (/particle|interjection|pronoun|preposition|conjunction|auxiliary|classifier|measure word|suffix|prefix|exclamation|modal word|grammatical marker/i.test(meaningLower)) {
     return pick([
-      ["我本来想今天把这件事" + hanzi + "好，没想到临时又有新的安排。", "I planned to " + meaning + " this today, but an unexpected arrangement came up."],
-      ["如果你还没决定，我们可以先" + hanzi + "，再看看结果怎么样。", "If you haven't decided yet, we can " + meaning + " first and see how it goes."],
-      ["她每次" + hanzi + "之前，都会先把需要的东西准备好。", "Before she " + meaning + "s, she always prepares everything she needs."],
-      ["昨天太忙了，我忘了" + hanzi + "这件事，今天一定补上。", "I was so busy yesterday that I forgot to " + meaning + "; I'll make sure to do it today."],
-      ["他没有急着" + hanzi + "，而是先听完大家的意见。", "He did not rush to " + meaning + ", but listened to everyone's opinions first."],
-      ["我们可以找个时间一起" + hanzi + "，这样遇到问题也方便讨论。", "We can find a time to " + meaning + " together, so it will be easier to discuss any problems."]
+      ["我在听别人讲话时，特别留意“" + hanzi + "”的用法，因为它会影响整句话的意思和语气。", "When listening to others speak, I pay special attention to how “" + meaning + "” is used because it can affect the meaning and tone of the whole sentence."],
+      ["如果不确定“" + hanzi + "”应该放在哪里，可以先看几个真实例句，再试着自己造句。", "If you are unsure where “" + meaning + "” should go, look at a few authentic examples first and then try making your own sentence."],
+      ["老师让我们把“" + hanzi + "”放进不同的句子里，比较它在上下文中的意思有什么变化。", "The teacher asked us to put “" + meaning + "” into different sentences and compare how its meaning changes with the context."],
+      ["我以前常常把“" + hanzi + "”和另一个相似的表达弄混，现在会先看完整句子再判断。", "I used to confuse “" + meaning + "” with a similar expression, but now I look at the whole sentence before deciding."]
+    ]);
+  }
+
+  if (/^to\s+/i.test(meaning) || /\bverb\b|\(v[ti]?\)/i.test(meaningLower)) {
+    const action = meaning.replace(/^to\s+/i, "");
+    return pick([
+      ["他没有马上" + hanzi + "，而是先了解事情的来龙去脉，再决定下一步应该怎么做。", "He did not " + action + " immediately. He first learned what had happened before deciding what to do next."],
+      ["为了避免以后出现问题，我们应该先" + hanzi + "，并把重要的过程和结果记录下来。", "To avoid future problems, we should " + action + " first and record the important steps and results."],
+      ["如果你准备" + hanzi + "，最好先确认时间、地点和需要准备的资料，以免临时手忙脚乱。", "If you plan to " + action + ", confirm the time, place and required materials in advance so you are not rushing at the last minute."],
+      ["每次开始" + hanzi + "以前，她都会先整理好需要的东西，这样整个过程会比较顺利。", "Before she starts to " + action + ", she organises everything she needs so the whole process goes more smoothly."]
     ]);
   }
 
@@ -1107,38 +1112,39 @@ function buildFallbackExamplePair(item, seed) {
     const isFeeling = /happy|sad|tired|busy|worried|angry|excited|nervous|surprised|sleepy/i.test(meaningLower);
     const isWeather = /hot|cold|warm|cool|sunny|rainy|windy|pleasant|nice|bad weather/i.test(meaningLower);
     if (isFeeling) return pick([
-      ["听完医生的解释以后，她看起来没有刚才那么" + hanzi + "了。", "After hearing the doctor's explanation, she looked less " + meaning + " than before."],
-      ["虽然今天的事情很多，但他还是保持得很" + hanzi + "。", "Although he had a lot to do today, he still seemed " + meaning + "."],
-      ["收到朋友寄来的明信片，我突然觉得特别" + hanzi + "。", "Receiving a postcard from a friend suddenly made me feel very " + meaning + "."],
-      ["如果你觉得" + hanzi + "，就先休息一下，不用勉强自己。", "If you feel " + meaning + ", take a break first. You don't need to push yourself."],
-      ["她没有说自己怎么了，不过大家都看得出她有点" + hanzi + "。", "She did not say what was wrong, but everyone could see she was a little " + meaning + "."],
-      ["和老朋友聊了一晚上以后，我的心情变得轻松又" + hanzi + "。", "After chatting with an old friend all evening, I felt relaxed and " + meaning + "."]
+      ["听完医生的解释以后，她看起来没有刚才那么" + hanzi + "了，也终于愿意和家人讨论自己的情况。", "After hearing the doctor's explanation, she seemed less " + meaning + " and was finally willing to discuss her situation with her family."],
+      ["虽然今天的事情很多，但他还是保持得很" + hanzi + "，一项一项地完成了原来的计划。", "Although he had a lot to do today, he stayed " + meaning + " and completed the original plan one task at a time."],
+      ["如果你觉得" + hanzi + "，就先休息一下，不用勉强自己把所有事情都做完。", "If you feel " + meaning + ", take a break first. You do not have to force yourself to finish everything."],
+      ["和老朋友聊了一晚上以后，我的心情变得轻松又" + hanzi + "，连回家的路都觉得特别短。", "After chatting with an old friend all evening, I felt relaxed and " + meaning + "; even the walk home seemed short."]
     ]);
     if (isWeather) return pick([
-      ["天气预报说下午会变得更" + hanzi + "，出门前记得看看情况。", "The forecast says it will become more " + meaning + " this afternoon, so check before going out."],
-      ["早上的天气还不错，没想到中午以后突然变得这么" + hanzi + "。", "The weather was pleasant in the morning, but unexpectedly became so " + meaning + " after noon."],
-      ["这里一年四季都比较" + hanzi + "，所以吸引了不少游客。", "It is relatively " + meaning + " here throughout the year, which attracts many visitors."],
-      ["外面有点" + hanzi + "，我们还是找一家咖啡店坐坐吧。", "It's a little " + meaning + " outside, so let's find a café and sit for a while."],
-      ["如果明天还是这么" + hanzi + "，我们就把户外活动改到室内。", "If it is still this " + meaning + " tomorrow, we'll move the outdoor activity indoors."],
-      ["我喜欢这种" + hanzi + "的天气，走路的时候也不会觉得不舒服。", "I like this kind of " + meaning + " weather; walking outside does not feel uncomfortable."]
+      ["天气预报说下午会变得更" + hanzi + "，出门前记得看看情况，并带上合适的衣服。", "The forecast says it will become more " + meaning + " this afternoon, so check before going out and wear suitable clothes."],
+      ["早上的天气还不错，没想到中午以后突然变得这么" + hanzi + "，我们只好把户外活动改到室内。", "The weather was pleasant in the morning, but it unexpectedly became so " + meaning + " after noon that we had to move the outdoor activity indoors."],
+      ["这里一年四季都比较" + hanzi + "，所以吸引了不少游客，也适合安排户外活动。", "It is relatively " + meaning + " here throughout the year, attracting many visitors and making it suitable for outdoor activities."],
+      ["如果明天还是这么" + hanzi + "，我们就把原来的行程往后调整，避免大家在路上遇到麻烦。", "If it is still this " + meaning + " tomorrow, we will postpone the original plan to avoid trouble during the journey."]
     ]);
     return pick([
-      ["这家小店虽然不大，但是环境很" + hanzi + "，难怪附近的人常来。", "Although this shop is small, the atmosphere is very " + meaning + ", so it's no wonder local people visit often."],
-      ["比较了几个方案以后，我们觉得这个安排更" + hanzi + "。", "After comparing several options, we felt this arrangement was more " + meaning + "."],
-      ["对第一次来这里的人来说，清楚的指示特别" + hanzi + "。", "Clear directions are especially " + meaning + " for people visiting for the first time."],
-      ["我原本没有太大期待，实际体验却比想象中" + hanzi + "。", "I did not have high expectations, but the actual experience was more " + meaning + " than I imagined."],
-      ["这条路比较" + hanzi + "，走路去车站只需要十分钟。", "This route is quite " + meaning + "; it only takes ten minutes to walk to the station."],
-      ["如果想让结果更" + hanzi + "，我们还需要检查几个细节。", "If we want a more " + meaning + " result, we still need to check a few details."]
+      ["比较了几个方案以后，我们觉得这个安排更" + hanzi + "，也比较符合目前的实际情况。", "After comparing several options, we felt this arrangement was more " + meaning + " and better suited to the current situation."],
+      ["对第一次来这里的人来说，清楚的指示特别" + hanzi + "，可以减少找路时浪费的时间。", "Clear directions are especially " + meaning + " for first-time visitors because they reduce the time spent finding the way."],
+      ["我原本没有太大期待，实际体验却比想象中" + hanzi + "，所以很愿意再来一次。", "I did not have high expectations, but the actual experience was more " + meaning + " than I imagined, so I would gladly return."],
+      ["如果想让结果更" + hanzi + "，我们还需要检查几个细节，不能只看最后的数据。", "If we want a more " + meaning + " result, we still need to check several details rather than looking only at the final data."]
+    ]);
+  }
+
+  const tangible = /water|food|book|car|vehicle|machine|tool|phone|computer|bag|pen|paper|door|house|home|key|ticket|clothes|fruit|animal|cat|dog|road|table|chair|product|document|money|flower|tree/i.test(meaningLower);
+  if (tangible) {
+    return pick([
+      ["出门以前，我先确认有没有带上" + hanzi + "，以免到了目的地以后才发现忘记了。", "Before leaving, I check that I have brought " + meaning + " so I do not discover I have forgotten it after arriving."],
+      ["我把" + hanzi + "放在一个容易找到的地方，等一下需要使用时就不用重新整理东西。", "I put the " + meaning + " somewhere easy to find so I will not have to search through everything when I need it."],
+      ["昨天整理房间时，我发现原来还有一个" + hanzi + "可以继续使用，不需要马上买新的。", "While tidying the room yesterday, I found that there was still a " + meaning + " I could use, so there was no need to buy a new one."]
     ]);
   }
 
   return pick([
-    ["我昨天在附近的店里看到了" + hanzi + "，价格比网上便宜一些。", "I saw " + meaning + " in a nearby shop yesterday, and it was a little cheaper than online."],
-    ["出门的时候别忘了带" + hanzi + "，等一下可能会用得到。", "Don't forget to bring " + meaning + " when you go out; you might need it later."],
-    ["桌上放着一个" + hanzi + "，我不确定是不是你留下的。", "There is a " + meaning + " on the table. I'm not sure whether you left it there."],
-    ["这次旅行让我第一次真正了解" + hanzi + "，也学到了不少新东西。", "This trip gave me my first real understanding of " + meaning + ", and I learned quite a lot."],
-    ["如果你对" + hanzi + "有兴趣，可以先看看这本书或相关纪录片。", "If you're interested in " + meaning + ", you could start with this book or a related documentary."],
-    ["我们讨论了很久，最后决定把" + hanzi + "列入下个月的计划。", "We discussed it for a long time and finally decided to include " + meaning + " in next month's plan."]
+    ["在讨论这个项目时，我们需要特别考虑" + hanzi + "，因为它可能会影响成本、时间和最后的结果。", "When discussing this project, we need to consider " + meaning + " because it may affect the cost, timing and final result."],
+    ["这份资料提到了" + hanzi + "，我想先了解它的具体含义，再判断它和目前的问题有没有关系。", "This document mentions " + meaning + ". I want to understand exactly what it means before deciding whether it is related to the current issue."],
+    ["我最近在学习" + hanzi + "相关的内容，发现它在不同场合会有不同的特点和用法。", "I have recently been studying topics related to " + meaning + " and found that it can have different features and uses in different situations."],
+    ["他在报告中详细介绍了" + hanzi + "，也解释了为什么这件事值得团队继续关注。", "He explained " + meaning + " in detail in the report and also described why the team should continue paying attention to it."]
   ]);
 }
 
