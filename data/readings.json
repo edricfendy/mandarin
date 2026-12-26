@@ -310,5 +310,155 @@
       "Keeping a regular schedule, reducing screen use before bedtime and making the bedroom quiet can help improve sleeping habits.",
       "Learning takes time and persistence, and getting enough rest is also part of the learning process."
     ]
+  },
+  {
+    "id": "food-fermentation",
+    "categoryId": "food",
+    "category": "Food & Food Culture",
+    "icon": "🍜",
+    "categoryDescription": "Ingredients, cooking traditions, food science and eating habits.",
+    "title": "Why Fermented Foods Are Found Around the World",
+    "level": "Intermediate",
+    "summary": "Explore how fermentation changes flavour, preserves food and connects cooking traditions.",
+    "paragraphs": [
+      "在世界各地的饮食文化中，都能找到经过发酵的食物，例如酸奶、泡菜、酱油和面包。",
+      "发酵是一种由微生物参与的自然过程，细菌或酵母会利用食物中的某些成分，并产生新的味道和香气。",
+      "以酸奶为例，乳酸菌会把牛奶中的乳糖转化成乳酸，因此酸奶通常带有一点酸味，质地也会变得更浓稠。",
+      "在制作面包时，酵母会产生二氧化碳，让面团慢慢膨胀，烤出来的面包就会有柔软的内部和不同的香气。",
+      "不同国家使用的原料和方法不一样，所以发酵食品也反映了当地的气候、农业和生活习惯。",
+      "有些发酵方法原本是为了延长食物的保存时间，后来却逐渐成为一种受到欢迎的传统风味。",
+      "不过，发酵并不代表食物一定安全，制作时仍然需要注意卫生、温度和时间，避免不需要的微生物生长。",
+      "了解发酵的原理，不但能让我们更欣赏日常食物，也能帮助我们理解科学如何进入厨房。"
+    ],
+    "translation": [
+      "Fermented foods can be found in food cultures around the world, including yoghurt, kimchi, soy sauce and bread.",
+      "Fermentation is a natural process involving microorganisms. Bacteria or yeast use certain components in food and produce new flavours and aromas.",
+      "For yoghurt, lactic acid bacteria convert lactose in milk into lactic acid. This gives yoghurt a slightly sour taste and a thicker texture.",
+      "When bread is made, yeast produces carbon dioxide, causing the dough to rise slowly. The baked bread then develops a soft interior and a distinctive aroma.",
+      "Different countries use different ingredients and methods, so fermented foods also reflect local climates, agriculture and ways of life.",
+      "Some fermentation methods were originally developed to extend the shelf life of food, but later became traditional flavours that people enjoy.",
+      "However, fermentation does not automatically make food safe. Hygiene, temperature and time still need to be controlled to prevent unwanted microorganisms from growing.",
+      "Understanding fermentation helps us appreciate everyday food and see how science is part of the kitchen."
+    ]
+  },
+  {
+    "id": "team-sports",
+    "categoryId": "sports",
+    "category": "Sports & Teamwork",
+    "icon": "🏀",
+    "categoryDescription": "Sports, training, teamwork and the mindset behind performance.",
+    "title": "What Team Sports Teach Us Beyond Winning",
+    "level": "Intermediate",
+    "summary": "Learn how communication, practice and trust help a team work together.",
+    "paragraphs": [
+      "很多人参加运动是为了保持健康，也有人希望通过比赛挑战自己，看看训练能带来多大的进步。",
+      "在足球、篮球或排球等团队运动中，个人能力固然重要，但一个人很难独自完成所有任务。",
+      "队员需要观察场上的情况，及时传递信息，并根据队友的位置调整自己的行动。",
+      "如果有人犯错，其他队员可以提醒和帮助他，而不是只顾着责怪对方。",
+      "训练时重复基本动作可能有点枯燥，不过稳定的练习能让大家在比赛中做出更自然的反应。",
+      "一支优秀的队伍也需要信任，因为每个人都必须相信队友会认真完成自己的责任。",
+      "比赛结果当然会影响心情，但输掉一场比赛也能让队伍发现问题，并决定下一次应该怎样改进。",
+      "这些经验不只适用于运动场，在学校、工作和日常合作中，沟通与互相支持同样重要。"
+    ],
+    "translation": [
+      "Many people take part in sports to stay healthy, while others want to challenge themselves and see how much progress training can bring.",
+      "In team sports such as football, basketball or volleyball, individual ability matters, but one person cannot do everything alone.",
+      "Players need to observe what is happening, communicate at the right moment and adjust their actions according to where their teammates are.",
+      "When someone makes a mistake, other team members can offer reminders and support instead of simply blaming that person.",
+      "Repeating basic movements during training can feel a little boring, but consistent practice helps players react more naturally during a match.",
+      "A good team also needs trust because everyone must believe that their teammates will take their responsibilities seriously.",
+      "The result of a match naturally affects how people feel, but losing can also help a team identify problems and decide what to improve next time.",
+      "These lessons are useful beyond sports. Communication and mutual support matter at school, at work and in everyday cooperation."
+    ]
+  },
+  {
+    "id": "productive-meetings",
+    "categoryId": "work",
+    "category": "Work & Professional Life",
+    "icon": "💼",
+    "categoryDescription": "Workplace communication, planning, collaboration and professional skills.",
+    "title": "How to Make Workplace Meetings More Useful",
+    "level": "Advanced",
+    "summary": "Explore practical ways to prepare, communicate clearly and turn discussions into action.",
+    "paragraphs": [
+      "在很多公司里，会议是团队交换信息和解决问题的一种常见方式，但会议太多也可能影响实际工作的时间。",
+      "一次有效的会议通常有明确的目的，组织者应该提前说明要讨论的问题，并邀请真正需要参与的人。",
+      "参加者可以先阅读相关资料，这样大家就不必花太多时间重复已经知道的信息。",
+      "讨论时，如果有人提出不同意见，团队应该先了解理由，而不是急着判断谁对谁错。",
+      "为了让讨论保持重点，主持人可以记录重要决定、尚未解决的问题，以及每项任务的负责人。",
+      "会议结束以后，最好把行动项目和完成日期整理出来，再发给所有相关人员确认。",
+      "如果某个问题只需要一两个人处理，直接沟通可能比安排一场大型会议更有效率。",
+      "好的会议并不是时间越长越好，而是让参与者更清楚下一步要做什么，并真正推动工作向前发展。"
+    ],
+    "translation": [
+      "In many companies, meetings are a common way for teams to exchange information and solve problems, but too many meetings can reduce the time available for actual work.",
+      "An effective meeting usually has a clear purpose. The organiser should explain the topics in advance and invite the people who genuinely need to take part.",
+      "Participants can read relevant materials beforehand so that the group does not spend too much time repeating information everyone already knows.",
+      "When someone expresses a different opinion, the team should first understand the reasoning instead of rushing to decide who is right or wrong.",
+      "To keep the discussion focused, the meeting leader can record key decisions, unresolved questions and the person responsible for each task.",
+      "After the meeting, it is useful to organise the action items and due dates, then send them to everyone involved for confirmation.",
+      "If an issue only needs two or three people to handle it, direct communication may be more efficient than arranging a large meeting.",
+      "A good meeting is not necessarily a long one. It should help participants understand what to do next and move the work forward."
+    ]
+  },
+  {
+    "id": "film-storytelling",
+    "categoryId": "arts",
+    "category": "Film & Storytelling",
+    "icon": "🎬",
+    "categoryDescription": "Films, books, visual storytelling and creative expression.",
+    "title": "How Films Tell Stories Without Using Words",
+    "level": "Intermediate",
+    "summary": "Notice how camera movement, music, lighting and facial expressions shape a film.",
+    "paragraphs": [
+      "看电影的时候，我们通常会注意演员说了什么，却不一定会留意画面和声音怎样影响自己的感受。",
+      "导演可以通过镜头的远近来表现人物之间的关系，也可以用特写让观众注意一个重要的表情或细节。",
+      "灯光和颜色也能改变场景的气氛，例如柔和的光线可能让人感到温暖，而昏暗的画面有时会带来紧张感。",
+      "音乐不只是背景声音，它可以提醒观众某个时刻很重要，也能让同一个画面产生完全不同的情绪。",
+      "有些电影会故意留下一段安静的时间，让观众观察人物的动作，并猜测他们没有说出口的想法。",
+      "剪辑则决定故事怎样展开，导演可以先展示结果，再慢慢解释事情发生的原因。",
+      "当这些元素互相配合时，即使没有太多对白，观众也能理解角色的处境和故事的发展。",
+      "下次看电影时，可以试着暂时不看字幕，观察镜头、表情和音乐，你可能会发现以前没有注意到的细节。"
+    ],
+    "translation": [
+      "When watching a film, we usually pay attention to what the actors say, but may not notice how images and sounds influence our feelings.",
+      "A director can use the distance of a shot to show relationships between characters, or use a close-up to draw attention to an important expression or detail.",
+      "Lighting and colour can also change the mood of a scene. Soft lighting may feel warm, while a darker image can sometimes create tension.",
+      "Music is more than background sound. It can signal that a moment is important and make the same image create a completely different emotion.",
+      "Some films deliberately leave moments of silence, allowing viewers to observe a character's actions and guess what they are not saying.",
+      "Editing determines how a story unfolds. A director may show the result first and then gradually explain why it happened.",
+      "When these elements work together, viewers can understand a character's situation and the development of the story even without much dialogue.",
+      "Next time you watch a film, try looking away from the subtitles for a moment and observe the camera, expressions and music. You may notice details you missed before."
+    ]
+  },
+  {
+    "id": "ocean-plastic",
+    "categoryId": "environment",
+    "category": "Oceans & Environment",
+    "icon": "🌊",
+    "categoryDescription": "Marine ecosystems, pollution, conservation and environmental choices.",
+    "title": "Where Does Plastic Waste Go After We Throw It Away?",
+    "level": "Advanced",
+    "summary": "Follow the journey of plastic waste and learn why prevention and proper collection matter.",
+    "paragraphs": [
+      "我们把塑料瓶或包装丢进垃圾桶以后，可能很少会继续想它们最后去了哪里。",
+      "如果废弃物被正确收集，就有机会进入分类和回收系统；但如果管理不完善，垃圾也可能被风或雨水带到河流和海洋。",
+      "塑料在自然环境中通常不会很快消失，而是会在阳光、海浪和摩擦的作用下逐渐变成更小的碎片。",
+      "这些微小的塑料颗粒可能被海洋生物误认为食物，也可能沿着食物链进入其他生物体内。",
+      "清理海滩和河流能够减少一部分污染，但如果塑料持续进入环境，只靠清理并不能解决根本问题。",
+      "减少不必要的一次性用品、重复使用合适的容器，并把可回收材料正确分类，都是可以采取的行动。",
+      "企业也需要考虑产品包装的设计，让材料更容易回收，并减少难以处理的复合材料。",
+      "要改善海洋环境，政府、企业和消费者都需要参与，因为废弃物管理从生产和使用阶段就已经开始了。"
+    ],
+    "translation": [
+      "After putting a plastic bottle or package in the bin, we may rarely think about where it eventually goes.",
+      "When waste is collected properly, it may enter sorting and recycling systems. However, poorly managed waste can be carried into rivers and oceans by wind or rain.",
+      "Plastic usually does not disappear quickly in the natural environment. Sunlight, waves and friction gradually break it into smaller pieces.",
+      "Marine animals may mistake these tiny plastic particles for food, and the particles may also enter other organisms through the food chain.",
+      "Cleaning beaches and rivers can remove some pollution, but clean-ups alone cannot solve the problem if plastic continues to enter the environment.",
+      "Avoiding unnecessary single-use items, reusing suitable containers and sorting recyclable materials correctly are practical actions people can take.",
+      "Companies also need to consider packaging design so that materials are easier to recycle and difficult-to-process combinations are reduced.",
+      "Improving the marine environment requires governments, businesses and consumers to participate because waste management begins during production and use."
+    ]
   }
 ]
