@@ -654,8 +654,8 @@ function isWeakExample(item, pair) {
 function buildFallbackExamplePair(item, seed) {
   const hanzi = String(item.h || "").trim();
   const rawMeaning = String(item.e || "this word").split(/[;；|]/)[0].trim();
-  const meaning = rawMeaning.replace(/^\\([^)]*\\)\\s*/, "").replace(/^(?:to\\s+)/i, "").replace(/[.;,]+$/, "").trim() || "this word";
-  const fullMeaning = rawMeaning.replace(/^\\([^)]*\\)\\s*/, "").trim() || "this word";
+  const meaning = rawMeaning.replace(/^\([^)]*\)\s*/, "").replace(/^(?:to\s+)/i, "").replace(/[.;,]+$/, "").trim() || "this word";
+  const fullMeaning = rawMeaning.replace(/^\([^)]*\)\s*/, "").trim() || "this word";
   const meaningLower = fullMeaning.toLowerCase();
   const idx = seededValue(hanzi, Number(seed || 0) + 31) % 6;
   const pick = function (examples) { return examples[idx % examples.length]; };
@@ -671,7 +671,7 @@ function buildFallbackExamplePair(item, seed) {
     ]);
   }
 
-  if (/^to\\s+/i.test(rawMeaning) || /\\bverb\\b|\\(v[ti]?\\)/i.test(meaningLower)) {
+  if (/^to\s+/i.test(rawMeaning) || /\bverb\b|\(v[ti]?\)/i.test(meaningLower)) {
     return pick([
       ["我本来想今天把这件事" + hanzi + "好，没想到临时又有新的安排。", "I planned to " + meaning + " this today, but an unexpected arrangement came up."],
       ["如果你还没决定，我们可以先" + hanzi + "，再看看结果怎么样。", "If you haven't decided yet, we can " + meaning + " first and see how it goes."],
@@ -682,7 +682,7 @@ function buildFallbackExamplePair(item, seed) {
     ]);
   }
 
-  if (/adjective|\\(adj\\.?\\)|\\bhappy\\b|\\bsad\\b|\\btired\\b|\\bbusy\\b|\\bexpensive\\b|\\bcheap\\b|\\bbeautiful\\b|\\bimportant\\b|\\bdifficult\\b|\\beasy\\b|\\bcomfortable\\b|\\bconvenient\\b|\\binteresting\\b|\\bquiet\\b|\\bnoisy\\b|\\bhot\\b|\\bcold\\b|\\bwarm\\b|\\bcool\\b/i.test(meaningLower)) {
+  if (/adjective|\(adj\.?\)|\bhappy\b|\bsad\b|\btired\b|\bbusy\b|\bexpensive\b|\bcheap\b|\bbeautiful\b|\bimportant\b|\bdifficult\b|\beasy\b|\bcomfortable\b|\bconvenient\b|\binteresting\b|\bquiet\b|\bnoisy\b|\bhot\b|\bcold\b|\bwarm\b|\bcool\b/i.test(meaningLower)) {
     const isFeeling = /happy|sad|tired|busy|worried|angry|excited|nervous|surprised|sleepy/i.test(meaningLower);
     const isWeather = /hot|cold|warm|cool|sunny|rainy|windy|pleasant|nice|bad weather/i.test(meaningLower);
     if (isFeeling) return pick([
