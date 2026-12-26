@@ -472,20 +472,6 @@ window.MandarinEnglish = (function () {
     return { pinyin: (selectedGroup && selectedGroup.pinyin) || selectedReading, meaning: meaning };
   }
 
-  function dictionaryMeaning(item) {
-    return parseMeaningGroups(item).map(function (group) {
-      const senses = String(group && group.text || "")
-        .split(/[;；]/)
-        .map(function (sense) {
-          // Remove the classifier label only; preserve later English senses.
-          return sense.replace(/\s*\bCL\s*:.*/i, "").trim();
-        })
-        .filter(Boolean);
-      const text = senses.join("; ");
-      return text ? (group.pinyin ? group.pinyin + ": " : "") + text : "";
-    }).filter(Boolean).join(" | ");
-  }
-
   function prepare(vocabulary) {
     (Array.isArray(vocabulary) ? vocabulary : []).forEach(function (item) {
       if (!item || !item.h) return;
@@ -507,7 +493,6 @@ window.MandarinEnglish = (function () {
   return {
     prepare: prepare,
     meaning: meaning,
-    dictionaryMeaning: dictionaryMeaning,
     pinyin: pinyin
   };
 })();

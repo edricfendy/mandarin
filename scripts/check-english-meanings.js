@@ -46,17 +46,14 @@ assert.equal(overlong.length, 0, "Learner meanings should remain concise");
 const embeddedHanzi = vocabulary.filter((item) => /[\u3400-\u9fff]/.test(item.learnerMeaning));
 assert.equal(embeddedHanzi.length, 0, "English learner meanings should not contain Hanzi");
 
-const classifierLabels = vocabulary.filter((item) =>
-  /\bCL\s*:/i.test(item.learnerMeaning) ||
-  /\bCL\s*:/i.test(global.MandarinEnglish.dictionaryMeaning(item))
-);
-assert.equal(classifierLabels.length, 0, "Learner meanings and full dictionary references should not contain classifier labels");
+const classifierLabels = vocabulary.filter((item) => /\bCL\s*:/i.test(item.learnerMeaning));
+assert.equal(classifierLabels.length, 0, "Learner meanings should not contain dictionary classifier labels");
 
 const classifierEntry = byHanzi.get("按键");
 assert.equal(
-  global.MandarinEnglish.dictionaryMeaning(classifierEntry),
+  classifierEntry.learnerMeaning,
   "button or key (on a device); keystroke; to press a button",
-  "Dictionary reference should remove CL metadata while retaining later English senses"
+  "Learner-facing meaning should exclude classifier metadata but retain other English senses"
 );
 
 console.log(`English meanings verified for ${vocabulary.length.toLocaleString()} vocabulary entries.`);
