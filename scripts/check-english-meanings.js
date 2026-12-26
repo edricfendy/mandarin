@@ -27,6 +27,7 @@ const reviewedExamples = {
   "看到": ["kàn dào", "to see; to catch sight of"],
   "见到": ["jiàn dào", "to see; to meet"],
   "体检": ["tǐ jiǎn", "medical check-up; physical examination"],
+  "按键": ["àn jiàn", "button or key (on a device); keystroke; to press a button"],
 };
 
 for (const [hanzi, [pinyin, meaning]] of Object.entries(reviewedExamples)) {
@@ -44,5 +45,8 @@ assert.equal(overlong.length, 0, "Learner meanings should remain concise");
 
 const embeddedHanzi = vocabulary.filter((item) => /[\u3400-\u9fff]/.test(item.learnerMeaning));
 assert.equal(embeddedHanzi.length, 0, "English learner meanings should not contain Hanzi");
+
+const classifierLabels = vocabulary.filter((item) => /\\bCL\\s*:/i.test(item.learnerMeaning));
+assert.equal(classifierLabels.length, 0, "Learner meanings should not contain dictionary classifier labels");
 
 console.log(`English meanings verified for ${vocabulary.length.toLocaleString()} vocabulary entries.`);
