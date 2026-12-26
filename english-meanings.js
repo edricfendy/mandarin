@@ -1,6 +1,6 @@
 /* Learner-first English glosses for the Mandarin vocabulary explorer.
    Full CC-CEDICT definitions remain available as expandable reference notes. */
-(function () {
+window.MandarinEnglish = (function () {
   "use strict";
 
   const overrides = {
