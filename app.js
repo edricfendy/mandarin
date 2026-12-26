@@ -1528,9 +1528,8 @@ function renderHskFinalResult() {
   $("hsk-review-words").addEventListener("click", function () {
     const level = test.level === "7-9" ? "7" : test.level;
     $("filter-keyword").value = "";
-    document.querySelectorAll("#filter-hsk .chip").forEach(function (button) {
-      button.classList.toggle("active", button.textContent.trim() === (level === "7" ? "HSK 7" : "HSK " + level));
-    });
+    state.selectedHsk.clear();
+    state.selectedHsk.add(level);
     document.querySelector('[data-tab="vocab"]').click();
     applyFilters();
   });
@@ -2001,7 +2000,7 @@ function wireEvents() {
   window.addEventListener("resize", positionSentenceWordPopover);
   window.addEventListener("scroll", positionSentenceWordPopover, true);
   initChips("filter-proficiency", Array.from({ length: 10 }, (_, i) => i + 1), state.selectedLevels, (v) => `L${v}`);
-  initChips("filter-hsk", ["1", "2", "3", "4", "5", "6", "7", "na"], state.selectedHsk, (v) => (v === "na" ? "N/A" : `HSK ${v}`));
+  initChips("filter-hsk", ["1", "2", "3", "4", "5", "6", "7", "na"], state.selectedHsk, (v) => (v === "na" ? "N/A" : (v === "7" ? "HSK 7–9" : `HSK ${v}`)));
   initChips("filter-length", ["1", "2", "3", "4+"], state.selectedLengths, (v) => (v === "4+" ? "4+ chars" : `${v} char${v === "1" ? "" : "s"}`));
 
   ["filter-keyword", "filter-family", "filter-sort", "filter-maxrows", "filter-showall"].forEach((id) => {
