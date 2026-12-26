@@ -696,6 +696,126 @@ const REAL_LIFE_EXAMPLE_OVERRIDES = {
   "因此": [["最近订单增加了，因此我们需要重新安排生产和人员。","Orders have increased recently; therefore, we need to reorganise production and staffing."],["路面结冰，车辆很难安全行驶，因此学校决定暂停今天的户外活动。","The road surface is icy and vehicles cannot travel safely, so the school decided to suspend today's outdoor activities."]]
 };
 
+// Curated, context-rich examples for words whose source examples were too short,
+// ungrammatical, or used the wrong sense of the word.
+const CRITICAL_EXAMPLE_OVERRIDES = {
+  "保护": [
+    ["为了保护海边的自然环境，游客离开以前应该把垃圾带走，也不要随意触摸珊瑚或其他海洋生物。", "To protect the coastal environment, visitors should take their rubbish with them and avoid touching coral or other marine life."],
+    ["公司会定期检查设备和操作流程，以保护员工的安全，并降低生产过程中可能发生的风险。", "The company regularly checks equipment and procedures to protect employees' safety and reduce risks during production."],
+    ["除了保护个人资料，我们也应该留意哪些应用程序能够读取自己的位置和其他信息。", "Besides protecting personal data, we should also pay attention to which apps can access our location and other information."]
+  ],
+  "保证": [
+    ["为了保证产品质量，工厂会在生产过程中的不同阶段检查原料、设备和成品，并记录每次检查的结果。", "To ensure product quality, the factory checks raw materials, equipment and finished goods at different stages of production and records each result."],
+    ["我不能保证这个方法一定有效，不过我们可以先做一轮小规模测试，再根据结果决定是否采用。", "I cannot guarantee that this method will work, but we can run a small-scale test first and decide whether to use it based on the results."],
+    ["出发以前最好再确认一次航班和酒店资料，这样才能保证整个行程安排得比较顺利。", "It is best to reconfirm the flight and hotel details before leaving to help ensure that the trip goes smoothly."]
+  ],
+  "本科": [
+    ["她在大学读本科时主修食品科学，毕业以后先进入一家食品公司工作，后来才决定继续深造。", "She majored in food science as an undergraduate, worked for a food company after graduation, and later decided to continue her studies."],
+    ["申请这个职位时，除了本科专业和成绩以外，公司也会考虑应聘者的实习经验和沟通能力。", "When applying for this position, the company considers not only an applicant's undergraduate major and grades but also internship experience and communication skills."]
+  ],
+  "笔": [
+    ["签合同以前，请先用这支笔把需要修改的地方标出来，确认内容没有问题以后再签上自己的名字。", "Before signing the contract, use this pen to mark the sections that need changing, then sign your name after checking the details."],
+    ["我习惯在开会时带一本笔记本和两支笔，因为有些重要信息记下来以后比较容易复习。", "I usually bring a notebook and two pens to meetings because important information is easier to review when I write it down."]
+  ],
+  "毕业": [
+    ["他去年从大学毕业以后，先到一家食品公司工作，希望通过实际经验了解这个行业的运作方式。", "After graduating from university last year, he joined a food company to learn how the industry works through practical experience."],
+    ["毕业并不代表学习已经结束，进入职场以后，很多人仍然需要不断学习新的知识和技能。", "Graduation does not mean that learning is over; many people still need to develop new knowledge and skills after entering the workplace."]
+  ],
+  "便于": [
+    ["为了便于大家比较不同方案，我们把每个选项的优点、成本和预计完成时间整理在同一张表格里。", "To make it easier for everyone to compare the options, we put each option's advantages, costs and expected completion time in one table."],
+    ["请把文件按照日期和项目名称分类保存，这样便于以后查找，也能减少重复整理资料的时间。", "Please save the files by date and project name so they are easier to find later and take less time to organise again."]
+  ],
+  "表": [
+    ["请把检查结果填在这张表里，并在最后一栏写上检查日期和负责人的姓名，方便之后追踪。", "Please enter the inspection results in this table and add the inspection date and the responsible person's name in the final column for follow-up."],
+    ["我先看了一下会议时间表，发现下午有两个项目安排在同一时间，需要再确认一次。", "I checked the meeting schedule and noticed that two items are planned for the same time this afternoon, so we need to confirm it."]
+  ],
+  "表现": [
+    ["这次项目中，她不仅主动整理数据，还及时向团队说明问题，因此整体表现得到了经理的肯定。", "During this project, she organised the data proactively and explained issues to the team promptly, so her overall performance was recognised by the manager."],
+    ["他平时不太喜欢在大家面前讲话，不过在这次报告中表现得很自然，回答问题也十分清楚。", "He usually does not like speaking in front of others, but he presented naturally this time and answered questions clearly."]
+  ],
+  "并": [
+    ["这两项工作并不冲突，我们可以先完成资料检查，同时安排下一阶段的准备工作。", "These two tasks do not conflict; we can complete the document checks while preparing for the next stage."],
+    ["报告并没有说明问题已经完全解决，只是表示目前的结果比上一次检查时稳定。", "The report does not say that the issue has been completely resolved; it only states that the current result is more stable than in the previous inspection."]
+  ],
+  "博士": [
+    ["他完成硕士学业以后继续攻读博士，希望把研究成果应用到实际生产中，而不只是发表论文。", "After completing his master's degree, he continued to pursue a PhD, hoping to apply his research to real production rather than only publish papers."],
+    ["她拥有食品科学博士学位，研究方向是利用不同的加工技术改善食品的品质和稳定性。", "She holds a PhD in food science and researches how different processing technologies can improve food quality and stability."]
+  ],
+  "不够": [
+    ["目前收集到的数据还不够完整，我们需要再做几次测试，才能判断这个方案是否真的可靠。", "The data collected so far are not complete enough; we need a few more tests before judging whether this approach is reliable."],
+    ["只检查一次样品可能不够，因为不同批次之间仍然会有差异，所以最好按照计划持续取样。", "Checking a sample only once may not be enough because differences can occur between batches, so it is better to keep sampling as planned."]
+  ],
+  "不过": [
+    ["我原本打算坐早班飞机去上海，不过天气预报说可能会有大雨，所以我先确认航班有没有调整。", "I originally planned to take an early flight to Shanghai, but the forecast warned of heavy rain, so I checked whether the flight had been changed."],
+    ["这个方案的成本比较低，执行起来也不复杂，不过正式采用以前还是需要先确认风险。", "This option is relatively inexpensive and simple to carry out, but its risks still need to be checked before it is officially adopted."]
+  ],
+  "不管": [
+    ["不管最后选择哪一种方案，我们都应该先确认成本、交期和质量要求，再决定是否执行。", "Regardless of which option we choose, we should first confirm the cost, delivery time and quality requirements before deciding whether to proceed."],
+    ["不管工作有多忙，我都会留一点时间复习中文，因为持续练习比临时突击更有效。", "No matter how busy work gets, I set aside some time to review Chinese because consistent practice is more effective than last-minute studying."]
+  ],
+  "不仅": [
+    ["这次培训不仅介绍了新的操作流程，还安排了实际练习，让大家能够把学到的内容应用在工作中。", "The training not only introduced the new operating procedure but also included practical exercises so that everyone could apply what they learned at work."],
+    ["学习一门语言不仅要记住单词和语法，还要多听真实对话，并尝试在不同场合使用这些表达。", "Learning a language requires more than memorising words and grammar; you also need to listen to real conversations and use the expressions in different situations."]
+  ],
+  "步": [
+    ["开始新的学习计划时，不必急着一次完成所有内容；先把每天要做的事分成几个小步骤，反而更容易坚持。", "When starting a new study plan, there is no need to finish everything at once. Breaking each day into small steps makes it easier to keep going."],
+    ["在决定下一步怎么做以前，我们应该先了解问题的原因，并确认目前掌握的信息是否完整。", "Before deciding what to do next, we should understand the cause of the problem and confirm that the information we have is complete."]
+  ],
+  "我": [
+    ["我原本以为这项工作很简单，真正开始以后才发现需要考虑的细节比想象中多得多。", "I originally thought this task would be simple, but once I started, I realised there were far more details to consider than I had expected."],
+    ["如果你不确定应该怎样填写这份资料，可以先发给我，我检查以后再告诉你需要修改的地方。", "If you are unsure how to complete this document, send it to me first and I will check it before telling you what needs to be changed."]
+  ],
+  "爱": [
+    ["虽然我们平时不常把这些话说出口，但我一直很爱我的家人，也很珍惜和他们相处的时间。", "Although we do not often say these things aloud, I have always loved my family and treasured the time I spend with them."],
+    ["她很爱听现场音乐，只要有喜欢的歌手来附近演出，就会提前安排时间买票。", "She loves listening to live music and plans ahead to buy tickets whenever one of her favourite singers performs nearby."]
+  ],
+  "每天": [
+    ["我每天都会花一点时间复习以前学过的词语，因为只有反复使用，才能慢慢把新知识变成自己的表达。", "I spend a little time every day reviewing words I have learned because repeated use helps turn new knowledge into my own expressions."],
+    ["他每天早上先查看当天的工作安排，再决定哪些事情需要优先处理，避免到了下午才发现时间不够。", "Every morning, he checks the day's schedule and decides which tasks need priority so that he does not discover too late that there is not enough time."]
+  ],
+  "也": [
+    ["我本来以为只有我对这部纪录片感兴趣，没想到同事也看过，而且还推荐了几本相关的书。", "I thought I was the only one interested in this documentary, but a colleague had seen it too and even recommended several related books."],
+    ["如果你觉得这个方法适合自己，也可以先试用一段时间，再决定要不要继续。", "If you think this method suits you, you can also try it for a while before deciding whether to continue."]
+  ],
+  "都": [
+    ["我们组里的同事都提前看过这份资料，所以讨论时很快就找到了需要解决的问题。", "Everyone on our team had read the material beforehand, so we quickly identified the issues that needed to be addressed."],
+    ["出发以前，我已经把车票、酒店地址和重要的联系方式都整理在手机里了。", "Before leaving, I had already saved the tickets, hotel address and important contact details on my phone."]
+  ],
+  "还": [
+    ["会议已经结束了，不过我还有两个细节没有确认，想再跟负责的同事沟通一下。", "The meeting has finished, but there are still two details I have not confirmed, so I want to discuss them with the colleague responsible."],
+    ["这家书店除了卖中文教材，还提供安静的阅读空间，周末也会举办语言交流活动。", "Besides selling Chinese textbooks, this bookshop also provides a quiet reading space and holds language-exchange events at weekends."]
+  ],
+  "能": [
+    ["如果你今天能提前完成手上的工作，我们就可以一起检查数据，然后再整理最终报告。", "If you can finish your current work early today, we can check the data together and then prepare the final report."],
+    ["我不确定明天能不能准时到达，因为早上的交通情况可能会影响整个行程。", "I am not sure whether I can arrive on time tomorrow because the morning traffic may affect the whole journey."]
+  ],
+  "那": [
+    ["如果你已经确认了出发时间，那我们就先订车票，住宿的事情可以到了以后再安排。", "If you have confirmed the departure time, then we can book the tickets first and arrange accommodation after we arrive."],
+    ["你觉得这个时间不方便吗？那我们可以改到星期六下午，大家都比较容易参加。", "Is this time inconvenient for you? In that case, we can move it to Saturday afternoon when it will be easier for everyone to attend."]
+  ],
+  "过": [
+    ["我以前去过几次上海，每次都会安排时间参观博物馆，也喜欢在附近的小巷里散步。", "I have been to Shanghai several times. I always make time to visit museums and enjoy walking through the nearby lanes."],
+    ["这本书我已经读过一遍了，不过里面有些表达很实用，我打算再读一次并做笔记。", "I have already read this book once, but some of its expressions are useful, so I plan to read it again and take notes."]
+  ],
+  "要": [
+    ["我原本只要检查几份文件，没想到又发现了新的问题，因此需要和团队重新确认完成时间。", "I originally only needed to check a few documents, but I found new issues and therefore need to reconfirm the completion date with the team."],
+    ["如果明天要向客户介绍这个方案，今天就应该先准备好数据和可能被问到的问题。", "If we need to present this proposal to the client tomorrow, we should prepare the data and possible questions today."]
+  ],
+  "说": [
+    ["她没有直接说自己的想法，而是先听完每个人的意见，再解释为什么建议调整原来的计划。", "She did not state her opinion immediately; instead, she listened to everyone before explaining why she recommended changing the original plan."],
+    ["听别人说中文时，不要只注意单个词的意思，也要留意语气、停顿和上下文。", "When listening to someone speak Chinese, pay attention not only to individual words but also to tone, pauses and context."]
+  ],
+  "看": [
+    ["我晚上通常会看一会儿新闻，了解当天发生的事情，然后再读几页中文书练习阅读。", "I usually watch or read the news for a while in the evening, then read a few pages of a Chinese book for practice."],
+    ["选购电子产品以前，我会先看不同品牌的评价，再比较功能、价格和售后服务。", "Before buying electronic products, I look at reviews of different brands and compare their features, prices and after-sales service."]
+  ],
+  "教": [
+    ["大学老师不仅教我们理论知识，还会安排实验和小组讨论，让我们了解怎样把知识应用到实际问题中。", "University lecturers teach us theory and also organise experiments and group discussions so that we learn how to apply our knowledge to real problems."],
+    ["她教孩子学中文时，不会要求他们一次记住很多词，而是通过故事和游戏帮助他们理解。", "When teaching children Chinese, she does not ask them to memorise many words at once; instead, she uses stories and games to help them understand."]
+  ]
+};
+
+
 function isWeakExample(item, pair) {
   const zh = String(pair[0] || "").trim();
   const en = String(pair[1] || "").trim();
@@ -786,7 +906,7 @@ function getVariedExamplePair(item, seed) {
   const pair = [String(item.xz || "").trim(), String(item.xe || "").trim()];
   const hanziCount = Array.from(pair[0]).filter(function (ch) { return /[\u3400-\u9fff]/.test(ch); }).length;
   const longBank = LONG_EXAMPLE_OVERRIDES[hanzi];
-  const bank = REAL_LIFE_EXAMPLE_OVERRIDES[hanzi] || longBank || EXAMPLE_BANK[hanzi];
+  const bank = CRITICAL_EXAMPLE_OVERRIDES[hanzi] || REAL_LIFE_EXAMPLE_OVERRIDES[hanzi] || longBank || EXAMPLE_BANK[hanzi];
   const weak = isWeakExample(item, pair);
   if (Array.isArray(bank) && bank.length && (weak || hanziCount < 18 || state.exampleSeed > 0)) {
     const idx = seededValue(hanzi + ":" + String(seed || 0), state.exampleSeed + 1) % bank.length;
@@ -2022,6 +2142,101 @@ function renderAll() {
   renderCueCards();
 }
 
+
+function downloadFilteredPdf() {
+  const rows = state.filtered.slice().sort(function (a, b) {
+    const keyA = stripPinyinForSort(a.p || a.pk || a.h);
+    const keyB = stripPinyinForSort(b.p || b.pk || b.h);
+    return keyA.localeCompare(keyB) || String(a.h).localeCompare(String(b.h), "zh-Hans-CN");
+  });
+  if (!rows.length) {
+    alert("There are no vocabulary entries in the current filter.");
+    return;
+  }
+
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    alert("Please allow pop-ups for this site to export the PDF.");
+    return;
+  }
+
+  const esc = escapeHtml;
+  const bodyRows = [];
+  let currentLetter = "";
+  rows.forEach(function (item) {
+    const pinyin = String(item.p || "").replace(/\\s+/g, "");
+    const normalizedPinyin = stripPinyinForSort(pinyin);
+    const firstLetter = (normalizedPinyin.match(/[a-z]/i) || ["#"])[0].toUpperCase();
+    if (firstLetter !== currentLetter) {
+      currentLetter = firstLetter;
+      bodyRows.push('<tr class="letter-row"><td colspan="4">' + esc(currentLetter) + '</td></tr>');
+    }
+    const lesson = item.lesson === undefined || item.lesson === null || item.lesson === "" ? "—" : String(item.lesson);
+    bodyRows.push(
+      '<tr class="vocab-row">' +
+        '<td class="word">' + esc(item.h) + '</td>' +
+        '<td class="pinyin">' + esc(pinyin || "—") + '</td>' +
+        '<td class="meaning">' + esc(item.e || "—") + '</td>' +
+        '<td class="lesson">' + esc(lesson) + '</td>' +
+      '</tr>'
+    );
+  });
+
+  const filterKeyword = $("filter-keyword").value.trim();
+  const filterFamily = $("filter-family").value.trim();
+  const filterSummary = [
+    filterKeyword ? "Search: " + filterKeyword : "",
+    filterFamily ? "Character family: " + filterFamily : "",
+    "Entries: " + rows.length.toLocaleString()
+  ].filter(Boolean).join(" · ");
+  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>Mandarin Vocabulary List</title>' +
+    '<style>' +
+      '@page{size:A4 landscape;margin:12mm 10mm 14mm}' +
+      '*{box-sizing:border-box}' +
+      'body{font-family:Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;color:#161616;margin:0;font-size:10.5pt}' +
+      '.pdf-meta{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 9px;color:#555;font-size:8.5pt}' +
+      '.pdf-title{font-size:16pt;font-weight:700;color:#242424;margin:0 0 3px}' +
+      'table{width:100%;border-collapse:collapse;table-layout:fixed}' +
+      'col.word-col{width:18%}col.pinyin-col{width:19%}col.meaning-col{width:53%}col.lesson-col{width:10%}' +
+      'thead{display:table-header-group}' +
+      'thead th{background:#303030;color:#fff;text-align:left;font-size:11pt;font-weight:500;padding:7px 9px;border:0}' +
+      'tbody td{padding:5px 9px;border-bottom:1px solid #c9c9c9;vertical-align:middle;overflow-wrap:anywhere}' +
+      'tbody tr{break-inside:avoid;page-break-inside:avoid}' +
+      '.letter-row td{background:#e5e5e5;font-size:11pt;font-weight:700;text-align:center;padding:5px;border-bottom:1px solid #bdbdbd;letter-spacing:.08em}' +
+      '.word{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14pt}' +
+      '.pinyin{font-size:11.5pt;white-space:nowrap}' +
+      '.meaning{font-size:10.5pt;line-height:1.32}' +
+      '.lesson{text-align:center;font-size:11pt}' +
+      '.pdf-footer{margin-top:9px;padding-top:5px;border-top:1px solid #d0d0d0;color:#666;font-size:7.5pt;line-height:1.35}' +
+      '@media screen{body{padding:16px;background:#f2f2f2}.pdf-page{max-width:1100px;margin:0 auto;background:#fff;padding:18px;box-shadow:0 2px 14px #0001}}' +
+      '@media print{.pdf-page{padding:0}.pdf-footer{position:static}}' +
+    '</style></head><body><main class="pdf-page">' +
+    '<div class="pdf-meta"><div><h1 class="pdf-title">Mandarin Vocabulary List</h1><div>' + esc(filterSummary) + '</div></div><div>Exported ' + esc(new Date().toLocaleDateString()) + '</div></div>' +
+    '<table><colgroup><col class="word-col"><col class="pinyin-col"><col class="meaning-col"><col class="lesson-col"></colgroup>' +
+    '<thead><tr><th>Word 词语</th><th>Pinyin 拼音</th><th>English Meaning</th><th>Lesson</th></tr></thead>' +
+    '<tbody>' + bodyRows.join("") + '</tbody></table>' +
+    '<footer class="pdf-footer">Dictionary definitions are based on CC-CEDICT (MDBG), snapshot dated 13 December 2026, licensed under CC BY-SA 4.0. The current vocabulary source does not contain a separate lesson mapping; Lesson is shown as — rather than substituting the HSK level.</footer>' +
+    '</main></body></html>';
+
+  printWindow.document.open();
+  printWindow.document.write(html);
+  printWindow.document.close();
+  printWindow.focus();
+  window.setTimeout(function () {
+    printWindow.print();
+  }, 500);
+}
+
+function stripPinyinForSort(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/ü/g, "v")
+    .toLowerCase();
+}
+
 function downloadCsv() {
   const header = ["hanzi", "pinyin", "english", "chars", "level", "hsk", "example_zh", "example_en"];
   const rows = state.filtered.map((item, index) => {
@@ -2093,6 +2308,7 @@ function wireEvents() {
     applyFilters();
   });
   $("btn-download-csv").addEventListener("click", downloadCsv);
+  $("btn-download-pdf").addEventListener("click", downloadFilteredPdf);
   $("stroke-picker").addEventListener("change", () => renderStrokeChar($("stroke-picker").value));
   $("stroke-custom").addEventListener("input", () => {
     const char = extractFirstHanzi($("stroke-custom").value);
