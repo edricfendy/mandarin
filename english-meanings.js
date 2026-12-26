@@ -288,7 +288,24 @@
     "附近": ["fù jìn", "nearby; in the vicinity"],
     "比较": ["bǐ jiào", "relatively; comparatively; quite"],
     "中文": ["zhōng wén", "Chinese language; written Chinese"],
-    "中国": ["zhōng guó", "China"]
+    "中国": ["zhōng guó", "China"],
+    "行": ["xíng", "to walk; to go; to do; capable; okay; all right"],
+    "号": ["hào", "number; date; mark; sign; size"],
+    "场": ["chǎng", "place for an activity; scene; measure word for events"],
+    "正": ["zhèng", "correct; proper; main; exactly; just"],
+    "跑": ["pǎo", "to run; to run away; to move quickly"],
+    "读": ["dú", "to read; to study; to attend school"],
+    "底": ["dǐ", "bottom; base; background; foundation"],
+    "节": ["jié", "joint; section; part; festival; to save"],
+    "胜": ["shèng", "victory; success; to win; to defeat"],
+    "格": ["gé", "standard; pattern; style; character"],
+    "尺": ["chǐ", "Chinese foot; ruler"],
+    "占": ["zhàn", "to occupy; to take up; to account for"],
+    "鸟": ["niǎo", "bird"],
+    "合": ["hé", "to close; to join; to fit; together"],
+    "板": ["bǎn", "board; plank; plate"],
+    "吓": ["xià", "to frighten; to scare"],
+    "台": ["tái", "platform; stage; desk; table; station; measure word for machines"]
   };
 
   function exactPinyinKey(value) {
@@ -370,27 +387,39 @@
     }
 
     const groups = parseMeaningGroups(item);
-    const selectedGroup = groups.find(function (group) {
+    const preferredGroup = groups.find(function (group) {
       return group.pinyin && broadPinyinKey(group.pinyin) === broadPinyinKey(selectedReading);
     }) || groups.find(function (group) { return group.pinyin; }) || groups[0];
+    const orderedGroups = preferredGroup
+      ? [preferredGroup].concat(groups.filter(function (group) { return group !== preferredGroup; }))
+      : groups;
+    let selectedGroup = preferredGroup;
+    let unique = [];
 
-    const senses = String(selectedGroup && selectedGroup.text || item.e || "")
-      .split(/[;；]/)
-      .map(cleanSense)
-      .filter(Boolean);
-    const unique = [];
-    senses.forEach(function (sense) {
-      if (!unique.some(function (existing) {
-        return broadPinyinKey(existing) === broadPinyinKey(sense);
-      })) unique.push(sense);
-    });
+    for (const group of orderedGroups) {
+      const senses = String(group && group.text || "")
+        .split(/[;；]/)
+        .map(cleanSense)
+        .filter(Boolean);
+      const groupSenses = [];
+      senses.forEach(function (sense) {
+        if (!groupSenses.some(function (existing) {
+          return broadPinyinKey(existing) === broadPinyinKey(sense);
+        })) groupSenses.push(sense);
+      });
+      if (groupSenses.length) {
+        selectedGroup = group;
+        unique = groupSenses;
+        break;
+      }
+    }
 
     let meaning = unique.slice(0, 3).join("; ");
     if (!meaning) meaning = "See full dictionary entry";
     if (meaning.length > 115) {
       meaning = meaning.slice(0, 112).replace(/\s+\S*$/, "") + "…";
     }
-    return { pinyin: selectedReading, meaning: meaning };
+    return { pinyin: (selectedGroup && selectedGroup.pinyin) || selectedReading, meaning: meaning };
   }
 
   function prepare(vocabulary) {
