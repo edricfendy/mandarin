@@ -1101,10 +1101,11 @@ function isWeakExample(item, pair) {
 
 function buildFallbackExamplePair(item, seed) {
   const hanzi = String(item.h || "").trim();
-  const dictionaryText = String(item.e || "this word").trim();
-  const firstReading = dictionaryText.split(/\s*\|\s*/)[0].trim();
-  const fullMeaning = firstReading.replace(/^[^:]+:\s*/, "").trim() || dictionaryText;
-  const meaning = fullMeaning.split(/[;；]/)[0].replace(/^\([^)]*\)\s*/, "").replace(/[.;,]+$/, "").trim() || "this word";
+  const fullMeaning = learnerMeaning(item) || "this word";
+  const meaning = fullMeaning.split(/[;；]/)[0]
+    .replace(/^\([^)]*\)\s*/, "")
+    .replace(/[.;,]+$/, "")
+    .trim() || "this word";
   const meaningLower = fullMeaning.toLowerCase();
   const idx = seededValue(hanzi, Number(seed || 0) + 31) % 5;
   const pick = function (examples) { return examples[idx % examples.length]; };
