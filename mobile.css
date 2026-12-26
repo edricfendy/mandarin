@@ -1,0 +1,589 @@
+/* Mobile-first usability layer. Loaded after the main and learning stylesheets. */
+:root {
+  --mobile-gutter: clamp(14px, 3.5vw, 22px);
+  --mobile-tap: 44px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  width: 100%;
+  overflow-x: clip;
+}
+
+#app,
+.main-content,
+.tab-panel,
+#learn-root,
+.reading-library,
+.ai-shell {
+  min-width: 0;
+  max-width: 100%;
+}
+
+button,
+.btn,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(217, 98, 0, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .main-content {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 var(--mobile-gutter) calc(30px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sidebar {
+    width: min(320px, calc(100vw - 44px));
+    max-width: calc(100vw - 44px);
+    z-index: 1000;
+    box-shadow: 18px 0 48px rgba(46, 29, 14, 0.2);
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .sidebar-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    min-height: 64px;
+    background: var(--bg-surface);
+  }
+
+  .sidebar-toggle,
+  .sidebar-close {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 var(--mobile-tap);
+    width: var(--mobile-tap);
+    height: var(--mobile-tap);
+    min-width: var(--mobile-tap);
+    min-height: var(--mobile-tap);
+    padding: 0;
+  }
+
+  .sidebar-body {
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .filter-input,
+  .filter-select,
+  .filter-group input,
+  .filter-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--mobile-tap);
+    font-size: 16px;
+  }
+
+  .filter-checkbox-wrap {
+    min-height: var(--mobile-tap);
+    align-items: center;
+  }
+
+  .chip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .chip {
+    min-height: 40px;
+    padding: 8px 6px;
+  }
+
+  .app-header {
+    align-items: flex-start;
+    gap: 10px;
+    padding: calc(14px + env(safe-area-inset-top)) 0 12px;
+  }
+
+  .app-title-block {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .app-title {
+    font-size: clamp(19px, 3.2vw, 23px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .app-subtitle {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 calc(-1 * var(--mobile-gutter)) 18px;
+    padding: 0 var(--mobile-gutter);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    scroll-padding-inline: var(--mobile-gutter);
+  }
+
+  .tab-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 10px 13px;
+    font-size: 13px;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+
+  .tab-panel,
+  .tab-panel > *,
+  .panel-actions,
+  .practice-setup,
+  .ai-toolbar,
+  .hsk-settings-card {
+    min-width: 0;
+  }
+
+  .panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .panel-actions .btn {
+    flex: 1 1 180px;
+    min-height: var(--mobile-tap);
+  }
+
+  .table-wrap,
+  .hsk-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+
+  .data-table {
+    min-width: 980px;
+  }
+
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .metric-card {
+    min-width: 0;
+  }
+
+  .stroke-controls-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stroke-controls-row .form-group {
+    min-width: 0;
+  }
+
+  .stroke-widget {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .stroke-widget svg,
+  .stroke-widget canvas {
+    max-width: 100%;
+  }
+
+  .ai-shell,
+  .ai-chat-log {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ai-chat-log {
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+  }
+
+  .ai-chat-form {
+    min-width: 0;
+  }
+
+  .ai-chat-input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .ai-action-stack .btn,
+  .practice-setup .btn,
+  .hsk-settings-card .btn {
+    min-height: var(--mobile-tap);
+  }
+
+  .reading-library,
+  .reading-detail-card,
+  .reading-chinese,
+  .reading-translation {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .reading-chinese {
+    word-break: normal;
+  }
+
+  .topic-grid,
+  .reading-category-grid,
+  .reading-article-grid {
+    min-width: 0;
+  }
+
+  .topic-card,
+  .reading-category-card,
+  .reading-article-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .learn-phone,
+  .flash-card,
+  .quiz-choices {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .learn-actions .btn,
+  .quiz-choice {
+    min-height: var(--mobile-tap);
+  }
+
+  .cue-card,
+  .cue-card-content {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .main-content {
+    padding-right: 14px;
+    padding-left: 14px;
+    padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  }
+
+  .app-header {
+    gap: 9px;
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+
+  .sidebar-toggle {
+    font-size: 20px;
+  }
+
+  .app-title {
+    font-size: 19px;
+  }
+
+  .app-subtitle {
+    font-size: 11px;
+  }
+
+  .tab-bar {
+    margin-right: -14px;
+    margin-left: -14px;
+    padding-right: 14px;
+    padding-left: 14px;
+    margin-bottom: 15px;
+  }
+
+  .tab-btn {
+    min-height: 45px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .panel-title {
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .panel-desc {
+    font-size: 13px;
+  }
+
+  .panel-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-card {
+    padding: 13px;
+  }
+
+  .stroke-controls-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ai-toolbar .form-group,
+  .ai-toolbar .filter-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ai-speak-toggle {
+    min-height: var(--mobile-tap);
+    display: flex;
+    align-items: center;
+  }
+
+  .ai-chat-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ai-action-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ai-action-stack .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ai-message {
+    max-width: 94%;
+    overflow-wrap: anywhere;
+  }
+
+  .practice-setting,
+  .hsk-setting,
+  .form-group {
+    min-width: 0;
+  }
+
+  .practice-setup .filter-select,
+  .hsk-settings-card .filter-select,
+  .form-group .filter-select,
+  .form-group .filter-input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--mobile-tap);
+    font-size: 16px;
+  }
+
+  .practice-start,
+  .hsk-start-button {
+    width: 100%;
+  }
+
+  .reading-category-grid,
+  .reading-article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .reading-detail-card {
+    padding: 15px;
+  }
+
+  .reading-chinese {
+    padding: 14px;
+    font-size: 17px;
+    line-height: 2;
+  }
+
+  .reading-action-row .btn {
+    flex: 1 1 130px;
+    min-height: var(--mobile-tap);
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .topic-card {
+    padding: 13px;
+  }
+
+  .learn-hero {
+    padding: 20px 17px;
+    border-radius: 18px;
+  }
+
+  .learn-hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .learn-home-toolbar {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .learn-level-filters {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .learn-level-filter {
+    flex: 1 1 calc(50% - 6px);
+    min-height: 40px;
+  }
+
+  .learn-phone {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .flash-card {
+    padding: 24px 16px;
+  }
+
+  .flash-hanzi {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(44px, 13vw, 64px);
+  }
+
+  .flash-hanzi.is-long {
+    font-size: clamp(34px, 10vw, 48px);
+  }
+
+  .learn-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .learn-actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cue-card {
+    min-height: 210px;
+    padding: 20px 16px;
+  }
+
+  .cue-face-front-hanzi {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .hsk-settings-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hsk-settings-card .hsk-start-button {
+    grid-column: auto;
+  }
+
+  .hsk-session-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hsk-test-footer {
+    align-items: stretch;
+  }
+
+  .hsk-test-footer .btn {
+    width: 100%;
+  }
+
+  .hsk-sentence-input {
+    min-height: 120px;
+    font-size: 17px;
+  }
+
+  .hsk-score-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-tip {
+    padding: 13px;
+    font-size: 12px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-title {
+    font-size: 17px;
+  }
+
+  .app-subtitle {
+    font-size: 10px;
+  }
+
+  .topic-grid,
+  .reading-category-grid,
+  .reading-article-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learn-actions,
+  .ai-action-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
