@@ -2424,11 +2424,14 @@ function downloadFilteredPdf() {
     const pinyin = String(item.p || "").replace(/\s+/g, "");
     const normalizedPinyin = stripPinyinForSort(pinyin);
     const firstLetter = (normalizedPinyin.match(/[a-z]/i) || ["#"])[0].toUpperCase();
+
     if (firstLetter !== currentLetter) {
       currentLetter = firstLetter;
       bodyRows.push('<tr class="letter-row"><td colspan="4">' + esc(currentLetter) + '</td></tr>');
     }
-    const lesson = item.lesson === undefined || item.lesson === null || item.lesson === "" ? "—" : String(item.lesson);
+
+    const lessonValue = item.lesson ?? item.lessonNumber ?? item.lesson_number ?? "";
+    const lesson = lessonValue === "" || lessonValue === null ? "—" : String(lessonValue);
     bodyRows.push(
       '<tr class="vocab-row">' +
         '<td class="word">' + esc(item.h) + '</td>' +
@@ -2446,44 +2449,78 @@ function downloadFilteredPdf() {
     filterFamily ? "Character family: " + filterFamily : "",
     "Entries: " + rows.length.toLocaleString()
   ].filter(Boolean).join(" · ");
+
   const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>Mandarin Vocabulary List</title>' +
     '<style>' +
-      '@page{size:A4 landscape;margin:12mm 10mm 14mm}' +
+      '@page{size:A4 landscape;margin:9mm 9mm 11mm}' +
       '*{box-sizing:border-box}' +
-      'body{font-family:Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;color:#161616;margin:0;font-size:10.5pt}' +
-      '.pdf-meta{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 9px;color:#555;font-size:8.5pt}' +
-      '.pdf-title{font-size:16pt;font-weight:700;color:#242424;margin:0 0 3px}' +
-      'table{width:100%;border-collapse:collapse;table-layout:fixed}' +
-      'col.word-col{width:18%}col.pinyin-col{width:19%}col.meaning-col{width:53%}col.lesson-col{width:10%}' +
+      'html,body{width:100%;margin:0;padding:0;background:#fff;color:#202124;font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'body{font-size:9.5pt;line-height:1.35}' +
+      '.pdf-page{width:100%;max-width:none;margin:0;padding:0;background:#fff}' +
+      '.pdf-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid #c9cdd2;color:#59616a;font-size:8pt;break-inside:avoid;page-break-inside:avoid}' +
+      '.pdf-title{font-size:15pt;line-height:1.15;font-weight:700;color:#202124;margin:0 0 3px}' +
+      '.pdf-filter{font-size:8pt;color:#59616a}' +
+      '.pdf-date{white-space:nowrap;text-align:right}' +
+      'table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}' +
+      'col.word-col{width:15%}col.pinyin-col{width:18%}col.meaning-col{width:57%}col.lesson-col{width:10%}' +
       'thead{display:table-header-group}' +
-      'thead th{background:#303030;color:#fff;text-align:left;font-size:11pt;font-weight:500;padding:7px 9px;border:0}' +
-      'tbody td{padding:5px 9px;border-bottom:1px solid #c9c9c9;vertical-align:middle;overflow-wrap:anywhere}' +
-      'tbody tr{break-inside:avoid;page-break-inside:avoid}' +
-      '.letter-row td{background:#e5e5e5;font-size:11pt;font-weight:700;text-align:center;padding:5px;border-bottom:1px solid #bdbdbd;letter-spacing:.08em}' +
-      '.word{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14pt}' +
-      '.pinyin{font-size:11.5pt;white-space:nowrap}' +
-      '.meaning{font-size:10.5pt;line-height:1.32}' +
-      '.lesson{text-align:center;font-size:11pt}' +
-      '.pdf-footer{margin-top:9px;padding-top:5px;border-top:1px solid #d0d0d0;color:#666;font-size:7.5pt;line-height:1.35}' +
-      '@media screen{body{padding:16px;background:#f2f2f2}.pdf-page{max-width:1100px;margin:0 auto;background:#fff;padding:18px;box-shadow:0 2px 14px #0001}}' +
-      '@media print{.pdf-page{padding:0}.pdf-footer{position:static}}' +
+      'thead tr{break-inside:avoid;page-break-inside:avoid}' +
+      'thead th{background:#343434!important;color:#fff!important;text-align:left;font-size:9.5pt;font-weight:600;padding:7px 8px;border:0;vertical-align:middle}' +
+      'tbody td{padding:5px 8px;border-bottom:.6pt solid #cbd0d5;vertical-align:middle;overflow-wrap:break-word;word-wrap:break-word}' +
+      'tbody tr.vocab-row{break-inside:avoid;page-break-inside:avoid}' +
+      'tbody tr.letter-row{break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}' +
+      '.letter-row td{background:#e8e9eb!important;color:#202124;text-align:center;font-size:10pt;font-weight:700;letter-spacing:.08em;padding:5px 8px;border-top:1px solid #b7bdc4;border-bottom:1px solid #b7bdc4}' +
+      '.word{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;font-size:12pt;font-weight:500;white-space:nowrap}' +
+      '.pinyin{font-size:9.5pt;white-space:nowrap}' +
+      '.meaning{font-size:9pt;line-height:1.38}' +
+      '.lesson{text-align:center;font-size:10pt;white-space:nowrap}' +
+      '.pdf-footer{margin-top:8px;padding-top:5px;border-top:.6pt solid #cbd0d5;color:#66707a;font-size:7pt;line-height:1.35;break-inside:avoid;page-break-inside:avoid}' +
+      '@media screen{' +
+        'body{padding:20px;background:#edf0f4}' +
+        '.pdf-page{max-width:1180px;margin:0 auto;padding:22px 24px;background:#fff;box-shadow:0 4px 20px rgba(20,30,45,.10)}' +
+      '}' +
+      '@media print{' +
+        'html,body{width:auto;margin:0!important;padding:0!important;background:#fff!important}' +
+        '.pdf-page{width:100%;max-width:none;margin:0;padding:0;box-shadow:none}' +
+        '.pdf-meta{margin-bottom:7px}' +
+        'thead th,.letter-row td{-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+        'a{color:inherit;text-decoration:none}' +
+      '}' +
     '</style></head><body><main class="pdf-page">' +
-    '<div class="pdf-meta"><div><h1 class="pdf-title">Mandarin Vocabulary List</h1><div>' + esc(filterSummary) + '</div></div><div>Exported ' + esc(new Date().toLocaleDateString()) + '</div></div>' +
+    '<header class="pdf-meta"><div><h1 class="pdf-title">Mandarin Vocabulary List</h1><div class="pdf-filter">' + esc(filterSummary) + '</div></div><div class="pdf-date">Exported ' + esc(new Date().toLocaleDateString()) + '</div></header>' +
     '<table><colgroup><col class="word-col"><col class="pinyin-col"><col class="meaning-col"><col class="lesson-col"></colgroup>' +
     '<thead><tr><th>Word 词语</th><th>Pinyin 拼音</th><th>English Meaning</th><th>Lesson</th></tr></thead>' +
     '<tbody>' + bodyRows.join("") + '</tbody></table>' +
-    '<footer class="pdf-footer">Dictionary definitions are based on CC-CEDICT (MDBG), snapshot dated 25 December 2026, licensed under CC BY-SA 4.0. The current vocabulary source does not contain a separate lesson mapping; Lesson is shown as — rather than substituting the HSK level.</footer>' +
+    '<footer class="pdf-footer">Dictionary definitions are based on CC-CEDICT (MDBG), snapshot dated 25 December 2026, licensed under CC BY-SA 4.0. Lesson values are shown only when they are present in the vocabulary data.</footer>' +
     '</main></body></html>';
 
   printWindow.document.open();
   printWindow.document.write(html);
   printWindow.document.close();
   printWindow.focus();
-  window.setTimeout(function () {
-    printWindow.print();
-  }, 500);
+
+  const waitForLayout = function () {
+    const fontsReady = printWindow.document.fonts && printWindow.document.fonts.ready;
+    return Promise.resolve(fontsReady).catch(function () {}).then(function () {
+      return new Promise(function (resolve) {
+        const raf = printWindow.requestAnimationFrame || function (callback) { return setTimeout(callback, 50); };
+        raf.call(printWindow, function () {
+          raf.call(printWindow, resolve);
+        });
+      });
+    });
+  };
+
+  waitForLayout().then(function () {
+    if (!printWindow.closed) {
+      printWindow.focus();
+      printWindow.print();
+    }
+  }).catch(function () {
+    if (!printWindow.closed) printWindow.print();
+  });
 }
 
 function stripPinyinForSort(value) {
