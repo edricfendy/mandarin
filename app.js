@@ -344,12 +344,15 @@ function submitPracticeAnswer(answer) {
   if (!state.practiceQuestion || state.practiceAnswered) return;
   const item = state.practiceQuestion.item;
   const typed = normalize(answer);
-  const correct = [item.h, item.p, item.pk].some(function (value) {
-    return value && normalize(value) === typed;
+  const typedPinyin = typed.replace(/\s/g, "");
+  const pinyinOptions = [item.p, item.pk].filter(Boolean).flatMap(function (value) {
+    return String(value).split(/\s*\/\s*/).map(function (part) {
+      return normalize(part).replace(/\s/g, "");
+    });
   });
+  const correct = normalize(item.h) === typed || pinyinOptions.includes(typedPinyin);
   completePracticeAnswer(correct, answer);
 }
-
 function completePracticeAnswer(correct, selectedAnswer) {
   if (state.practiceAnswered || !state.practiceQuestion) return;
   state.practiceAnswered = true;
@@ -1567,11 +1570,21 @@ function hskAnswerMatches(field, answer, item) {
   if (!actual) return false;
   const expected = normalize(hskTableValue(item, field));
   if (field === "hanzi") return actual === expected;
-  if (field === "pinyin") return actual.replace(/\s/g, "") === expected.replace(/\s/g, "");
-  const alternatives = String(item.e).split(/[;；]/).map(function (part) { return normalize(part); }).filter(Boolean);
+  if (field === "pinyin") {
+    const typedPinyin = actual.replace(/\s/g, "");
+    const options = [item.p, item.pk].filter(Boolean).flatMap(function (value) {
+      return String(value).split(/\s*\/\s*/).map(function (part) {
+        return normalize(part).replace(/\s/g, "");
+      });
+    });
+    return options.includes(typedPinyin);
+  }
+  const alternatives = String(item.e).split(/\s*\|\s*/).flatMap(function (group) {
+    const glosses = group.replace(/^[^:]+:\s*/, "");
+    return glosses.split(/[;；]/).map(function (part) { return normalize(part); }).filter(Boolean);
+  });
   return actual === expected || alternatives.includes(actual) || (actual.length >= 4 && expected.includes(actual));
 }
-
 function renderHskQuestions() {
   const test = state.hskTest;
   if (!test) return renderHskIntro();
