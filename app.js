@@ -1939,7 +1939,6 @@ function renderAll() {
   renderMetrics();
   renderTable();
   renderStroke();
-  renderConversations();
   renderCueCards();
 }
 
