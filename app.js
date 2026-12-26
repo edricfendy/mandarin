@@ -2217,7 +2217,7 @@ function downloadFilteredPdf() {
     '<table><colgroup><col class="word-col"><col class="pinyin-col"><col class="meaning-col"><col class="lesson-col"></colgroup>' +
     '<thead><tr><th>Word 词语</th><th>Pinyin 拼音</th><th>English Meaning</th><th>Lesson</th></tr></thead>' +
     '<tbody>' + bodyRows.join("") + '</tbody></table>' +
-    '<footer class="pdf-footer">Dictionary definitions are based on CC-CEDICT (MDBG), snapshot dated 13 December 2026, licensed under CC BY-SA 4.0. The current vocabulary source does not contain a separate lesson mapping; Lesson is shown as — rather than substituting the HSK level.</footer>' +
+    '<footer class="pdf-footer">Dictionary definitions are based on CC-CEDICT (MDBG), snapshot dated 25 December 2026, licensed under CC BY-SA 4.0. The current vocabulary source does not contain a separate lesson mapping; Lesson is shown as — rather than substituting the HSK level.</footer>' +
     '</main></body></html>';
 
   printWindow.document.open();
