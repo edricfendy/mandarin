@@ -52,21 +52,9 @@ function learnerPinyin(item) {
     : String(item && item.p || "");
 }
 
-function dictionaryDetailsMarkup(item) {
-  const fullMeaning = window.MandarinEnglish
-    ? window.MandarinEnglish.dictionaryMeaning(item)
-    : String(item && item.e || "").trim();
-  const mainMeaning = learnerMeaning(item);
-  const readings = String(item && item.p || "").trim();
-  if (!fullMeaning || (fullMeaning === mainMeaning && !readings.includes("/"))) return "";
-  return '<details class="meaning-details"><summary>Full dictionary senses</summary>' +
-    '<div class="meaning-details-body"><strong>Pronunciations:</strong> ' +
-    escapeHtml(readings || "Not listed") + '<div>' + escapeHtml(fullMeaning) + '</div></div></details>';
-}
-
 function learnerMeaningCell(item) {
   return '<div class="meaning-cell"><span class="meaning-primary">' +
-    escapeHtml(learnerMeaning(item)) + '</span>' + dictionaryDetailsMarkup(item) + '</div>';
+    escapeHtml(learnerMeaning(item)) + '</span></div>';
 }
 
 const PRACTICE_STATS_KEY = "mandarin-quest-stats-v1";
@@ -1353,7 +1341,6 @@ function showSentenceWord(token, pin) {
       '<span class="sentence-popover-pinyin">' + escapeHtml(item.p || "Pinyin unavailable") + '</span>' +
     '</div>' +
     '<div class="sentence-popover-meaning">' + escapeHtml(learnerMeaning(item) || "Meaning not available") + '</div>' +
-      dictionaryDetailsMarkup(item) +
     '<div class="sentence-popover-footer"><span>' + (sentencePopoverPinned ? "Click the word again or × to close" : "Move away to dismiss · Click to keep open") + '</span>' +
       '<button type="button" class="sentence-popover-listen" aria-label="Listen to pronunciation">🔊 Listen</button></div>';
   popover.hidden = false;
