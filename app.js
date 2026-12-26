@@ -818,6 +818,244 @@ const CRITICAL_EXAMPLE_OVERRIDES = {
   ]
 };
 
+// Additional longer examples for very common function words and short headwords.
+// These avoid forcing particles, classifiers and prepositions into noun/verb templates.
+const HIGH_FREQUENCY_EXAMPLE_OVERRIDES = {
+  "这": [
+    ["我今天收到一份新的检查报告，里面有几个地方需要确认，尤其是这几个数字和上次记录的不一致。", "I received a new inspection report today. A few points need checking, especially because these figures do not match the previous record."],
+    ["这家咖啡店离地铁站很近，环境也比较安静，所以我常常在周末带一本书来这里。", "This café is close to the metro station and fairly quiet, so I often bring a book here at weekends."]
+  ],
+  "就": [
+    ["如果你已经看完这份资料，就把需要修改的地方标出来，我们下午可以一起讨论。", "If you have finished reading the material, mark the sections that need changing and we can discuss them together this afternoon."],
+    ["他刚收到客户的消息，就马上联系负责的同事，确认新的交货日期会不会影响生产安排。", "As soon as he received the client's message, he contacted the colleague in charge to check whether the new delivery date would affect production."]
+  ],
+  "个": [
+    ["我们部门这周安排了三个培训，每个培训结束以后都会留出时间，让员工提出工作中遇到的问题。", "Our department has arranged three training sessions this week. Each session will include time for employees to raise work-related questions."],
+    ["我还有一个问题想确认，就是这份报告里的数据是否已经经过第二个人检查。", "There is one more point I would like to confirm: has someone else checked the data in this report?"]
+  ],
+  "和": [
+    ["我会先把需要完成的事项和预计日期整理出来，再和同事确认分工，避免遗漏重要任务。", "I will organise the tasks and expected dates first, then confirm responsibilities with my colleagues to avoid missing anything important."],
+    ["这次旅行我想去看看当地的博物馆和传统市场，也想尝试几种以前没有吃过的食物。", "On this trip, I want to visit local museums and traditional markets, and try some food I have never eaten before."]
+  ],
+  "我们": [
+    ["我们原本计划星期五完成所有检查，不过有几份资料还没有收到，所以决定把最后确认安排在下星期。", "We originally planned to finish all inspections on Friday, but some documents have not arrived, so we moved the final confirmation to next week."],
+    ["如果我们先把问题的原因弄清楚，再讨论解决方法，整个团队就比较容易达成共识。", "If we understand the cause of the problem before discussing solutions, it will be easier for the whole team to reach an agreement."]
+  ],
+  "一": [
+    ["这次会议只有一个重点，就是确认新流程能不能在不影响生产的情况下顺利执行。", "This meeting has just one main purpose: to confirm whether the new process can be implemented smoothly without affecting production."],
+    ["我通常会先完成一件最重要的事情，再处理其他比较紧急但影响较小的工作。", "I usually finish one important task first before moving on to other urgent tasks with a smaller impact."]
+  ],
+  "对": [
+    ["如果你对这个方案还有疑问，可以先把问题列出来，我们再一起比较不同做法的优缺点。", "If you still have questions about this proposal, list them first and we can compare the advantages and disadvantages of the options."],
+    ["这次培训对新员工很有帮助，因为他们可以通过实际练习了解日常工作中需要注意的细节。", "This training is useful for new employees because practical exercises help them understand details that matter in daily work."]
+  ],
+  "上": [
+    ["会议结束后，我把重点内容写在白板上，并拍照发给没有参加会议的同事参考。", "After the meeting, I wrote the key points on the whiteboard and sent a photo to colleagues who could not attend."],
+    ["请把最新版本上传到共享文件夹，旧文件先不要删除，以免之后需要核对修改记录。", "Please upload the latest version to the shared folder. Do not delete the old file yet in case we need to check the revision history."]
+  ],
+  "着": [
+    ["他一边听着音乐，一边整理今天的会议记录，不知不觉就把所有需要处理的事情都完成了。", "He listened to music while organising the meeting notes and finished everything that needed attention before he realised it."],
+    ["门口站着一位客人，手里拿着文件，看起来像是来参加下午的面试。", "A visitor is standing by the entrance holding some documents and seems to have come for this afternoon's interview."]
+  ],
+  "给": [
+    ["我已经把修改后的文件发给负责审核的同事，请他确认内容无误以后再转交给客户。", "I have sent the revised file to the colleague responsible for reviewing it and asked him to forward it to the client after confirming the details."],
+    ["如果你不确定应该联系哪一个部门，可以先告诉我，我会把正确的联系方式给你。", "If you are unsure which department to contact, tell me first and I will give you the correct contact details."]
+  ],
+  "没有": [
+    ["我今天早上没有收到新的邮件，所以先按照昨天确认的版本继续准备会议资料。", "I did not receive any new emails this morning, so I continued preparing the meeting materials using the version confirmed yesterday."],
+    ["虽然这个方案看起来不错，不过目前还没有足够的数据证明它在不同条件下都能保持稳定。", "Although this proposal looks promising, there is not yet enough data to prove that it remains stable under different conditions."]
+  ],
+  "他们": [
+    ["他们原本打算周末去海边，不过天气预报说可能下雨，所以决定先把行程改到下星期。", "They originally planned to go to the beach at the weekend, but the forecast suggested rain, so they moved the trip to next week."],
+    ["如果他们能提前确认参加人数，我们就可以准备合适的会议室和培训材料。", "If they can confirm the number of participants early, we can prepare a suitable meeting room and training materials."]
+  ],
+  "把": [
+    ["请把检查结果填在表格里，并在最后一栏写上检查日期和负责人的姓名，方便之后追踪。", "Please enter the inspection results in the table and add the inspection date and the responsible person's name in the final column for follow-up."],
+    ["出门以前，我会先把护照、车票和酒店地址放进同一个文件夹，避免到了现场才发现找不到。", "Before leaving, I put my passport, tickets and hotel address in the same folder so I do not discover at the destination that something is missing."]
+  ],
+  "被": [
+    ["这份报告昨天被客户退回来了，因为其中几个数字和原始记录对不上，我们需要重新核对。", "The client returned this report yesterday because several figures did not match the original records, so we need to check them again."],
+    ["如果产品在运输过程中被雨水淋湿，外包装可能会受损，因此装货前必须确认货物已经妥善保护。", "If the products get wet during transport, the outer packaging may be damaged, so we must ensure the goods are properly protected before loading."]
+  ],
+  "但": [
+    ["我理解你的想法，但目前掌握的资料还不够完整，我们最好先确认事实，再决定下一步怎么做。", "I understand your point, but the information available is still incomplete. We should confirm the facts before deciding what to do next."],
+    ["这个方法操作起来比较简单，但如果没有统一的检查标准，不同人员得出的结果可能会不一样。", "This method is relatively simple to use, but without a consistent inspection standard, different people may reach different results."]
+  ],
+  "自己": [
+    ["遇到不熟悉的问题时，我通常会先查资料，再向有经验的同事请教，最后把学到的方法整理下来。", "When I encounter an unfamiliar problem, I usually research it first, ask experienced colleagues for advice, and then write down what I have learned."],
+    ["学习语言不能只依靠别人解释，最好也要自己造句、开口练习，并观察真实对话中的表达方式。", "Language learning cannot rely only on other people explaining things. It is also important to make your own sentences, speak and notice expressions used in real conversations."]
+  ],
+  "为": [
+    ["为了减少重复工作，我们把常用资料整理成统一的模板，让每个部门都能按照相同的格式填写。", "To reduce duplicated work, we organised frequently used documents into a standard template so every department can use the same format."],
+    ["这次调整是为了解决之前出现的问题，并不是为了增加额外的工作步骤。", "This change is intended to solve the problems that occurred earlier, not to add extra steps."]
+  ],
+  "吧": [
+    ["今天先把最重要的事情做完吧，剩下的内容明天再继续讨论，这样大家也能早点休息。", "Let's finish the most important tasks today and continue the remaining discussion tomorrow so everyone can rest earlier."],
+    ["如果你还没有决定去哪一家餐厅，我们先看看附近的评价，再选一个交通比较方便的地方吧。", "If you have not decided which restaurant to visit, let's check nearby reviews first and choose somewhere with convenient transport."]
+  ],
+  "得": [
+    ["他解释得很清楚，我终于明白为什么大家都建议先检查数据，再决定下一步怎么做。", "He explained it so clearly that I finally understood why everyone recommends checking the data before deciding what to do next."],
+    ["这次项目进行得比预期顺利，因为每个人都提前确认了自己的工作内容和完成时间。", "The project went more smoothly than expected because everyone confirmed their responsibilities and deadlines in advance."]
+  ],
+  "点": [
+    ["我们可以提前十分钟到会议室，先把投影设备和需要讨论的文件准备好。", "We can arrive at the meeting room ten minutes early and prepare the projector and documents for discussion."],
+    ["如果你觉得这道菜有点辣，可以先加一点水，再尝尝味道是不是比较合适。", "If this dish tastes a little spicy, add a little water first and see whether the flavour becomes more suitable."]
+  ],
+  "没": [
+    ["我今天早上没来得及吃早餐，所以先买了一点面包，准备等忙完以后再好好吃午饭。", "I did not have time for breakfast this morning, so I bought some bread and plan to have a proper lunch after finishing my work."],
+    ["他昨天没看到我的消息，今天早上才回复说已经把需要的文件准备好了。", "He did not see my message yesterday and only replied this morning to say that the required files were ready."]
+  ],
+  "大": [
+    ["这次订单的数量比上次大很多，我们需要提前确认原料库存和生产线的安排，避免影响交货日期。", "This order is much larger than the previous one, so we need to confirm raw-material stock and production-line arrangements early to avoid affecting delivery."],
+    ["这个房间虽然不大，但是采光很好，而且离车站很近，住几天应该会很方便。", "Although this room is not large, it gets plenty of natural light and is close to the station, so staying here for a few days should be convenient."]
+  ],
+  "下": [
+    ["你可以先检查一下这份文件里的日期和数量，如果发现不一致的地方，再通知负责的同事修改。", "You can check the dates and quantities in this document first, then ask the colleague responsible to correct anything inconsistent."],
+    ["我们计划下星期再开一次会议，到时候会把目前还没有解决的问题一起讨论清楚。", "We plan to hold another meeting next week, when we will discuss the issues that have not yet been resolved."]
+  ],
+  "从": [
+    ["从车站走到办公室大约需要十分钟，如果下雨，我通常会改坐公交车，避免文件被淋湿。", "It takes about ten minutes to walk from the station to the office. When it rains, I usually take the bus to keep my documents dry."],
+    ["这次测试从准备样品开始，到整理最终报告结束，每个阶段都需要记录实际操作条件。", "This test runs from sample preparation through to the final report, and the actual operating conditions need to be recorded at every stage."]
+  ],
+  "中": [
+    ["在这次项目讨论中，大家不仅提出了问题，还一起整理出几个可以马上执行的改进方案。", "During this project discussion, everyone raised issues and worked together to identify several improvements that can be implemented immediately."],
+    ["在日常工作中，及时沟通很重要，因为一个小小的信息遗漏也可能影响后续安排。", "In daily work, timely communication matters because even a small piece of missing information can affect later arrangements."]
+  ],
+  "而": [
+    ["他没有急着接受第一个方案，而是先比较不同选择的成本、风险和实际执行难度。", "He did not rush to accept the first proposal but instead compared the cost, risks and practical difficulty of the alternatives."],
+    ["有些人喜欢先阅读完整的说明，而有些人则习惯直接尝试，再根据结果调整方法。", "Some people prefer to read the full instructions first, while others prefer to try things directly and adjust based on the result."]
+  ],
+  "里": [
+    ["我把护照和车票放在背包的内层口袋里，这样到了车站以后就比较容易找到。", "I put my passport and tickets in the inner pocket of my backpack so they would be easier to find at the station."],
+    ["这份报告里有几项数据需要进一步确认，尤其是和上个月相比变化比较大的部分。", "There are several figures in this report that need further confirmation, especially those that changed significantly compared with last month."]
+  ],
+  "真": [
+    ["这家餐厅的服务真的不错，虽然晚餐时间客人很多，工作人员还是很快帮我们安排好了座位。", "The service at this restaurant is really good. Even though it was busy at dinner time, the staff found us a table quickly."],
+    ["听到这个消息以后，我真的很替她高兴，因为她为了准备这次考试已经努力了好几个月。", "I was genuinely happy for her when I heard the news because she had worked hard for several months to prepare for the exam."]
+  ],
+  "年": [
+    ["去年我开始认真学习中文，刚开始只能看懂简单的句子，现在已经可以读一些比较长的文章了。", "I started studying Chinese seriously last year. At first I could only understand simple sentences, but now I can read longer passages."],
+    ["每年年底，我们都会回顾这一年的工作成果，并根据实际情况安排下一年的重点任务。", "At the end of each year, we review the year's work and plan the priorities for the following year based on the actual situation."]
+  ],
+  "用": [
+    ["我会用手机记录每天遇到的新词，晚上再把它们整理到笔记里，并试着用每个词造句。", "I use my phone to record new words I encounter each day, organise them in my notes at night and try to make a sentence with each one."],
+    ["如果直接用旧版本的数据进行比较，可能会得出错误的结论，所以我们应该先确认资料是否一致。", "Comparing the data directly with an old version may lead to the wrong conclusion, so we should first confirm that the information is consistent."]
+  ],
+  "多": [
+    ["如果你还有更多时间，可以再读一遍这篇文章，留意那些在不同句子里意思会改变的词语。", "If you have more time, read the passage again and pay attention to words whose meanings change in different sentences."],
+    ["这家书店的中文读物种类很多，从初级故事到比较专业的文章都能找到。", "This bookshop has a wide range of Chinese reading materials, from beginner stories to more specialised articles."]
+  ],
+  "两": [
+    ["我花了两个小时整理这些资料，最后把内容分成背景、问题、原因和改善措施四个部分。", "I spent two hours organising the materials and divided them into four sections: background, issues, causes and improvement measures."],
+    ["我们还需要两个人协助检查样品，这样才能在下午开会以前完成所有记录。", "We still need two people to help inspect the samples so that all records can be completed before the afternoon meeting."]
+  ],
+  "天": [
+    ["这几天天气变化很快，早上出门时还很晴朗，下午却突然下起大雨，出行前最好先看预报。", "The weather has changed quickly over the past few days. It was sunny in the morning but suddenly rained heavily in the afternoon, so check the forecast before travelling."],
+    ["我通常会在休息的那几天安排阅读和运动，不让自己一直忙着工作而没有时间放松。", "I usually schedule reading and exercise on my days off so that I do not spend all my time working without a chance to relax."]
+  ],
+  "等": [
+    ["我们可以等客户确认最终的包装要求以后，再安排印刷和材料采购，这样比较不容易返工。", "We can wait until the client confirms the final packaging requirements before arranging printing and material purchases, which should reduce rework."],
+    ["我在车站等了二十分钟，后来才知道列车因为天气原因延迟了。", "I waited at the station for twenty minutes before finding out that the train had been delayed because of the weather."]
+  ],
+  "出": [
+    ["这次检查发现，包装外观虽然正常，但有几个样品的重量超出了规定范围，需要进一步调查原因。", "This inspection found that although the packaging looked normal, several samples were outside the specified weight range and needed further investigation."],
+    ["如果设备在运行过程中出现异常声音，操作人员应该马上停止检查，并通知负责人处理。", "If unusual sounds occur while the equipment is running, operators should stop and notify the person in charge immediately."]
+  ],
+  "已经": [
+    ["我已经把所有检查记录整理在同一个文件里，方便团队查看，也能更快找到需要跟进的问题。", "I have already organised all inspection records in one file so the team can review them and find issues that need follow-up more quickly."],
+    ["我们已经和供应商确认了新的交货日期，接下来只需要更新内部计划并通知相关部门。", "We have already confirmed the new delivery date with the supplier. The remaining steps are to update the internal plan and notify the relevant departments."]
+  ],
+  "这样": [
+    ["请先把每个步骤的负责人写清楚，这样大家就能知道自己应该在什么时候完成任务。", "Please identify who is responsible for each step so that everyone knows when their task should be completed."],
+    ["我习惯把新单词放进自己的例句里，这样复习的时候就能同时记住意思和实际用法。", "I put new words into my own example sentences so that when I review them, I can remember both their meanings and practical usage."]
+  ],
+  "太": [
+    ["这份报告的内容太多了，如果直接发给客户，他们可能不容易找到最重要的结论。", "This report contains too much information, so if we send it to the client as it is, they may struggle to find the key conclusions."],
+    ["今天的会议结束得太晚了，我只好把原来安排好的运动时间改到明天。", "Today's meeting ended too late, so I had to move my planned exercise session to tomorrow."]
+  ],
+  "最": [
+    ["对我来说，学习中文最困难的部分不是记住单词，而是听懂别人说话时自然的语速。", "For me, the hardest part of learning Chinese is not memorising words but understanding people speaking at a natural speed."],
+    ["在安排这次旅行时，最重要的是先确认交通和住宿，再考虑每天要参观哪些地方。", "When planning this trip, the most important thing is to confirm transport and accommodation before deciding which places to visit each day."]
+  ],
+  "再": [
+    ["请先检查一遍产品标签，确认文字和日期都正确以后，再把样品交给审核人员。", "Please check the product label first and hand the sample to the reviewer only after confirming that the wording and dates are correct."],
+    ["如果第一次没有听清楚，不用觉得不好意思，可以请对方再说一遍，慢慢练习就会进步。", "If you do not hear something clearly the first time, do not feel embarrassed. Ask the other person to repeat it; you will improve with practice."]
+  ],
+  "又": [
+    ["今天早上系统又出现了同样的问题，我们已经记录发生的时间，并通知技术人员协助调查。", "The same system problem occurred again this morning. We recorded when it happened and informed the technical team to investigate."],
+    ["我本来以为这次可以早点下班，没想到临时又有一项工作需要处理。", "I thought I could finish work early today, but another task unexpectedly came up."]
+  ],
+  "只": [
+    ["这次会议只讨论三个重点，其他需要深入分析的问题会安排在下一次会议中处理。", "This meeting will cover only three key points. Other issues that need deeper analysis will be handled at the next meeting."],
+    ["我今天只带了一个背包，所以出发以前必须确认所有需要的东西都已经放进去了。", "I brought only one backpack today, so I need to make sure everything I need is packed before leaving."]
+  ],
+  "次": [
+    ["这是我第一次独立负责整个项目，所以每个阶段结束以后，我都会检查进度并整理遇到的问题。", "This is my first time managing an entire project independently, so I review progress and record issues at the end of each stage."],
+    ["上一次会议没有讨论完的问题，我们可以留到这一次继续处理，避免重复解释背景。", "We can continue discussing the issues left unfinished from the previous meeting so we do not need to explain the background again."]
+  ],
+  "知道": [
+    ["我原本不知道这家店需要提前预约，到了现场才发现当天已经没有空位，只好改天再来。", "I did not know this shop required advance reservations. When I arrived, I found there were no spaces left that day, so I had to return another time."],
+    ["如果你知道问题发生的具体时间，请先告诉我，这样我们比较容易找到相关的记录。", "If you know exactly when the problem occurred, tell me first so we can find the related records more easily."]
+  ],
+  "时候": [
+    ["遇到不熟悉的问题时，我通常会先查资料，再向有经验的同事请教，最后把学到的方法整理下来。", "When I encounter an unfamiliar problem, I usually research it first, ask experienced colleagues for advice and then write down what I learned."],
+    ["小时候我常常跟家人一起旅行，那些经历让我现在还是很喜欢了解不同地方的文化。", "When I was young, I often travelled with my family, and those experiences are one reason I still enjoy learning about different cultures."]
+  ],
+  "走": [
+    ["从地铁站走到办公室大约需要十分钟，沿路有几家便利店，买早餐也很方便。", "It takes about ten minutes to walk from the metro station to the office. There are several convenience stores along the way, which makes buying breakfast easy."],
+    ["我们走错了出口，所以多花了十五分钟才找到酒店，出发前最好先确认地图上的位置。", "We took the wrong exit and spent another fifteen minutes finding the hotel, so it is best to check the map before leaving."]
+  ],
+  "事": [
+    ["这件事看起来不复杂，不过在正式开始以前，我们还是应该先确认每个人负责的部分。", "This task does not look complicated, but we should still confirm everyone's responsibilities before getting started."],
+    ["工作中遇到事情不要急着下结论，先了解完整情况，再决定应该怎样处理。", "When something happens at work, do not rush to a conclusion. Understand the full situation first, then decide how to handle it."]
+  ],
+  "就是": [
+    ["我一直想找的就是这种可以边听边练习的中文材料，因为它更接近日常生活中的表达。", "This is exactly the kind of Chinese material I have been looking for because it lets me practise while listening and uses more everyday expressions."],
+    ["问题的关键就是先确认资料有没有遗漏，其他调整都可以等这个步骤完成以后再安排。", "The key is to confirm whether any information is missing first; the other adjustments can wait until that step is complete."]
+  ],
+  "后": [
+    ["会议结束后，我先把讨论结果整理成邮件，再发给所有需要跟进的人确认。", "After the meeting, I organised the discussion results into an email and sent it to everyone who needed to follow up."],
+    ["毕业以后，她先在一家食品公司工作了两年，后来才决定申请海外的研究生课程。", "After graduating, she worked at a food company for two years before deciding to apply for a postgraduate programme overseas."]
+  ],
+  "时": [
+    ["遇到紧急情况时，先确认现场安全，再按照规定通知相关负责人处理。", "When an emergency occurs, confirm that the area is safe first, then notify the person responsible according to the procedure."],
+    ["检查产品标签时，除了注意文字和日期，也要确认储存条件有没有写清楚。", "When checking product labels, pay attention not only to the wording and dates but also to whether the storage conditions are clearly stated."]
+  ],
+  "该": [
+    ["根据目前的检查结果，我们该先处理影响最大的项目，再安排其他可以稍后完成的工作。", "Based on the current inspection results, we should handle the issues with the greatest impact first and then schedule the tasks that can wait."],
+    ["如果你已经完成今天的工作，就该把记录整理好，方便明天接着处理。", "Once you have finished today's work, you should organise the records so that you can continue tomorrow."]
+  ],
+  "前": [
+    ["出发前请再检查一次护照、车票和酒店资料，避免到了机场才发现少带重要文件。", "Before leaving, check your passport, tickets and hotel details again so you do not discover at the airport that an important document is missing."],
+    ["正式开始生产前，操作人员需要确认设备状态正常，并按照要求完成清洁和检查。", "Before production officially starts, operators need to confirm that the equipment is working properly and complete the required cleaning and checks."]
+  ],
+  "更": [
+    ["如果想让这个流程更有效率，我们可以先减少重复记录，再把需要确认的信息集中起来。", "If we want to make this process more efficient, we can reduce duplicate records first and bring the information that needs checking together."],
+    ["每天听十分钟中文新闻，虽然时间不长，但长期坚持以后会更容易听懂自然的语速。", "Listening to ten minutes of Chinese news every day does not take long, but consistent practice makes natural speech easier to understand."]
+  ],
+  "你们": [
+    ["你们可以先讨论哪一个方案比较适合目前的情况，最后再把决定告诉我，我会协助安排后续工作。", "You can discuss which option best suits the current situation and tell me your decision afterwards; I will help arrange the next steps."],
+    ["如果你们周末有空，我们可以一起去看展览，结束以后再找一家附近的餐厅吃饭。", "If you are free this weekend, we can visit an exhibition together and find a nearby restaurant afterwards."]
+  ],
+  "怎么": [
+    ["我还不太清楚这个功能应该怎么使用，你可以先示范一次，然后让我自己试试看吗？", "I am not quite sure how to use this feature. Could you demonstrate it first and then let me try it myself?"],
+    ["遇到不确定的情况时，与其马上猜测原因，不如先确认事实，再决定应该怎么处理。", "When something is uncertain, it is better to confirm the facts before guessing the cause and deciding how to handle it."]
+  ],
+  "将": [
+    ["公司将于下个月开始新的培训计划，所有员工都需要提前确认参加时间，并阅读相关说明。", "The company will start a new training programme next month. All employees need to confirm their attendance and read the relevant instructions in advance."],
+    ["完成最后一次检查以后，我们将把结果整理成报告，并发送给相关部门确认。", "After the final inspection, we will organise the results into a report and send it to the relevant departments for confirmation."]
+  ],
+  "可": [
+    ["这个方法可行，不过正式实施以前，我们还需要确认设备条件和相关人员是否已经准备好。", "This method is feasible, but before implementing it we still need to confirm the equipment conditions and whether the relevant people are ready."],
+    ["请把可以公开的资料放在共享文件夹里，涉及个人信息的文件则应该另外保存。", "Please put information that can be shared in the common folder, while files containing personal information should be stored separately."]
+  ],
+  "小": [
+    ["虽然这家餐厅的空间比较小，但是菜色选择很多，而且服务人员会主动介绍当天的特色料理。", "Although this restaurant is quite small, it has a wide menu and the staff proactively introduce the day's special dishes."],
+    ["我们先从一个小问题开始测试，确认流程没有明显风险以后，再逐步扩大测试范围。", "We will start by testing one small issue and gradually expand the scope after confirming that the process has no obvious risks."]
+  ]
+};
+
+
 
 function isWeakExample(item, pair) {
   const zh = String(pair[0] || "").trim();
@@ -909,7 +1147,7 @@ function getVariedExamplePair(item, seed) {
   const pair = [String(item.xz || "").trim(), String(item.xe || "").trim()];
   const hanziCount = Array.from(pair[0]).filter(function (ch) { return /[\u3400-\u9fff]/.test(ch); }).length;
   const longBank = LONG_EXAMPLE_OVERRIDES[hanzi];
-  const bank = CRITICAL_EXAMPLE_OVERRIDES[hanzi] || REAL_LIFE_EXAMPLE_OVERRIDES[hanzi] || longBank || EXAMPLE_BANK[hanzi];
+  const bank = CRITICAL_EXAMPLE_OVERRIDES[hanzi] || HIGH_FREQUENCY_EXAMPLE_OVERRIDES[hanzi] || REAL_LIFE_EXAMPLE_OVERRIDES[hanzi] || longBank || EXAMPLE_BANK[hanzi];
   const weak = isWeakExample(item, pair);
   if (Array.isArray(bank) && bank.length && (weak || hanziCount < 18 || state.exampleSeed > 0)) {
     const idx = seededValue(hanzi + ":" + String(seed || 0), state.exampleSeed + 1) % bank.length;
