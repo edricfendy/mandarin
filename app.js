@@ -15,7 +15,8 @@ const state = {
   exampleSeed: 0,
   sentenceWordMap: new Map(),
   sentenceWordsByFirst: new Map(),
-  quizItems: [],
+  readings: [],
+  hskTest: null,
   aiMessages: [
     {
       role: "assistant",
@@ -1067,83 +1068,104 @@ function renderStrokeChar(char) {
 }
 
 
-state.convoIndex = 0;
-
-function renderConversations(nextScenario) {
-  const conversations = [
-    ["Getting to Know Someone", [
-      ["A", "你好！你叫什么名字？", "Nǐ hǎo! Nǐ jiào shénme míngzi?", "Hi! What's your name?"],
-      ["B", "我叫安娜。你呢？", "Wǒ jiào Ānnà. Nǐ ne?", "My name is Anna. And you?"],
-      ["A", "我叫大卫。认识你很高兴！", "Wǒ jiào Dàwèi. Rènshi nǐ hěn gāoxìng!", "I'm David. Nice to meet you!"]
-    ]],
-    ["Ordering at a Café", [
-      ["A", "你好，我想要一杯拿铁。", "Nǐ hǎo, wǒ xiǎng yào yì bēi nátiě.", "Hello, I'd like a latte."],
-      ["B", "可以。需要加糖吗？", "Kěyǐ. Xūyào jiā táng ma?", "Sure. Would you like sugar?"],
-      ["A", "不用了，谢谢。", "Bú yòng le, xièxie.", "No, thank you."]
-    ]],
-    ["Choosing Food", [
-      ["A", "这个菜辣吗？", "Zhège cài là ma?", "Is this dish spicy?"],
-      ["B", "有一点儿。如果你不吃辣，可以试试这个。", "Yǒu yìdiǎnr. Rúguǒ nǐ bù chī là, kěyǐ shìshi zhège.", "A little. If you don't eat spicy food, you can try this."],
-      ["A", "好，那我点这个。", "Hǎo, nà wǒ diǎn zhège.", "Okay, I'll order this one."]
-    ]],
-    ["Shopping", [
-      ["A", "你好，这件衣服多少钱？", "Nǐ hǎo, zhè jiàn yīfu duōshao qián?", "Hello, how much is this piece of clothing?"],
-      ["B", "二百块。", "Èrbǎi kuài.", "Two hundred yuan."],
-      ["A", "可以便宜一点儿吗？", "Kěyǐ piányi yìdiǎnr ma?", "Could you make it a little cheaper?"]
-    ]],
-    ["Finding the Subway", [
-      ["A", "请问，最近的地铁站怎么走？", "Qǐngwèn, zuìjìn de dìtiězhàn zěnme zǒu?", "Excuse me, how do I get to the nearest subway station?"],
-      ["B", "一直往前走，在第二个路口左转。", "Yìzhí wǎng qián zǒu, zài dì èr ge lùkǒu zuǒ zhuǎn.", "Go straight and turn left at the second intersection."],
-      ["A", "明白了，谢谢你！", "Míngbai le, xièxie nǐ!", "Got it. Thank you!"]
-    ]],
-    ["Weekend Plans", [
-      ["A", "你周末有什么安排？", "Nǐ zhōumò yǒu shénme ānpái?", "What are your plans for the weekend?"],
-      ["B", "我打算跟朋友去爬山。", "Wǒ dǎsuàn gēn péngyou qù páshān.", "I plan to go hiking with friends."],
-      ["A", "听起来不错！", "Tīng qǐlái bú cuò!", "That sounds great!"]
-    ]],
-    ["At Work", [
-      ["A", "你现在方便聊两分钟吗？", "Nǐ xiànzài fāngbiàn liáo liǎng fēnzhōng ma?", "Are you free to talk for two minutes?"],
-      ["B", "可以，我刚开完会。", "Kěyǐ, wǒ gāng kāiwán huì.", "Sure, I just finished a meeting."],
-      ["A", "客户希望我们把截止日期提前到周五。", "Kèhù xīwàng wǒmen bǎ jiézhǐ rìqī tíqián dào zhōuwǔ.", "The client wants us to move the deadline up to Friday."]
-    ]],
-    ["Talking About Hobbies", [
-      ["A", "你平时喜欢做什么？", "Nǐ píngshí xǐhuan zuò shénme?", "What do you like to do in your free time?"],
-      ["B", "我喜欢看电影，也喜欢学中文。", "Wǒ xǐhuan kàn diànyǐng, yě xǐhuan xué Zhōngwén.", "I like watching movies and learning Chinese."],
-      ["A", "太好了！我们可以一起练习。", "Tài hǎo le! Wǒmen kěyǐ yìqǐ liànxí.", "Great! We can practise together."]
-    ]]
-  ];
-
-  if (typeof state.convoIndex !== "number") state.convoIndex = 0;
-  if (nextScenario) {
-    let next = Math.floor(Math.random() * conversations.length);
-    if (conversations.length > 1 && next === state.convoIndex) next = (next + 1) % conversations.length;
-    state.convoIndex = next;
-  }
-  state.convoIndex = state.convoIndex % conversations.length;
-  const selected = conversations[state.convoIndex];
-  $("convo-ref").innerHTML =
-    '<div class="convo-random-toolbar"><span>SCENARIO ' + (state.convoIndex + 1) + ' / ' + conversations.length +
-    ' · PRACTISE OUT LOUD</span><div class="convo-toolbar-actions"><button type="button" id="convo-toggle-english" class="btn btn-secondary">Hide English</button><button type="button" id="convo-next-scenario" class="btn btn-secondary">🎲 New scenario</button></div></div>' +
-    '<div class="convo-block"><h3 class="convo-block-title">' + escapeHtml(selected[0]) + '</h3>' +
-    selected[1].map(function (line) {
-      return '<div class="dcx-wrap"><div class="dcx-line-toolbar"><div class="dcx-speaker">' + escapeHtml(line[0]) + '</div>' +
-        '<button type="button" class="btn btn-secondary convo-speak" data-speak="' + escapeHtml(line[1]) + '" aria-label="Play Mandarin audio" title="Listen to this line">🔊</button></div>' +
-        '<div class="dcx-token-hanzi">' + escapeHtml(line[1]) + '</div>' +
-        '<div class="dcx-token-pinyin">' + escapeHtml(line[2]) + '</div>' +
-        '<div class="dcx-en convo-translation">' + escapeHtml(line[3]) + '</div></div>';
-    }).join("") + '</div>';
-  $("convo-next-scenario").addEventListener("click", function () { renderConversations(true); });
-  $("convo-toggle-english").addEventListener("click", function () {
-    const translations = $("convo-ref").querySelectorAll(".convo-translation");
-    const shouldHide = translations.length && !translations[0].classList.contains("translation-hidden");
-    translations.forEach(function (line) { line.classList.toggle("translation-hidden", shouldHide); });
-    $("convo-toggle-english").textContent = shouldHide ? "Show English" : "Hide English";
+function readingCategoryList() {
+  const categories = new Map();
+  state.readings.forEach(function (item) {
+    if (!categories.has(item.categoryId)) {
+      categories.set(item.categoryId, {
+        id: item.categoryId, name: item.category, icon: item.icon,
+        description: item.categoryDescription || ""
+      });
+    }
   });
-  $("convo-ref").querySelectorAll(".convo-speak").forEach(function (button) {
-    button.addEventListener("click", function () { speakMandarinText(button.dataset.speak); });
-  });
-  renderDragPractice();
+  return Array.from(categories.values());
 }
+
+function renderReadingHome() {
+  const categories = readingCategoryList();
+  $("convo-ref").innerHTML =
+    '<div class="reading-home-hero"><div><span class="reading-kicker">MANDARIN KNOWLEDGE LIBRARY</span>' +
+      '<h3>Learn something new in 中文</h3>' +
+      '<p>Explore longer readings about the internet, computers, travel, history and more. Tap underlined words for definitions.</p>' +
+    '</div><div class="reading-home-symbol" aria-hidden="true">知</div></div>' +
+    '<div class="reading-section-heading"><h3>Explore categories</h3><span>' + categories.length + ' collections</span></div>' +
+    '<div class="reading-category-grid">' + categories.map(function (category) {
+      const count = state.readings.filter(function (item) { return item.categoryId === category.id; }).length;
+      return '<button type="button" class="topic-card reading-category-card" data-reading-category="' + escapeHtml(category.id) + '">' +
+        '<span class="topic-card-top"><span class="topic-icon" aria-hidden="true">' + escapeHtml(category.icon) + '</span>' +
+        '<span class="topic-level topic-level-intermediate">' + count + ' readings</span></span>' +
+        '<span class="topic-name">' + escapeHtml(category.name) + '</span>' +
+        '<span class="topic-count">' + escapeHtml(category.description) + '</span>' +
+        '<span class="reading-card-link">Explore readings →</span></button>';
+    }).join("") + '</div>';
+  $("convo-ref").querySelectorAll("[data-reading-category]").forEach(function (button) {
+    button.addEventListener("click", function () { renderReadingCategory(button.dataset.readingCategory); });
+  });
+}
+
+function renderReadingCategory(categoryId) {
+  const category = readingCategoryList().find(function (item) { return item.id === categoryId; });
+  const articles = state.readings.filter(function (item) { return item.categoryId === categoryId; });
+  if (!category || !articles.length) return renderReadingHome();
+  $("convo-ref").innerHTML =
+    '<div class="reading-back-row"><button type="button" class="learn-back" id="reading-back-home" aria-label="Back to categories">‹</button><span>Knowledge library</span></div>' +
+    '<div class="reading-category-hero"><span class="topic-icon" aria-hidden="true">' + escapeHtml(category.icon) + '</span>' +
+      '<div><h3>' + escapeHtml(category.name) + '</h3><p>' + escapeHtml(category.description) + '</p></div></div>' +
+    '<div class="reading-section-heading"><h3>Choose a reading</h3><span>' + articles.length + ' articles</span></div>' +
+    '<div class="reading-article-grid">' + articles.map(function (item) {
+      return '<button type="button" class="topic-card reading-article-card" data-reading-id="' + escapeHtml(item.id) + '">' +
+        '<span class="reading-article-meta">' + escapeHtml(item.level) + ' · ' + item.paragraphs.length + ' paragraphs</span>' +
+        '<span class="topic-name">' + escapeHtml(item.title) + '</span>' +
+        '<span class="topic-count">' + escapeHtml(item.summary) + '</span>' +
+        '<span class="reading-card-link">Start reading →</span></button>';
+    }).join("") + '</div>';
+  $("reading-back-home").addEventListener("click", renderReadingHome);
+  $("convo-ref").querySelectorAll("[data-reading-id]").forEach(function (button) {
+    button.addEventListener("click", function () { renderReadingArticle(button.dataset.readingId); });
+  });
+}
+
+function renderReadingArticle(articleId) {
+  const article = state.readings.find(function (item) { return item.id === articleId; });
+  if (!article) return renderReadingHome();
+  const chinese = article.paragraphs.map(function (paragraph) {
+    return '<div class="reading-paragraph">' + interactiveSentenceMarkup(paragraph) + '</div>';
+  }).join("");
+  const english = article.translation.map(function (paragraph) {
+    return '<p>' + escapeHtml(paragraph) + '</p>';
+  }).join("");
+  const spokenText = article.paragraphs.join(" ");
+  $("convo-ref").innerHTML =
+    '<div class="reading-back-row"><button type="button" class="learn-back" id="reading-back-category" aria-label="Back to readings">‹</button><span>' + escapeHtml(article.category) + '</span></div>' +
+    '<article class="reading-detail-card"><div class="reading-article-meta"><span>' + escapeHtml(article.level) + ' reading</span><span>' + article.paragraphs.length + ' sections</span></div>' +
+      '<h3 class="reading-detail-title">' + escapeHtml(article.title) + '</h3><p class="reading-detail-summary">' + escapeHtml(article.summary) + '</p>' +
+      '<div class="reading-action-row"><button type="button" class="btn btn-secondary" id="reading-listen">🔊 Listen to passage</button>' +
+        '<button type="button" class="btn btn-secondary" id="reading-toggle-translation">Hide English</button></div>' +
+      '<div class="reading-chinese" lang="zh-CN">' + chinese + '</div>' +
+      '<div id="reading-translation" class="reading-translation"><h4>English translation</h4>' + english + '</div>' +
+      '<p class="reading-hint">Tap any dotted-underlined word to see its Hanzi, pinyin and English meaning. Use the speaker button to hear the full passage.</p></article>';
+  $("reading-back-category").addEventListener("click", function () { renderReadingCategory(article.categoryId); });
+  $("reading-listen").addEventListener("click", function () { speakMandarinText(spokenText, 0.82, "zh-CN"); });
+  $("reading-toggle-translation").addEventListener("click", function () {
+    const translation = $("reading-translation");
+    const hidden = !translation.classList.contains("translation-hidden");
+    translation.classList.toggle("translation-hidden", hidden);
+    $("reading-toggle-translation").textContent = hidden ? "Show English" : "Hide English";
+  });
+}
+
+async function loadReadingLibrary() {
+  $("convo-ref").innerHTML = '<div class="reading-loading">Loading reading library…</div>';
+  try {
+    const response = await fetch("data/readings.json");
+    if (!response.ok) throw new Error("Could not load the reading library.");
+    state.readings = await response.json();
+    renderReadingHome();
+  } catch (error) {
+    $("convo-ref").innerHTML = '<p class="panel-desc">' + escapeHtml(error.message) + '</p>';
+  }
+}
+
 
 function renderDragPractice() {
   const practiceSets = [
@@ -1290,49 +1312,228 @@ function wireDragDrop(id) {
   });
 }
 
-function renderQuiz() {
-  const count = Number($("quiz-count").value || 24);
-  $("quiz-count-display").textContent = count;
-  const mode = document.querySelector("input[name='quiz-mode']:checked").value;
-  const prompt = document.querySelector("input[name='quiz-prompt']:checked").value;
-  const source = state.filtered.length ? state.filtered : state.vocab;
-  const items = [...source].sort((a, b) => seededValue(a.h, Date.now()) - seededValue(b.h, Date.now())).slice(0, count);
-  state.quizItems = items;
 
-  if (mode === "translation") {
-    $("quiz-area").innerHTML = `<div class="translation-form">${items
-      .map((item, idx) => `<div class="tq-item">
-        <div class="tq-prompt">${idx + 1}. ${escapeHtml(item.h)} ${prompt === "hanzi_pinyin" ? `<span class="col-pinyin">${escapeHtml(item.p)}</span>` : ""}</div>
-        <div class="tq-hint">Write the English meaning from memory. The answer stays hidden until you check.</div>
-        <input class="tq-input" data-answer="${escapeHtml(item.e)}" placeholder="Type the English meaning" />
-        <div class="tq-result"></div>
-      </div>`)
-      .join("")}<button class="btn btn-primary" id="quiz-check">Check Answers</button><div class="tq-score" id="quiz-score"></div></div>`;
-    $("quiz-check").addEventListener("click", checkTranslationQuiz);
-    return;
-  }
+const HSK_CONNECTORS = [
+  { value: "因为……所以……", parts: ["因为", "所以"], prompt: "Explain why you want to learn Mandarin and what you hope to achieve." },
+  { value: "虽然……但是……", parts: ["虽然", "但是"], prompt: "Describe something that is difficult but still worth doing." },
+  { value: "如果……就……", parts: ["如果", "就"], prompt: "Describe what you would do if you had a free weekend." },
+  { value: "不但……而且……", parts: ["不但", "而且"], prompt: "Describe two benefits of learning another language." },
+  { value: "一边……一边……", parts: ["一边", "一边"], prompt: "Describe two things you sometimes do at the same time." }
+];
 
-  const rows = items.slice(0, Math.min(count, 20)).map((item, index) => {
-    const pair = getVariedExamplePair(item, state.exampleSeed + index);
-    const sentence = pair[0] && String(pair[0]).includes(item.h) ? makeSentenceCloze(pair[0], item.h) : "___ - " + item.e;
-    return [sentence, item.h, item.e];
-  });
-  $("quiz-area").innerHTML = makeDragDrop("quiz-drag", "Dynamic Cloze Quiz", rows, rows.map((x) => x[1]).sort(() => 0.5 - Math.random()));
-  wireDragDrop("quiz-drag");
+function renderHskIntro() {
+  $("hsk-test-area").innerHTML =
+    '<div class="hsk-ready-card"><span class="hsk-ready-icon">测</span><div>' +
+      '<h3>Choose your level and test yourself</h3>' +
+      '<p>Each question hides one part of the vocabulary table. Fill in the missing Hanzi, pinyin or English meaning. Finish with a sentence-writing challenge using a Chinese connector.</p>' +
+    '</div></div>';
 }
 
-function checkTranslationQuiz() {
-  let correct = 0;
-  const inputs = [...document.querySelectorAll(".tq-input")];
-  inputs.forEach((input) => {
-    const expected = normalize(input.dataset.answer);
-    const actual = normalize(input.value);
-    const ok = actual.length > 1 && expected.includes(actual);
-    input.nextElementSibling.textContent = ok ? "Good" : `Expected: ${input.dataset.answer}`;
-    input.nextElementSibling.className = `tq-result ${ok ? "good" : "bad"}`;
-    if (ok) correct += 1;
+function startHskTest() {
+  const level = $("hsk-level").value;
+  const focus = $("hsk-focus").value;
+  const count = Number($("hsk-count").value || 15);
+  const levelNumber = level === "7-9" ? 7 : Number(level);
+  const unique = new Map();
+  state.vocab.forEach(function (item) {
+    if (Number(item.l) !== levelNumber || !item.h || !item.p || !item.e) return;
+    if (!unique.has(item.h)) unique.set(item.h, item);
   });
-  $("quiz-score").textContent = `Score: ${correct}/${inputs.length}`;
+  const pool = Array.from(unique.values());
+  if (!pool.length) {
+    $("hsk-test-area").innerHTML = '<p class="panel-desc">No vocabulary is available for this HSK level.</p>';
+    return;
+  }
+  const selected = shuffleList(pool).slice(0, Math.min(count, pool.length)).map(function (item) {
+    const target = focus === "mixed" ? shuffleList(["hanzi", "pinyin", "meaning"])[0] : focus;
+    return { item: item, target: target, answer: "", correct: false };
+  });
+  state.hskTest = {
+    level: level, focus: focus, items: selected, vocabCorrect: 0, checked: false,
+    sentenceScore: null, sentenceEvaluation: null,
+    connectorIndex: Math.floor(Math.random() * HSK_CONNECTORS.length)
+  };
+  renderHskQuestions();
+}
+
+function hskTableValue(item, field) {
+  if (field === "hanzi") return item.h;
+  if (field === "pinyin") return item.p;
+  return item.e;
+}
+
+function hskAnswerMatches(field, answer, item) {
+  const actual = normalize(answer);
+  if (!actual) return false;
+  const expected = normalize(hskTableValue(item, field));
+  if (field === "hanzi") return actual === expected;
+  if (field === "pinyin") return actual.replace(/\s/g, "") === expected.replace(/\s/g, "");
+  const alternatives = String(item.e).split(/[;；]/).map(function (part) { return normalize(part); }).filter(Boolean);
+  return actual === expected || alternatives.includes(actual) || (actual.length >= 4 && expected.includes(actual));
+}
+
+function renderHskQuestions() {
+  const test = state.hskTest;
+  if (!test) return renderHskIntro();
+  const levelLabel = test.level === "7-9" ? "HSK 7–9" : "HSK " + test.level;
+  const focusLabel = { hanzi: "Hanzi", pinyin: "Pinyin", meaning: "English meaning", mixed: "Mixed fields" }[test.focus];
+  const rows = test.items.map(function (entry, index) {
+    const columns = ["hanzi", "pinyin", "meaning"].map(function (field) {
+      if (field === entry.target) {
+        return '<td class="hsk-blank-cell"><input class="hsk-answer-input" type="text" autocomplete="off" spellcheck="false" data-hsk-index="' + index + '" data-hsk-field="' + field + '" placeholder="Fill in ' + (field === "meaning" ? "meaning" : field) + '" aria-label="Question ' + (index + 1) + ', missing ' + field + '"' + (test.checked ? " disabled" : "") + '></td>';
+      }
+      return '<td>' + escapeHtml(hskTableValue(entry.item, field)) + '</td>';
+    });
+    return '<tr data-hsk-row="' + index + '">' +
+      '<td class="hsk-row-number">' + (index + 1) + '</td>' + columns.join("") +
+      (test.checked ? '<td class="hsk-row-status">' + (entry.correct ? "✓ Correct" : "✕ Review") + '</td>' : '') +
+    '</tr>';
+  }).join("");
+  $("hsk-test-area").innerHTML =
+    '<div class="hsk-session-header"><div><span class="reading-kicker">' + levelLabel + ' VOCABULARY TEST</span>' +
+      '<h3>' + test.items.length + ' fill-in-the-blank questions</h3><p>Test focus: ' + focusLabel + '</p></div>' +
+      '<button type="button" class="btn btn-secondary" id="hsk-exit">Change settings</button></div>' +
+    '<div class="table-wrap hsk-table-wrap"><table class="data-table hsk-test-table"><thead><tr><th>#</th><th>Hanzi</th><th>Pinyin</th><th>English meaning</th>' +
+      (test.checked ? '<th>Result</th>' : '') +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (test.checked ?
+      '<div class="hsk-vocab-score"><strong>' + test.vocabCorrect + ' / ' + test.items.length + ' correct</strong><span>' + Math.round(test.vocabCorrect / test.items.length * 100) + '% vocabulary score</span></div>' +
+      '<button type="button" class="btn btn-primary" id="hsk-to-sentence">Continue to sentence challenge →</button>' :
+      '<div class="hsk-test-footer"><span>Enter an answer in every blank. You can type pinyin with or without tone marks.</span><button type="button" class="btn btn-primary" id="hsk-check-vocab">Check answers</button></div>');
+  $("hsk-exit").addEventListener("click", renderHskIntro);
+  if (!test.checked) $("hsk-check-vocab").addEventListener("click", checkHskVocabulary);
+  else $("hsk-to-sentence").addEventListener("click", renderHskSentenceChallenge);
+}
+
+function checkHskVocabulary() {
+  const test = state.hskTest;
+  if (!test || test.checked) return;
+  const inputs = Array.from(document.querySelectorAll(".hsk-answer-input"));
+  test.vocabCorrect = 0;
+  test.items.forEach(function (entry, index) {
+    const input = inputs.find(function (item) { return Number(item.dataset.hskIndex) === index; });
+    entry.answer = input ? input.value.trim() : "";
+    entry.correct = Boolean(input && hskAnswerMatches(entry.target, entry.answer, entry.item));
+    if (entry.correct) test.vocabCorrect += 1;
+  });
+  test.checked = true;
+  renderHskQuestions();
+  test.items.forEach(function (entry, index) {
+    const row = document.querySelector('[data-hsk-row="' + index + '"]');
+    if (!row) return;
+    row.classList.add(entry.correct ? "hsk-row-correct" : "hsk-row-incorrect");
+    const blank = row.querySelector(".hsk-blank-cell");
+    if (blank) {
+      blank.innerHTML = '<div class="hsk-answer-review"><span class="' + (entry.correct ? "good" : "bad") + '">' +
+        escapeHtml(entry.answer || "No answer") + '</span>' +
+        (entry.correct ? "" : '<small>Expected: ' + escapeHtml(hskTableValue(entry.item, entry.target)) + '</small>') +
+      '</div>';
+    }
+  });
+}
+
+function renderHskSentenceChallenge() {
+  const test = state.hskTest;
+  const connector = HSK_CONNECTORS[test.connectorIndex];
+  $("hsk-test-area").innerHTML =
+    '<div class="hsk-sentence-card">' +
+      '<div class="reading-article-meta"><span>FINAL CHALLENGE</span><span>Sentence writing · 20% of final score</span></div>' +
+      '<h3>Build your own Mandarin sentence</h3>' +
+      '<p>Write one complete, natural sentence that answers the prompt and correctly uses the connecting expression below.</p>' +
+      '<div class="connector-feature"><span class="connector-label">Use this connector</span><strong lang="zh-CN">' + escapeHtml(connector.value) + '</strong><small>' + escapeHtml(connector.prompt) + '</small></div>' +
+      '<label class="hsk-writing-label" for="hsk-sentence-input">Your Mandarin sentence</label>' +
+      '<textarea id="hsk-sentence-input" class="hsk-sentence-input" rows="4" placeholder="用中文写一个完整的句子……"></textarea>' +
+      '<p class="reading-hint">Try to use both parts of the connector. Your sentence will be checked for grammar, meaning, word order and naturalness.</p>' +
+      '<div class="hsk-sentence-actions"><button type="button" class="btn btn-secondary" id="hsk-new-connector">Change connector</button>' +
+        '<button type="button" class="btn btn-primary" id="hsk-evaluate-sentence">Check my sentence</button></div>' +
+      '<div id="hsk-sentence-feedback" aria-live="polite"></div>' +
+    '</div>';
+  $("hsk-new-connector").addEventListener("click", function () {
+    test.connectorIndex = (test.connectorIndex + 1) % HSK_CONNECTORS.length;
+    renderHskSentenceChallenge();
+  });
+  $("hsk-evaluate-sentence").addEventListener("click", evaluateHskSentence);
+}
+
+function parseEvaluationReply(reply) {
+  const text = String(reply || "");
+  const first = text.indexOf("{");
+  const last = text.lastIndexOf("}");
+  if (first < 0 || last <= first) throw new Error("The sentence checker returned an unreadable result.");
+  return JSON.parse(text.slice(first, last + 1));
+}
+
+async function evaluateHskSentence() {
+  const test = state.hskTest;
+  const sentence = $("hsk-sentence-input").value.trim();
+  const feedback = $("hsk-sentence-feedback");
+  const button = $("hsk-evaluate-sentence");
+  if (!sentence) {
+    feedback.innerHTML = '<p class="hsk-error">Write a Mandarin sentence before submitting.</p>';
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Checking sentence…";
+  feedback.innerHTML = '<p class="hsk-checking">Checking grammar, connector use and naturalness…</p>';
+  const connector = HSK_CONNECTORS[test.connectorIndex];
+  const level = test.level === "7-9" || Number(test.level) >= 6 ? "advanced" : Number(test.level) >= 4 ? "intermediate" : "beginner";
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "sentence-check", level: level, sentence: sentence, connector: connector.value, prompt: connector.prompt })
+    });
+    const data = await response.json().catch(function () { return {}; });
+    if (!response.ok) throw new Error(data.error || "The sentence checker could not respond.");
+    const result = parseEvaluationReply(data.reply);
+    const score = Math.max(0, Math.min(10, Number(result.score)));
+    if (!Number.isFinite(score)) throw new Error("The sentence checker did not provide a valid score.");
+    test.sentenceScore = score;
+    test.sentenceEvaluation = {
+      correct: Boolean(result.correct),
+      feedback: String(result.feedback || ""),
+      correction: String(result.correction || ""),
+      pinyin: String(result.pinyin || ""),
+      translation: String(result.translation || "")
+    };
+    renderHskFinalResult();
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = "Try sentence check again";
+    feedback.innerHTML =
+      '<div class="hsk-error-panel"><strong>Sentence check unavailable</strong><p>' + escapeHtml(error.message) +
+      '</p><small>Your vocabulary result is saved. The overall score will appear once the sentence can be checked.</small></div>';
+  }
+}
+
+function renderHskFinalResult() {
+  const test = state.hskTest;
+  const vocabularyPercent = test.vocabCorrect / test.items.length * 100;
+  const overall = Math.round(vocabularyPercent * 0.8 + test.sentenceScore * 2);
+  const evaluation = test.sentenceEvaluation || {};
+  $("hsk-test-area").innerHTML =
+    '<div class="hsk-result-card"><span class="hsk-result-kicker">TEST COMPLETED</span>' +
+      '<div class="hsk-overall-score">' + overall + '<small>/100</small></div><h3>Overall Mandarin score</h3>' +
+      '<div class="hsk-score-breakdown"><div><span>Vocabulary</span><strong>' + test.vocabCorrect + '/' + test.items.length + '</strong><small>80% weighting</small></div>' +
+        '<div><span>Sentence writing</span><strong>' + test.sentenceScore + '/10</strong><small>20% weighting</small></div></div>' +
+      '<div class="hsk-evaluation-note ' + (evaluation.correct ? "is-correct" : "needs-work") + '">' +
+        '<strong>' + (evaluation.correct ? "Your sentence is correct and natural." : "Your sentence needs a little more work.") + '</strong>' +
+        '<p>' + escapeHtml(evaluation.feedback) + '</p></div>' +
+      (evaluation.correction ? '<div class="hsk-correction"><span>Suggested correction</span><strong lang="zh-CN">' + escapeHtml(evaluation.correction) + '</strong>' +
+        (evaluation.pinyin ? '<small>' + escapeHtml(evaluation.pinyin) + '</small>' : '') +
+        (evaluation.translation ? '<small>' + escapeHtml(evaluation.translation) + '</small>' : '') + '</div>' : '') +
+      '<div class="learn-actions"><button type="button" class="btn btn-secondary" id="hsk-new-test">Start another test</button>' +
+        '<button type="button" class="btn btn-primary" id="hsk-review-words">Review this level</button></div></div>';
+  $("hsk-new-test").addEventListener("click", renderHskIntro);
+  $("hsk-review-words").addEventListener("click", function () {
+    const level = test.level === "7-9" ? "7" : test.level;
+    $("filter-keyword").value = "";
+    document.querySelectorAll("#filter-hsk .chip").forEach(function (button) {
+      button.classList.toggle("active", button.textContent.trim() === (level === "7" ? "HSK 7" : "HSK " + level));
+    });
+    document.querySelector('[data-tab="vocab"]').click();
+    applyFilters();
+  });
 }
 
 function isSidebarOpen() {
@@ -1847,8 +2048,7 @@ function wireEvents() {
 
   $("practice-start").addEventListener("click", startPracticeQuest);
   $("practice-start-inline").addEventListener("click", startPracticeQuest);
-  $("quiz-count").addEventListener("input", () => ($("quiz-count-display").textContent = $("quiz-count").value));
-  $("btn-generate-quiz").addEventListener("click", renderQuiz);
+  $("hsk-start").addEventListener("click", startHskTest);
   $("ai-chat-form").addEventListener("submit", sendAiMessage);
   $("ai-reset").addEventListener("click", resetAiTutor);
   $("ai-voice").addEventListener("click", toggleVoiceInput);
@@ -1866,7 +2066,8 @@ async function init() {
     state.filtered = state.vocab;
     applyFilters();
     renderPracticeStats();
-    renderQuiz();
+    renderHskIntro();
+    await loadReadingLibrary();
     $("app-loader").classList.add("hidden");
     $("app").classList.remove("hidden");
   } catch (error) {

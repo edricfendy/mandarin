@@ -82,9 +82,9 @@
         <button class="tab-btn active" data-tab="learn">Learn Words</button>
         <button class="tab-btn" data-tab="practice">Daily Quest</button>
         <button class="tab-btn" data-tab="vocab">Vocabulary Explorer</button>
-        <button class="tab-btn" data-tab="convo">Daily Conversation</button>
+        <button class="tab-btn" data-tab="convo">Daily Reading</button>
         <button class="tab-btn" data-tab="ai">AI Tutor</button>
-        <button class="tab-btn" data-tab="quiz">Quick Quiz</button>
+        <button class="tab-btn" data-tab="hsk">HSK Test</button>
         <button class="tab-btn" data-tab="stroke">Stroke Order</button>
         <button class="tab-btn" data-tab="cue">Cue Cards</button>
       </nav>
@@ -196,13 +196,12 @@
       </section>
 
       <section id="panel-convo" class="tab-panel">
-        <h2 class="panel-title">Daily Conversation</h2>
+        <h2 class="panel-title">Knowledge Reading Library</h2>
+        <p class="panel-desc">Learn Mandarin through longer readings about technology, travel, history, science and everyday knowledge.</p>
         <div class="convo-subtabs">
-          <button class="convo-subtab active" data-convo-tab="ref">Reference</button>
-          <button class="convo-subtab" data-convo-tab="drag">Drag & Drop Practice</button>
+          
         </div>
-        <div id="convo-ref" class="convo-panel active"></div>
-        <div id="convo-drag" class="convo-panel"></div>
+        <div id="convo-ref" class="reading-library"></div>
       </section>
 
       <section id="panel-ai" class="tab-panel">
@@ -255,31 +254,35 @@
         </div>
       </section>
 
-      <section id="panel-quiz" class="tab-panel">
-        <h2 class="panel-title">Quick Quiz</h2>
-        <p class="panel-desc">Choose quiz mode, prompt style, and question count.</p>
-        <div class="quiz-options">
-          <div class="form-group">
-            <label>Quiz mode</label>
-            <div class="radio-row">
-              <label><input type="radio" name="quiz-mode" value="cloze" checked /> Drag & Drop Cloze</label>
-              <label><input type="radio" name="quiz-mode" value="translation" /> English Translation</label>
-            </div>
+      <section id="panel-hsk" class="tab-panel">
+        <h2 class="panel-title">HSK Vocabulary & Writing Test</h2>
+        <p class="panel-desc">Choose an HSK level and decide whether to test Hanzi, pinyin or English meanings. Finish by writing a sentence with a connecting expression.</p>
+        <div class="hsk-settings-card">
+          <div class="hsk-setting"><label for="hsk-level">HSK level</label>
+            <select id="hsk-level" class="filter-select">
+              <option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option>
+              <option value="4" selected>HSK 4</option><option value="5">HSK 5</option><option value="6">HSK 6</option>
+              <option value="7-9">HSK 7–9 · Combined advanced band</option>
+            </select>
           </div>
-          <div class="form-group">
-            <label>Prompt display</label>
-            <div class="radio-row">
-              <label><input type="radio" name="quiz-prompt" value="hanzi_pinyin" checked /> Hanzi + Pinyin</label>
-              <label><input type="radio" name="quiz-prompt" value="no_pinyin" /> No Pinyin</label>
-            </div>
+          <div class="hsk-setting"><label for="hsk-focus">What do you want to test?</label>
+            <select id="hsk-focus" class="filter-select">
+              <option value="hanzi">Hanzi · Fill in the characters</option>
+              <option value="pinyin">Pinyin · Fill in the pronunciation</option>
+              <option value="meaning">English · Fill in the meaning</option>
+              <option value="mixed" selected>Mixed · Random missing field</option>
+            </select>
           </div>
-          <div class="form-group">
-            <label>Questions: <span id="quiz-count-display">24</span></label>
-            <input type="range" id="quiz-count" min="8" max="60" value="24" step="4" />
+          <div class="hsk-setting"><label for="hsk-count">Number of questions</label>
+            <select id="hsk-count" class="filter-select">
+              <option value="10">10 questions</option><option value="15" selected>15 questions</option>
+              <option value="20">20 questions</option><option value="30">30 questions</option>
+            </select>
           </div>
-          <button id="btn-generate-quiz" class="btn btn-primary">Generate Quiz</button>
+          <button type="button" id="hsk-start" class="btn btn-primary hsk-start-button">Start HSK test →</button>
         </div>
-        <div id="quiz-area"></div>
+        <p class="hsk-source-note">The current vocabulary source stores HSK 1–6 separately and combines HSK 7–9 into one advanced band.</p>
+        <div id="hsk-test-area"></div>
       </section>
 
       <section id="panel-cue" class="tab-panel">

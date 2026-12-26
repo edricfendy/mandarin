@@ -1,0 +1,242 @@
+[
+  {
+    "id": "search-engines",
+    "categoryId": "internet",
+    "category": "Internet & Online Life",
+    "icon": "🌐",
+    "categoryDescription": "Search engines, online information and digital habits.",
+    "title": "How Search Engines Find Information",
+    "level": "Intermediate",
+    "summary": "Learn how search engines organise billions of pages and help people find useful information.",
+    "paragraphs": [
+      "每天有数以百万计的人使用搜索引擎寻找资料、比较产品，或者学习新的知识。",
+      "搜索引擎通常会先发现网页，再分析网页的内容，并把重要的信息整理到索引里。",
+      "当用户输入关键词时，系统会根据相关程度、内容质量和其他因素排列结果。",
+      "排名靠前的网页不一定完全正确，因此阅读者应该比较不同来源，检查作者和发布日期。",
+      "学会判断信息是否可靠，是使用互联网时非常重要的一种能力。"
+    ],
+    "translation": [
+      "Every day, millions of people use search engines to find information, compare products or learn something new.",
+      "A search engine usually discovers web pages, analyses their content and organises useful information in an index.",
+      "When a user enters keywords, the system ranks results according to relevance, content quality and other factors.",
+      "A page near the top of the results is not necessarily correct, so readers should compare sources and check the author and publication date.",
+      "Learning to judge whether information is reliable is an important skill when using the internet."
+    ]
+  },
+  {
+    "id": "digital-footprint",
+    "categoryId": "internet",
+    "category": "Internet & Online Life",
+    "icon": "🌐",
+    "categoryDescription": "Search engines, online information and digital habits.",
+    "title": "Your Digital Footprint",
+    "level": "Advanced",
+    "summary": "Understand how posts, searches and online accounts can create a lasting digital record.",
+    "paragraphs": [
+      "我们在网上留下的记录不只是自己发布的照片和文章，也包括搜索、评论和使用不同平台时产生的数据。",
+      "这些信息有时会被用来改善服务，例如推荐更符合兴趣的内容，或者帮助平台发现异常活动。",
+      "不过，个性化服务也带来隐私问题，因为用户未必清楚自己的资料会保存多久，或与哪些机构分享。",
+      "保护个人信息并不代表完全不使用网络，而是要了解隐私设置，谨慎授权，并避免公开敏感资料。",
+      "在分享任何内容之前，先想一想它可能产生什么影响，是一种值得培养的网络习惯。"
+    ],
+    "translation": [
+      "The records we leave online include more than the photos and articles we publish. They can also include searches, comments and data created when we use different platforms.",
+      "This information is sometimes used to improve services, such as recommending content that better matches our interests or helping a platform detect unusual activity.",
+      "However, personalised services also raise privacy concerns because users may not know how long their information is stored or which organisations it is shared with.",
+      "Protecting personal information does not mean avoiding the internet completely. It means understanding privacy settings, granting permissions carefully and avoiding the public disclosure of sensitive information.",
+      "Thinking about the possible impact before sharing anything is a useful online habit."
+    ]
+  },
+  {
+    "id": "computer-parts",
+    "categoryId": "computers",
+    "category": "Computers & Technology",
+    "icon": "💻",
+    "categoryDescription": "Computer components, software, data and digital security.",
+    "title": "How a Computer Processes Information",
+    "level": "Intermediate",
+    "summary": "Explore the basic roles of the processor, memory, storage and operating system.",
+    "paragraphs": [
+      "电脑可以帮助我们处理文字、图片、声音和大量数据，但不同的硬件需要互相配合才能完成任务。",
+      "中央处理器负责执行指令和进行计算，可以把它想成电脑的主要控制中心。",
+      "内存用来暂时保存正在使用的信息，而硬盘或其他存储设备则可以长期保存文件和程序。",
+      "操作系统负责管理硬件、软件和用户之间的沟通，让我们能够打开应用程序、保存资料和连接网络。",
+      "当这些部分一起工作时，电脑就能快速完成许多复杂的任务。"
+    ],
+    "translation": [
+      "Computers help us process text, images, sound and large amounts of data, but different hardware components must work together to complete tasks.",
+      "The central processing unit executes instructions and performs calculations. It can be thought of as the computer's main control centre.",
+      "Memory temporarily holds information that is currently being used, while a hard drive or another storage device keeps files and programs for longer periods.",
+      "The operating system manages communication between hardware, software and the user, allowing us to open applications, save information and connect to networks.",
+      "When these parts work together, a computer can complete many complex tasks quickly."
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "categoryId": "computers",
+    "category": "Computers & Technology",
+    "icon": "💻",
+    "categoryDescription": "Computer components, software, data and digital security.",
+    "title": "Simple Ways to Improve Digital Security",
+    "level": "Advanced",
+    "summary": "Learn why strong passwords, software updates and careful browsing matter.",
+    "paragraphs": [
+      "网络安全不只是大型企业或技术人员需要关心的问题，普通用户每天也会面对各种风险。",
+      "如果多个网站都使用同一个简单密码，一旦其中一个账号被盗，其他账号也可能受到影响。",
+      "使用独特而复杂的密码，并开启双重验证，可以增加未经授权登录的难度。",
+      "软件更新除了增加新功能，也常常修复已经发现的安全漏洞，因此不应该长期忽略更新提醒。",
+      "收到可疑链接或要求提供个人资料的消息时，先核实来源，不要因为时间紧迫就马上点击。"
+    ],
+    "translation": [
+      "Cybersecurity is not only a concern for large companies or technical specialists. Ordinary users face risks every day as well.",
+      "When the same simple password is used on several websites, a stolen account may put other accounts at risk too.",
+      "Using unique, complex passwords and enabling two-factor authentication can make unauthorised logins more difficult.",
+      "Software updates add new features, but they also often repair known security vulnerabilities, so update reminders should not be ignored for long periods.",
+      "When you receive a suspicious link or a message asking for personal information, verify its source before clicking. Do not act immediately just because the message creates urgency."
+    ]
+  },
+  {
+    "id": "time-zones",
+    "categoryId": "travel",
+    "category": "Travel & Geography",
+    "icon": "🧭",
+    "categoryDescription": "Geography, travel planning and the way places connect.",
+    "title": "Why the World Has Different Time Zones",
+    "level": "Intermediate",
+    "summary": "Discover how Earth's rotation explains local time differences around the world.",
+    "paragraphs": [
+      "当我们从一个国家飞到另一个国家时，常常会发现当地时间和出发地不一样，这与地球的自转有关。",
+      "地球大约每二十四小时自转一圈，因此不同地区会在不同时间迎来白天和夜晚。",
+      "为了方便交通、商业和日常生活，人们把世界划分成不同的时区，并以协调世界时作为重要参考。",
+      "有些国家面积很大，所以境内可能使用不止一个时区；也有些地区会根据季节调整时钟。",
+      "旅行时确认目的地的当地时间，可以帮助我们安排航班、预订住宿，也能减少沟通上的误会。"
+    ],
+    "translation": [
+      "When we fly from one country to another, we often discover that the local time is different from the time at our departure point. This is related to Earth's rotation.",
+      "Earth rotates once approximately every twenty-four hours, so different regions experience daytime and night-time at different moments.",
+      "To make transport, business and daily life easier, people divide the world into time zones and use Coordinated Universal Time as an important reference.",
+      "Some countries are large enough to use more than one time zone, while some regions adjust their clocks according to the season.",
+      "Checking the local time at a destination helps travellers plan flights and accommodation and avoid communication mistakes."
+    ]
+  },
+  {
+    "id": "responsible-travel",
+    "categoryId": "travel",
+    "category": "Travel & Geography",
+    "icon": "🧭",
+    "categoryDescription": "Geography, travel planning and the way places connect.",
+    "title": "Travelling with Respect for Local Communities",
+    "level": "Advanced",
+    "summary": "Consider how tourism affects local culture, businesses and the environment.",
+    "paragraphs": [
+      "旅行可以让人接触不同的文化，也能为当地餐厅、旅馆和导游带来收入。",
+      "但是，如果某个地方在短时间内接待太多游客，交通、环境和居民的日常生活都可能受到影响。",
+      "负责任的旅行者会尊重当地习俗，减少垃圾，选择合适的交通方式，并支持当地经营的小商店。",
+      "参观历史建筑或自然景点时，也应该遵守规定，不随意触摸文物或破坏生态环境。",
+      "旅游的价值不只是拍下漂亮的照片，还包括理解一个地方，并尽量让自己的行程带来正面的影响。"
+    ],
+    "translation": [
+      "Travel allows people to encounter different cultures and can bring income to local restaurants, hotels and tour guides.",
+      "However, when a place receives too many visitors in a short period, transport, the environment and residents' daily lives may all be affected.",
+      "Responsible travellers respect local customs, reduce waste, choose suitable forms of transport and support small local businesses.",
+      "When visiting historic buildings or natural attractions, visitors should follow the rules and avoid touching artefacts or damaging the environment.",
+      "The value of travel is not only taking beautiful photographs. It also includes understanding a place and trying to make a positive impact through our visit."
+    ]
+  },
+  {
+    "id": "silk-road",
+    "categoryId": "history",
+    "category": "History & Civilisation",
+    "icon": "🏛️",
+    "categoryDescription": "Historical events, inventions and cultural exchange.",
+    "title": "The Silk Road: More Than a Trade Route",
+    "level": "Advanced",
+    "summary": "See how trade routes connected communities and encouraged cultural exchange.",
+    "paragraphs": [
+      "丝绸之路并不是一条固定的道路，而是连接亚洲、中东和欧洲的许多贸易路线的总称。",
+      "商人沿着这些路线运输丝绸、香料、瓷器和其他商品，也把新的知识、宗教和生活方式带到不同地区。",
+      "这些交流影响了语言、饮食、艺术和技术的发展，让原本相距遥远的社会产生联系。",
+      "旅行者通常需要经过沙漠、山脉和繁忙的城市，因此贸易不仅需要商品，也需要合作、信任和组织能力。",
+      "今天研究丝绸之路，可以帮助我们理解全球交流并不是现代互联网出现以后才开始的。"
+    ],
+    "translation": [
+      "The Silk Road was not one fixed road. It is a general name for many trade routes connecting Asia, the Middle East and Europe.",
+      "Merchants transported silk, spices, porcelain and other goods along these routes. They also carried new knowledge, religions and ways of life to different regions.",
+      "These exchanges influenced the development of languages, food, art and technology, connecting societies that were once far apart.",
+      "Travellers often had to cross deserts, mountains and busy cities, so trade required not only goods but also cooperation, trust and organisation.",
+      "Studying the Silk Road today helps us understand that global exchange did not begin only after the arrival of the modern internet."
+    ]
+  },
+  {
+    "id": "printing",
+    "categoryId": "history",
+    "category": "History & Civilisation",
+    "icon": "🏛️",
+    "categoryDescription": "Historical events, inventions and cultural exchange.",
+    "title": "How Printing Helped Knowledge Spread",
+    "level": "Advanced",
+    "summary": "Learn how printing made written information easier to reproduce and share.",
+    "paragraphs": [
+      "在没有电脑和互联网的时代，书籍通常需要依靠人工抄写，制作过程既费时间，也不容易大量复制。",
+      "中国古代发展出的雕版印刷，让文字和图案可以刻在木板上，再重复印在纸上。",
+      "后来出现的活字印刷进一步改变了制作方式，因为单个字可以重新排列，用来印刷不同的内容。",
+      "印刷技术逐渐传播到其他地区，帮助书籍、教育材料和科学知识更广泛地流通。",
+      "今天我们只需要点击屏幕就能阅读资料，但信息传播方式的变化，背后有着很长的历史。"
+    ],
+    "translation": [
+      "Before computers and the internet existed, books often had to be copied by hand. The process took time and made it difficult to produce many copies.",
+      "Woodblock printing, developed in ancient China, allowed characters and images to be carved into wooden blocks and printed repeatedly on paper.",
+      "Movable type later changed the process further because individual characters could be rearranged to print different content.",
+      "Printing technology gradually spread to other regions and helped books, educational materials and scientific knowledge circulate more widely.",
+      "Today we can read information with a single tap, but the changing ways in which information is shared have a long history."
+    ]
+  },
+  {
+    "id": "bees",
+    "categoryId": "science",
+    "category": "Science & Nature",
+    "icon": "🔬",
+    "categoryDescription": "Understand the natural world through accessible Mandarin readings.",
+    "title": "Why Bees Are Important to Nature",
+    "level": "Intermediate",
+    "summary": "Explore pollination and the relationship between insects, plants and food production.",
+    "paragraphs": [
+      "蜜蜂虽然很小，却在许多生态系统中扮演重要角色，因为它们能够帮助植物传授花粉。",
+      "当蜜蜂在花朵之间寻找花蜜时，花粉可能附着在它们的身体上，再被带到另一朵花上。",
+      "这个过程叫作授粉，可以帮助许多植物形成种子和果实，也与部分农作物的生产有关。",
+      "如果自然环境减少，或者农药使用不当，蜜蜂和其他授粉昆虫可能失去食物来源和栖息地。",
+      "保护花园、森林和其他自然空间，不只是为了昆虫，也有助于维持生态系统的平衡。"
+    ],
+    "translation": [
+      "Although bees are small, they play an important role in many ecosystems because they help transfer pollen between plants.",
+      "When bees search for nectar between flowers, pollen may attach to their bodies and then be carried to another flower.",
+      "This process is called pollination. It helps many plants produce seeds and fruit and is important for the production of some crops.",
+      "When natural habitats disappear or pesticides are used carelessly, bees and other pollinating insects may lose food sources and places to live.",
+      "Protecting gardens, forests and other natural spaces benefits not only insects but also helps maintain the balance of ecosystems."
+    ]
+  },
+  {
+    "id": "weather-forecast",
+    "categoryId": "science",
+    "category": "Science & Nature",
+    "icon": "🔬",
+    "categoryDescription": "Understand the natural world through accessible Mandarin readings.",
+    "title": "How Weather Forecasts Are Made",
+    "level": "Advanced",
+    "summary": "Find out how observations, satellites and computer models help predict the weather.",
+    "paragraphs": [
+      "天气预报不是简单地观察天空，而是结合大量观测资料和科学模型，对未来的大气状况进行估计。",
+      "气象站会记录温度、湿度、气压和风速，卫星则可以帮助科学家观察云层和大型天气系统的变化。",
+      "电脑模型会根据这些数据模拟大气运动，再计算不同地区未来可能出现的天气情况。",
+      "由于大气非常复杂，预报时间越长，不确定性通常也越高，因此降雨概率并不代表一定会下雨。",
+      "了解预报背后的原理，可以帮助我们更合理地安排出行，也能正确理解天气信息。"
+    ],
+    "translation": [
+      "A weather forecast is not simply based on looking at the sky. It combines large amounts of observational data and scientific models to estimate future atmospheric conditions.",
+      "Weather stations record temperature, humidity, air pressure and wind speed, while satellites help scientists observe changes in clouds and large weather systems.",
+      "Computer models use these data to simulate atmospheric movement and calculate the weather that may occur in different regions.",
+      "Because the atmosphere is very complex, uncertainty usually increases the further ahead a forecast looks. A probability of rain does not mean that rain is guaranteed.",
+      "Understanding how forecasts work can help us plan journeys more sensibly and interpret weather information correctly."
+    ]
+  }
+]
