@@ -69,7 +69,21 @@
     if(pinyins.length>groups.length)pinyins.slice(groups.length).forEach(p=>groups.push({p,t:[],m:[],cl:[]}));
     return groups;
   }
+  const curatedOverrides = {
+    "按键": [{
+      p:"àn jiàn",
+      t:["按鍵"],
+      m:[
+        "Noun: a key or button on a device",
+        "Noun: a keystroke (pressing a keyboard key)",
+        "Verb: to press a key or button"
+      ],
+      cl:[{h:"个",p:"gè"}]
+    }]
+  };
   function groups(item) {
+    const override = item && curatedOverrides[item.h];
+    if (override) return override.map(normalizeGroup);
     return item&&Array.isArray(item.r)&&item.r.length?item.r.map(normalizeGroup):parseFlatEntry(item||{});
   }
   function senses(item) {
@@ -97,7 +111,7 @@
     const meanings=unique(senses(item).map(s=>s.text+(s.tag?" ("+s.tag+")":"")));
     const cls=unique(classifiers(item).map(c=>c.h+(c.p?" ("+c.p+")":"")));
     let result=meanings.join("; ");
-    if(cls.length)result+=(result?". ":"")+"Measure word: "+cls.join(", ");
+    if(cls.length)result+=(result?". ":"")+"Classifier: "+cls.join(", ");
     return result||String(item&&item.e||"");
   }
   function primary(item) {
@@ -131,7 +145,7 @@
     let html='<div class="dict-meaning">'+visible.join("");
     if(hiddenCount&&!opts.all)html+='<details class="dict-more"><summary>+'+hiddenCount+' more meaning'+(hiddenCount===1?"":"s")+'</summary><div class="dict-more-list">'+hidden.join("")+'</div></details>';
     const cls=Array.from(classifierMap.values());
-    if(cls.length)html+='<div class="dict-classifiers"><strong>Measure word'+(cls.length>1?"s":"")+':</strong> '+cls.map(c=>'<span class="dict-classifier">'+escapeHtml(c.h)+(c.p?' <small>('+escapeHtml(c.p)+')</small>':"")+'</span>').join(", ")+'</div>';
+    if(cls.length)html+='<div class="dict-classifiers"><strong>Classifier'+(cls.length>1?"s":"")+':</strong> '+cls.map(c=>'<span class="dict-classifier">'+escapeHtml(c.h)+(c.p?' <small>('+escapeHtml(c.p)+')</small>':"")+'</span>').join(", ")+'</div>';
     return html+'</div>';
   }
   global.MandarinDictionary={render,text,primary,senseTexts,groups};
