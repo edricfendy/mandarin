@@ -824,7 +824,12 @@ const CRITICAL_EXAMPLE_OVERRIDES = {
   "教": [
     ["大学老师不仅教我们理论知识，还会安排实验和小组讨论，让我们了解怎样把知识应用到实际问题中。", "University lecturers teach us theory and also organise experiments and group discussions so that we learn how to apply our knowledge to real problems."],
     ["她教孩子学中文时，不会要求他们一次记住很多词，而是通过故事和游戏帮助他们理解。", "When teaching children Chinese, she does not ask them to memorise many words at once; instead, she uses stories and games to help them understand."]
-  ]
+  ],
+  "爱心": [
+    ["他很有爱心，经常主动帮助有需要的人。", "He is compassionate and often helps people in need."],
+    ["她对流浪动物很有爱心，常常参加志愿活动。", "She is very caring toward stray animals and often takes part in volunteer activities."],
+    ["学校举办爱心义卖，为有需要的家庭筹款。", "The school held a charity bazaar to raise money for families in need."]
+  ],
 };
 
 // Additional longer examples for very common function words and short headwords.
