@@ -1,177 +1,172 @@
-"""Build the app vocabulary using structured CC-CEDICT meanings and existing HSK metadata."""
-import csv
+"""Build structured learner-facing readings without overwriting source meanings.
+
+The existing data/vocab.json "e" field is the retained English source gloss.
+This script parses it into pronunciation-specific "r" groups and separates
+classifiers. It intentionally does not regenerate or replace English glosses
+from CSV or from a second dictionary snapshot.
+"""
 import json
 import re
-import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CSV_SRC = ROOT / "hsk_all_by_length.csv"
-DICT_SRC = ROOT / "complete-hsk-vocabulary.json"
-DST_DIR = ROOT / "data"
-DST = DST_DIR / "vocab.json"
+VOCAB = ROOT / "data" / "vocab.json"
+SOURCE = ROOT / "complete-hsk-vocabulary.json"
 
-
-def normalize_pinyin(text):
-    if not text:
-        return ""
-    normalized = unicodedata.normalize("NFD", text.lower())
-    without_tones = "".join(ch for ch in normalized if unicodedata.category(ch) != "Mn")
-    clean = re.sub(r"[^a-z0-9 ]+", " ", without_tones)
-    return re.sub(r"\s+", " ", clean).strip()
-
-
-def parse_official_hsk(levels_text):
-    matches = re.findall(r"(?:newest|new|old)-(\d+)", levels_text or "")
-    return min((int(match) for match in matches), default=None)
-
+CURATED = {
+    "按键": [{
+        "p": "àn jiàn", "t": ["按鍵"],
+        "m": [
+            "Noun: a key or button on a device",
+            "Noun: a keystroke (one press of a keyboard key)",
+            "Verb: to press a key or button"
+        ],
+        "cl": [{"h": "个", "p": "gè"}]
+    }],
+    "爱心": [{
+        "p": "ài xīn", "t": ["愛心"],
+        "m": [
+            "Noun: compassion — a caring concern for others",
+            "Usage: describes charitable activities, for example 爱心义卖 (charity bazaar)",
+            "Symbol: a heart symbol (♥)"
+        ],
+        "cl": [{"h": "片", "p": "piàn", "note": "used in 一片爱心"}]
+    }],
+    "安眠药": [{
+        "p": "ān mián yào", "t": ["安眠藥"],
+        "m": ["Noun: sleeping medication used to treat insomnia or other sleep disorders"],
+        "cl": [{"h": "粒", "p": "lì", "note": "used for individual pill or tablet units"}]
+    }],
+    "坝": [{
+        "p": "bà", "t": ["壩"],
+        "m": [
+            "Noun: a dam, dike or embankment",
+            "Regional: a plain or flat area, especially in place names in Southwest China",
+            "Dialectal: a sandbar; a shoal"
+        ],
+        "cl": [{"h": "条", "p": "tiáo"}]
+    }]
+}
 
 def unique(values):
-    result, seen = [], set()
+    output, seen = [], set()
     for value in values:
         value = str(value or "").strip()
         if value and value not in seen:
             seen.add(value)
-            result.append(value)
-    return result
+            output.append(value)
+    return output
 
+def pinyin_number_to_tone(value):
+    tones = {"a":"āáǎà", "e":"ēéěè", "i":"īíǐì", "o":"ōóǒò", "u":"ūúǔù", "ü":"ǖǘǚǜ"}
+    def convert(match):
+        syllable = match.group(1).lower().replace("v", "ü")
+        tone = int(match.group(2))
+        if tone == 5:
+            return syllable
+        if syllable.endswith(("ui", "iu")):
+            index = next((i for i in range(len(syllable)-1, -1, -1) if syllable[i] in "aeiouü"), -1)
+        else:
+            index = syllable.find("a")
+            if index < 0:
+                index = syllable.find("e")
+            if index < 0 and "ou" in syllable:
+                index = syllable.find("o")
+            if index < 0:
+                index = next((i for i in range(len(syllable)-1, -1, -1) if syllable[i] in "aeiouü"), -1)
+        if index < 0:
+            return syllable
+        marks = tones.get(syllable[index], "")
+        return syllable[:index] + (marks[tone-1] if marks else syllable[index]) + syllable[index+1:]
+    return re.sub(r"([a-züv]+)([1-5])", convert, str(value or ""), flags=re.I)
 
-def build_readings(entry, classifier_pinyin):
-    grouped = {}
-    for form in entry.get("forms", []):
-        pinyin = str((form.get("transcriptions") or {}).get("pinyin") or "").strip()
-        if not pinyin:
-            raise ValueError(f"Missing pinyin for {entry.get('simplified')!r}")
-        group = grouped.setdefault(pinyin, {"p": pinyin, "t": [], "m": [], "cl": []})
-        traditional = form.get("traditional")
-        group["t"].extend(traditional if isinstance(traditional, list) else [traditional])
-        for meaning in form.get("meanings") or []:
-            group["m"].extend(part.strip() for part in re.split(r"[;；]", str(meaning)) if part.strip())
-        group["cl"].extend(form.get("classifiers") or [])
-
-    readings = []
-    for group in grouped.values():
-        readings.append({
-            "p": group["p"],
-            "t": unique(group["t"]),
-            "m": unique(group["m"]),
-            "cl": [
-                {"h": classifier, "p": classifier_pinyin.get(classifier, "")}
-                for classifier in unique(group["cl"])
-            ],
+def parse_classifiers(value):
+    output = []
+    for part in str(value or "").split(","):
+        chars = re.findall(r"[\u3400-\u9fff]+", part)
+        if not chars:
+            continue
+        pinyin = re.search(r"\[([^\]]+)\]", part)
+        output.append({
+            "h": chars[-1],
+            "p": pinyin_number_to_tone(pinyin.group(1)) if pinyin else ""
         })
-    if not readings:
-        raise ValueError(f"No pronunciation forms for {entry.get('simplified')!r}")
-    return readings
-
-
-def flatten_readings(readings):
-    parts = []
-    for reading in readings:
-        meanings = "; ".join(reading["m"])
-        if len(readings) > 1:
-            parts.append(f"{reading['p']}: {meanings}")
-        elif meanings:
-            parts.append(meanings)
-    classifiers = unique(
-        classifier["h"] for reading in readings for classifier in reading["cl"]
-    )
-    result = " | ".join(parts)
-    if classifiers:
-        result += ("; " if result else "") + "CL:" + ",".join(classifiers)
+    result, seen = [], set()
+    for item in output:
+        key = (item["h"], item["p"])
+        if key not in seen:
+            seen.add(key)
+            result.append(item)
     return result
 
+def source_metadata():
+    if not SOURCE.exists():
+        return {}
+    raw = json.loads(SOURCE.read_text(encoding="utf-8"))
+    return {item.get("simplified"): item for item in raw if item.get("simplified")}
+
+def parse_entry(item, metadata):
+    if item.get("h") in CURATED:
+        return CURATED[item["h"]]
+    pinyins = [part.strip() for part in re.split(r"\s*/\s*", str(item.get("p") or "")) if part.strip()]
+    raw = str(item.get("e") or "").strip()
+    groups = []
+    raw_groups = re.split(r"\s+\|\s+", raw) if raw else []
+    for index, raw_group in enumerate(raw_groups):
+        pinyin = pinyins[min(index, max(0, len(pinyins)-1))] if pinyins else ""
+        body = raw_group.strip()
+        prefix = re.match(r"^([^:]{1,24}):\s*(.*)$", body)
+        if prefix and (not pinyins or prefix.group(1).strip().lower() in {p.lower() for p in pinyins}):
+            pinyin, body = prefix.group(1).strip(), prefix.group(2)
+        classifiers = []
+        def remove_classifier(match):
+            classifiers.extend(parse_classifiers(match.group(1)))
+            return ""
+        body = re.sub(r"\s*(?:;\s*)?\(?CL:\s*([^;)]+)\)?", remove_classifier, body, flags=re.I).strip()
+        meanings = unique(re.split(r"[;；]", body))
+        groups.append({"p": pinyin, "t": [], "m": meanings, "cl": classifiers})
+
+    if not groups and raw:
+        groups.append({"p": pinyins[0] if pinyins else "", "t": [], "m": [raw], "cl": []})
+    if len(pinyins) > len(groups):
+        for pinyin in pinyins[len(groups):]:
+            groups.append({"p": pinyin, "t": [], "m": [], "cl": []})
+
+    entry = metadata.get(item.get("h"), {})
+    forms = entry.get("forms") or []
+    for group in groups:
+        form = next(
+            (form for form in forms
+             if str((form.get("transcriptions") or {}).get("pinyin") or "").strip().lower()
+             == str(group["p"]).strip().lower()),
+            None
+        )
+        if form and form.get("traditional"):
+            traditional = form["traditional"]
+            group["t"] = unique(traditional if isinstance(traditional, list) else [traditional])
+    return groups
 
 def main():
-    for source in (CSV_SRC, DICT_SRC):
-        if not source.exists():
-            raise FileNotFoundError(f"Missing required source: {source}")
-
-    with CSV_SRC.open(encoding="utf-8-sig", newline="") as handle:
-        csv_rows = list(csv.DictReader(handle))
-    with DICT_SRC.open(encoding="utf-8") as handle:
-        dictionary_entries = json.load(handle)
-
-    metadata_by_word = {}
-    for row in csv_rows:
-        hanzi = (row.get("hanzi_simplified") or "").strip()
-        if hanzi:
-            if hanzi in metadata_by_word:
-                raise ValueError(f"Duplicate HSK metadata row for {hanzi!r}")
-            metadata_by_word[hanzi] = row
-
-    dictionary_by_word = {}
-    for entry in dictionary_entries:
-        hanzi = (entry.get("simplified") or "").strip()
-        if hanzi:
-            if hanzi in dictionary_by_word:
-                raise ValueError(f"Duplicate dictionary entry for {hanzi!r}")
-            dictionary_by_word[hanzi] = entry
-
-    missing_dictionary = sorted(set(metadata_by_word) - set(dictionary_by_word))
-    missing_metadata = sorted(set(dictionary_by_word) - set(metadata_by_word))
-    if missing_dictionary or missing_metadata:
-        raise ValueError(
-            "Vocabulary coverage mismatch. "
-            f"Missing dictionary entries: {len(missing_dictionary)}; "
-            f"missing HSK metadata entries: {len(missing_metadata)}."
-        )
-
-    classifier_pinyin = {}
-    for entry in dictionary_entries:
-        forms = entry.get("forms") or []
-        if entry.get("simplified") and forms:
-            classifier_pinyin[entry["simplified"]] = str(
-                (forms[0].get("transcriptions") or {}).get("pinyin") or ""
-            )
-
-    rows = [metadata_by_word[entry["simplified"].strip()] for entry in dictionary_entries]
-    frequency_ranks = []
-    for row in rows:
-        try:
-            frequency_ranks.append(float(row.get("frequency_rank", "")))
-        except (ValueError, TypeError):
-            frequency_ranks.append(None)
-
-    max_frequency = max((rank for rank in frequency_ranks if rank is not None), default=999999)
-    frequency_ranks = [
-        rank if rank is not None else max_frequency + 100000
-        for rank in frequency_ranks
-    ]
-    ranked = sorted(range(len(rows)), key=lambda index: frequency_ranks[index])
-    proficiency = [0] * len(rows)
-    for rank_position, original_index in enumerate(ranked):
-        proficiency[original_index] = min(int(rank_position * 10 / len(rows)) + 1, 10)
-
-    output = []
-    for index, entry in enumerate(dictionary_entries):
-        hanzi = (entry.get("simplified") or "").strip()
-        row = metadata_by_word[hanzi]
-        readings = build_readings(entry, classifier_pinyin)
-        pinyin = " / ".join(unique(reading["p"] for reading in readings))
-        try:
-            char_count = int(row.get("character_count", 0))
-        except (ValueError, TypeError):
-            char_count = len(hanzi)
-        hsk = parse_official_hsk(row.get("hsk_levels", ""))
-        example_zh = (row.get("example_zh") or "").strip()
-        example_en = (row.get("example_en") or "").strip()
-        length_label = "1 char" if char_count == 1 else f"{char_count} chars" if char_count <= 3 else "4+ chars"
-        output.append({
-            "h": hanzi, "p": pinyin, "e": flatten_readings(readings), "r": readings,
-            "pos": entry.get("pos") or [], "c": char_count,
-            "f": round(frequency_ranks[index]), "l": hsk,
-            "v": proficiency[index], "ll": length_label,
-            "pk": normalize_pinyin(pinyin), "xz": example_zh, "xe": example_en,
-        })
-
-    DST_DIR.mkdir(exist_ok=True)
-    with DST.open("w", encoding="utf-8") as handle:
-        json.dump(output, handle, ensure_ascii=False, separators=(",", ":"))
-    print(f"Wrote {len(output):,} entries to {DST}")
-    print("Dictionary meanings/readings/classifiers: complete-hsk-vocabulary.json")
-    print("HSK/frequency/proficiency/examples: hsk_all_by_length.csv")
-
+    if not VOCAB.exists():
+        raise FileNotFoundError(VOCAB)
+    data = json.loads(VOCAB.read_text(encoding="utf-8"))
+    if len(data) != 11470:
+        raise ValueError(f"Expected 11,470 entries, found {len(data):,}")
+    metadata = source_metadata()
+    seen = set()
+    for item in data:
+        hanzi = item.get("h")
+        if not hanzi or hanzi in seen:
+            raise ValueError(f"Missing or duplicate headword: {hanzi!r}")
+        seen.add(hanzi)
+        source_entry = metadata.get(hanzi, {})
+        item["r"] = parse_entry(item, metadata)
+        if source_entry:
+            item["pos"] = source_entry.get("pos") or []
+    temporary = VOCAB.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    temporary.replace(VOCAB)
+    print(f"Structured {len(data):,} entries. Original English field 'e' was retained unchanged.")
 
 if __name__ == "__main__":
     main()
