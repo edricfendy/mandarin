@@ -305,7 +305,52 @@ window.MandarinEnglish = (function () {
     "合": ["hé", "to close; to join; to fit; together"],
     "板": ["bǎn", "board; plank; plate"],
     "吓": ["xià", "to frighten; to scare"],
-    "台": ["tái", "platform; stage; desk; table; station; measure word for machines"]
+    "台": ["tái", "platform; stage; desk; table; station; measure word for machines"],
+    "派": ["pài", "to send; to assign; to appoint; group; faction"],
+    "啥": ["shá", "what (colloquial)"],
+    "看到": ["kàn dào", "to see; to catch sight of"],
+    "见到": ["jiàn dào", "to see; to meet"],
+    "干吗": ["gàn má", "what for; why; what are you doing? (colloquial)"],
+    "体检": ["tǐ jiǎn", "medical check-up; physical examination"],
+    "文献": ["wén xiàn", "literature; reference materials"],
+    "做主": ["zuò zhǔ", "to make a decision; to decide on behalf of others"],
+    "效仿": ["xiào fǎng", "to imitate; to emulate"],
+    "一点儿": ["yī diǎn r", "a little; a bit"],
+    "一块儿": ["yī kuài r", "together; at the same time"],
+    "看得见": ["kàn de jiàn", "to be able to see; visible"],
+    "玩意儿": ["wán yì r", "thing; object; gadget (colloquial)"],
+    "大伙儿": ["dà huǒ r", "everyone; everybody (colloquial)"],
+    "差点儿": ["chà diǎn r", "almost; nearly"],
+    "好玩儿": ["hǎo wán r", "fun; interesting"],
+    "小孩儿": ["xiǎo hái r", "child; kid"],
+    "干活儿": ["gàn huó r", "to work; to do a job"],
+    "没准儿": ["méi zhǔn r", "maybe; perhaps; not certain"],
+    "老伴儿": ["lǎo bàn r", "spouse; partner"],
+    "聊天儿": ["liáo tiān r", "to chat; to have a conversation"],
+    "使劲儿": ["shǐ jìn r", "to use force; to try hard"],
+    "墨水儿": ["mò shuǐ r", "ink"],
+    "大腕儿": ["dà wàn r", "celebrity; big shot"],
+    "快点儿": ["kuài diǎn r", "hurry up; a little faster"],
+    "打盹儿": ["dǎ dǔn r", "to doze; to take a nap"],
+    "贪玩儿": ["tān wán r", "to love playing; to be too playful"],
+    "面条儿": ["miàn tiáo r", "noodles"],
+    "无可厚非": ["wú kě hòu fēi", "understandable; not open to criticism"],
+    "一个劲儿": ["yī gè jìn r", "continuously; nonstop"],
+    "差一点儿": ["chà yī diǎn r", "almost; nearly"],
+    "抑扬顿挫": ["yì yáng dùn cuò", "rhythm and intonation; cadence"],
+    "如醉如痴": ["rú zuì rú chī", "completely absorbed; fascinated"],
+    "得意扬扬": ["dé yì yáng yáng", "smug; pleased with oneself"],
+    "贤惠": ["xián huì", "kind; considerate; capable"],
+    "纯朴": ["chún pǔ", "simple; honest; unpretentious"],
+    "火暴": ["huǒ bào", "fiery; hot-tempered; explosive"],
+    "泰斗": ["tài dǒu", "eminent authority; leading expert"],
+    "馅儿": ["xiàn r", "filling (in food)"],
+    "老头儿": ["lǎo tóu r", "old man"],
+    "水灵灵": ["shuǐ líng líng", "fresh-looking; bright and lively"],
+    "下功夫": ["xià gōng fu", "to make an effort; to devote time and effort"],
+    "兜儿": ["dōu r", "pocket; pouch"],
+    "摊儿": ["tān r", "stall; stand; small shop"],
+    "做证": ["zuò zhèng", "to testify; to give evidence"]
   };
 
   function exactPinyinKey(value) {
@@ -366,16 +411,15 @@ window.MandarinEnglish = (function () {
     }
 
     sense = sense
-      .replace(/\s*\((?:as in|literally|of sb|of sth|esp\.?|especially|usu\.?|usually|taiwan pr\.?|also pr\.?|followed by|used after|used before|often used|commonly used|indicates|indicating).*?\)/gi, "")
+      .replace(/\s*\((?:as in|literally|of sb|of sth|esp\.?|especially|usu\.?|usually|taiwan pr\.?|also pr\.?|followed by|used after|used before|often used|commonly used|used in|indicates|indicating).*?\)/gi, "")
       .replace(/\s*\([^)]*[\u3400-\u9fff][^)]*\)/g, "")
       .replace(/[\u3400-\u9fff]+/g, " ")
       .replace(/\s+/g, " ")
       .replace(/^[,;:.\s]+|[,;:.\s]+$/g, "")
       .trim();
 
-    if (!sense || /\b(surname|variant of|used in|abbr\.? for|also pr\.?|taiwan pr\.?|obsolete variant|old variant)\b/i.test(sense)) return "";
+    if (!sense || /\b(surname|variant of|abbr\.? for|also pr\.?|taiwan pr\.?|obsolete variant|old variant)\b/i.test(sense)) return "";
     if (/^(?:see|cf\.?|abbr\.? for|dialectal equivalent of)\b/i.test(sense)) return "";
-    if (/\b(?:see|variant of|abbr\.? for|used in)\s*$/i.test(sense)) return "";
     return sense;
   }
 
