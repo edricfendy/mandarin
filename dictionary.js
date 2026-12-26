@@ -39,11 +39,54 @@
     const seen=new Set();
     return out.filter(item=>{const k=item.h+"|"+item.p;if(seen.has(k))return false;seen.add(k);return true;});
   }
+  function expandGloss(value) {
+    let s=String(value||"").trim();
+    const replacements=[
+      [/\blit\.\s+and\s+fig\.\b/gi,"literal and figurative"],
+      [/\be\.g\.\s*/gi,"for example "],
+      [/\bi\.e\.\s*/gi,"that is "],
+      [/\bsb\b/gi,"someone"],
+      [/\bsbd\b/gi,"someone"],
+      [/\bsth\b/gi,"something"],
+      [/\bswh\b/gi,"somewhere"],
+      [/\bfig\./gi,"figurative"],
+      [/\blit\./gi,"literal"],
+      [/\bcoll\./gi,"colloquial"],
+      [/\babbr\.\s+for\b/gi,"short for"],
+      [/\babbr\./gi,"abbreviation"],
+      [/\bTaiwan\s+pr\.\s*\[([^\]]+)\]/gi,function(_,py){return "Taiwan pronunciation ["+pinyinNumberToTone(py)+"]";}],
+      [/\bpr\.\s*\[([^\]]+)\]/gi,function(_,py){return "pronounced ["+pinyinNumberToTone(py)+"]";}],
+      [/\besp\./gi,"especially"],
+      [/\bmath\./gi,"mathematics"],
+      [/\bonom\./gi,"onomatopoeia"],
+      [/\busu\./gi,"usually"],
+      [/\bderog\./gi,"derogatory"],
+      [/\barch\./gi,"archaic"],
+      [/\bpharm\./gi,"pharmacy"],
+      [/\beuph\./gi,"euphemistically"],
+      [/\bcf\./gi,"compare"],
+      [/\bincl\./gi,"including"],
+      [/\bTCM\b/g,"traditional Chinese medicine"],
+      [/\betc\./gi,"and similar things"],
+      [/\(Tw\)/g,"(Taiwan usage)"],
+      [/\(PRC\)/gi,"(Mainland China usage)"],
+      [/\(non-PRC\)/gi,"(outside Mainland China)"],
+      [/\(HK\)/g,"(Hong Kong usage)"],
+      [/\(coll\.\)/gi,"(colloquial)"],
+      [/\(fig\.\)/gi,"(figurative)"],
+      [/\(lit\.\)/gi,"(literal)"],
+      [/\(math\.\)/gi,"(mathematics)"],
+      [/\(onom\.\)/gi,"(onomatopoeia)"]
+    ];
+    replacements.forEach(function(pair){s=s.replace(pair[0],pair[1]);});
+    return s.replace(/\s{2,}/g," ").replace(/\s+([,.;:!?])/g,"$1").trim();
+  }
   function classifyUsage(value) {
-    const match=String(value||"").match(/\s*\((PRC|non-PRC|Taiwan|Cantonese|literary|archaic|dialect|coll\.|colloquial|slang|formal|Tw|HK)\)\s*$/i);
-    if(!match)return {text:String(value||"").trim(),tag:""};
+    const raw=String(value||"").trim();
+    const match=raw.match(/\s*\((PRC|non-PRC|Taiwan|Cantonese|literary|archaic|dialect|coll\.|colloquial|slang|formal|Tw|HK)\)\s*$/i);
+    if(!match)return {text:expandGloss(raw),tag:""};
     const labels={"prc":"Mainland China","non-prc":"Outside Mainland China","taiwan":"Taiwan usage","tw":"Taiwan usage","hk":"Hong Kong usage","cantonese":"Cantonese","literary":"Literary","archaic":"Archaic","dialect":"Dialectal","coll.":"Colloquial","colloquial":"Colloquial","slang":"Slang","formal":"Formal"};
-    return {text:String(value||"").slice(0,match.index).trim(),tag:labels[match[1].toLowerCase()]||match[1]};
+    return {text:expandGloss(raw.slice(0,match.index)),tag:labels[match[1].toLowerCase()]||match[1]};
   }
   function normalizeGroup(group) {
     return {
@@ -85,10 +128,26 @@
       t:["愛心"],
       m:[
         "Noun: compassion — a caring concern for others",
-        "Usage: describes charitable activities, e.g. 爱心义卖 (charity bazaar)",
+        "Usage: describes charitable activities, for example 爱心义卖 (charity bazaar)",
         "Symbol: a heart symbol (♥)"
       ],
       cl:[{h:"片",p:"piàn",note:"used in 一片爱心"}]
+    }],
+    "安眠药": [{
+      p:"ān mián yào",
+      t:["安眠藥"],
+      m:["Noun: sleeping medication used to treat insomnia or other sleep disorders"],
+      cl:[{h:"粒",p:"lì",note:"used for individual pill or tablet units"}]
+    }],
+    "坝": [{
+      p:"bà",
+      t:["壩"],
+      m:[
+        "Noun: a dam; a dike; an embankment",
+        "Regional: a plain or flat area, especially in place names in Southwest China",
+        "Dialectal: a sandbar; a shoal"
+      ],
+      cl:[{h:"条",p:"tiáo"}]
     }]
   };
   function groups(item) {
