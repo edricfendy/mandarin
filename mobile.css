@@ -587,3 +587,16 @@ textarea:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.mobile-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .mobile-scroll-hint {
+    display: block;
+    margin: -5px 2px 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+}
