@@ -882,7 +882,7 @@ const HIGH_FREQUENCY_EXAMPLE_OVERRIDES = {
     ["这个方法操作起来比较简单，但如果没有统一的检查标准，不同人员得出的结果可能会不一样。", "This method is relatively simple to use, but without a consistent inspection standard, different people may reach different results."]
   ],
   "自己": [
-    ["遇到不熟悉的问题时，我通常会先查资料，再向有经验的同事请教，最后把学到的方法整理下来。", "When I encounter an unfamiliar problem, I usually research it first, ask experienced colleagues for advice, and then write down what I have learned."],
+    ["如果你想提高中文表达能力，可以先自己写一段短文，再请老师帮你检查语法和用词。", "If you want to improve your Chinese expression, write a short passage yourself and then ask a teacher to check the grammar and wording."],
     ["学习语言不能只依靠别人解释，最好也要自己造句、开口练习，并观察真实对话中的表达方式。", "Language learning cannot rely only on other people explaining things. It is also important to make your own sentences, speak and notice expressions used in real conversations."]
   ],
   "为": [
@@ -898,7 +898,7 @@ const HIGH_FREQUENCY_EXAMPLE_OVERRIDES = {
     ["这次项目进行得比预期顺利，因为每个人都提前确认了自己的工作内容和完成时间。", "The project went more smoothly than expected because everyone confirmed their responsibilities and deadlines in advance."]
   ],
   "点": [
-    ["我们可以提前十分钟到会议室，先把投影设备和需要讨论的文件准备好。", "We can arrive at the meeting room ten minutes early and prepare the projector and documents for discussion."],
+    ["你可以先把需要确认的点列出来，开会时再逐一讨论，这样就不会漏掉重要的问题。", "List the points that need confirmation first, and we can discuss them one by one at the meeting so that nothing important is missed."],
     ["如果你觉得这道菜有点辣，可以先加一点水，再尝尝味道是不是比较合适。", "If this dish tastes a little spicy, add a little water first and see whether the flavour becomes more suitable."]
   ],
   "没": [
@@ -998,7 +998,7 @@ const HIGH_FREQUENCY_EXAMPLE_OVERRIDES = {
     ["如果你知道问题发生的具体时间，请先告诉我，这样我们比较容易找到相关的记录。", "If you know exactly when the problem occurred, tell me first so we can find the related records more easily."]
   ],
   "时候": [
-    ["遇到不熟悉的问题时，我通常会先查资料，再向有经验的同事请教，最后把学到的方法整理下来。", "When I encounter an unfamiliar problem, I usually research it first, ask experienced colleagues for advice and then write down what I learned."],
+    ["有空的时候，我通常会复习当天学过的内容，把容易忘记的表达再读几遍。", "When I have some free time, I usually review what I learned that day and read easily forgotten expressions a few more times."],
     ["小时候我常常跟家人一起旅行，那些经历让我现在还是很喜欢了解不同地方的文化。", "When I was young, I often travelled with my family, and those experiences are one reason I still enjoy learning about different cultures."]
   ],
   "走": [
