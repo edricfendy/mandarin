@@ -2,7 +2,7 @@
 const LEARN_STARS_KEY = "mandarin-starred-words-v1";
 const LEARN_SEEN_KEY = "mandarin-topic-progress-v1";
 
-const learn = { topics: [], topic: null, deck: [], index: 0, quiz: [], score: 0, answered: false };
+const learn = { topics: [], topic: null, deck: [], index: 0, quiz: [], score: 0, answered: false, difficultyFilter: "All" };
 
 function learnRead(key, fallback) {
   try {
@@ -31,35 +31,55 @@ function starredTopic() {
   learn.topics.forEach((topic) => topic.words.forEach((word) => {
     if (starred.has(word.h)) words.set(word.h, word);
   }));
-  return { id: "starred", name: "My starred words", icon: "⭐", words: [...words.values()] };
+  return { id: "starred", name: "My starred words", icon: "⭐", difficulty: "Mixed", words: [...words.values()] };
 }
 
 function renderTopicHome() {
   const starred = starredTopic();
   const topics = starred.words.length ? [starred, ...learn.topics] : learn.topics;
-  const cards = topics.map((topic) => {
+  const filters = ["All", "Foundation", "Intermediate", "Advanced"];
+  const visibleTopics = topics.filter((topic) => {
+    const difficulty = topic.difficulty || "Foundation";
+    return learn.difficultyFilter === "All" || difficulty === learn.difficultyFilter;
+  });
+  const cards = visibleTopics.map((topic) => {
     const done = learnedCount(topic);
     const percent = Math.round((done / topic.words.length) * 100);
-    return '<button type="button" class="topic-card" data-topic="' + topic.id + '">' +
-      '<span class="topic-icon" aria-hidden="true">' + topic.icon + "</span>" +
+    const difficulty = topic.difficulty || "Foundation";
+    return '<button type="button" class="topic-card" data-topic="' + escapeHtml(topic.id) + '">' +
+      '<span class="topic-card-top"><span class="topic-icon" aria-hidden="true">' + topic.icon + "</span>" +
+      '<span class="topic-level topic-level-' + difficulty.toLowerCase() + '">' + escapeHtml(difficulty) + "</span></span>" +
       '<span class="topic-name">' + escapeHtml(topic.name) + "</span>" +
       '<span class="topic-count">' + done + " of " + topic.words.length + " words learned</span>" +
-      '<span class="learn-progress"><span style="width:' + percent + '%"></span></span>' +
-      "</button>";
+      '<span class="learn-progress"><span style="width:' + percent + '%"></span></span></button>';
   }).join("");
 
   $("learn-root").innerHTML =
     '<div class="learn-hero"><div>' +
-      "<h2>Learn Chinese a few words at a time</h2>" +
-      "<p>Pick a topic, flip through the cards, then check what you remember.</p>" +
+      "<h2>Build a stronger Mandarin vocabulary</h2>" +
+      "<p>Move beyond everyday basics with focused topics, more words per round and challenging vocabulary.</p>" +
     "</div>" +
     '<div class="learn-hero-art" aria-hidden="true"><span>汉</span></div></div>' +
-    '<h3 class="learn-heading">Topics</h3><div class="topic-grid">' + cards + "</div>";
+    '<div class="learn-home-toolbar"><h3 class="learn-heading">Explore topics</h3>' +
+      '<span class="learn-round-note">15 cards per round · 8 quiz questions</span></div>' +
+    '<div class="learn-level-filters" role="group" aria-label="Filter topics by difficulty">' +
+      filters.map((filter) => '<button type="button" class="learn-level-filter' +
+        (learn.difficultyFilter === filter ? " active" : "") + '" data-difficulty-filter="' + filter + '">' +
+        filter + "</button>").join("") +
+    "</div>" +
+    (cards ? '<div class="topic-grid">' + cards + "</div>" : '<p class="learn-empty">No topics in this difficulty group yet.</p>');
 
+  $("learn-root").querySelectorAll("[data-difficulty-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      learn.difficultyFilter = button.dataset.difficultyFilter;
+      renderTopicHome();
+    });
+  });
   $("learn-root").querySelectorAll("[data-topic]").forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.dataset.topic;
-      startCards(id === "starred" ? starredTopic() : learn.topics.find((topic) => topic.id === id));
+      const topic = id === "starred" ? starredTopic() : learn.topics.find((item) => item.id === id);
+      if (topic) startCards(topic);
     });
   });
 }
@@ -81,7 +101,7 @@ function startCards(topic) {
   const fresh = topic.words.filter((word) => !seen.has(word.h));
   const known = shuffleList(topic.words.filter((word) => seen.has(word.h)));
   learn.topic = topic;
-  learn.deck = fresh.concat(known).slice(0, 10);
+  learn.deck = fresh.concat(known).slice(0, 15);
   learn.index = 0;
   renderCard();
 }
@@ -119,7 +139,7 @@ function renderCard() {
       renderCard();
       return;
     }
-    learn.quiz = shuffleList(learn.deck).slice(0, 5);
+    learn.quiz = shuffleList(learn.deck).slice(0, Math.min(8, learn.deck.length));
     learn.index = 0;
     learn.score = 0;
     renderTopicQuestion();
@@ -137,7 +157,7 @@ function renderTopicQuestion() {
   learn.answered = false;
 
   learnScreen("Learning", (learn.index / learn.quiz.length) * 100,
-    '<p class="quiz-question">Select the correct translation of the character</p>' +
+    '<p class="quiz-question">Choose the most accurate English meaning</p>' +
     '<div class="flash-hanzi quiz-hanzi' + (word.h.length > 2 ? " is-long" : "") + '" lang="zh-CN">' + escapeHtml(word.h) + "</div>" +
     '<div class="quiz-choices">' + options.map((option) =>
       '<button type="button" class="quiz-choice" data-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>").join("") +
