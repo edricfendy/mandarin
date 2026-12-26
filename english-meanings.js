@@ -396,6 +396,10 @@ window.MandarinEnglish = (function () {
 
   function cleanSense(value) {
     let sense = String(value || "").trim()
+      // CEDICT uses "CL:" for measure-word/classifier notes. These are
+      // dictionary metadata, not English meanings; discard the note and
+      // anything following it before removing Chinese characters.
+      .replace(/\s*\bCL\s*:.*/i, "")
       .replace(/\[[^\]]*\]/g, "")
       .replace(/\s+/g, " ");
     if (!sense) return "";
