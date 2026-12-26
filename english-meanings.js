@@ -292,15 +292,15 @@
   };
 
   function exactPinyinKey(value) {
-    return String(value || "").toLowerCase().normalize("NFC").replace(/\\s+/g, "");
+    return String(value || "").toLowerCase().normalize("NFC").replace(/\s+/g, "");
   }
 
   function broadPinyinKey(value) {
-    return exactPinyinKey(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+    return exactPinyinKey(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
   }
 
   function getReadings(item) {
-    return String(item && item.p || "").split(/\\s*\\/\\s*/).map(function (value) {
+    return String(item && item.p || "").split(/\s*\/\s*/).map(function (value) {
       return value.trim();
     }).filter(Boolean);
   }
@@ -317,7 +317,7 @@
 
   function parseMeaningGroups(item) {
     const readings = getReadings(item);
-    return String(item && item.e || "").split(/\\s+\\|\\s+/).map(function (raw) {
+    return String(item && item.e || "").split(/\s+\|\s+/).map(function (raw) {
       const separator = raw.indexOf(":");
       if (separator <= 0) return { pinyin: "", text: raw.trim() };
       const prefix = raw.slice(0, separator).trim();
@@ -334,29 +334,29 @@
 
   function cleanSense(value) {
     let sense = String(value || "").trim()
-      .replace(/\\[[^\\]]*\\]/g, "")
-      .replace(/\\s+/g, " ");
+      .replace(/\[[^\]]*\]/g, "")
+      .replace(/\s+/g, " ");
     if (!sense) return "";
 
-    const leadingNote = sense.match(/^\\(([^()]*)\\)\\s*(.*)$/);
+    const leadingNote = sense.match(/^\(([^()]*)\)\s*(.*)$/);
     if (leadingNote) {
       const note = leadingNote[1].trim();
       const remainder = leadingNote[2].trim();
-      const isDictionaryLabel = /^(?:bound form|literary|coll(?:oquial)?\\.?|dialect|archaic|math\\.?|sports?|pronoun|specifier|adverb|noun|verb|classifier|tw|taiwan|fig\\.?|onom\\.?|old|abbr\\.?|physics|grammar|negative prefix|third-person|first-person|plural|singular|used before|used after)/i.test(note);
+      const isDictionaryLabel = /^(?:bound form|literary|coll(?:oquial)?\.?|dialect|archaic|math\.?|sports?|pronoun|specifier|adverb|noun|verb|classifier|tw|taiwan|fig\.?|onom\.?|old|abbr\.?|physics|grammar|negative prefix|third-person|first-person|plural|singular|used before|used after)/i.test(note);
       if (remainder) sense = isDictionaryLabel ? remainder : note + " " + remainder;
       else if (isDictionaryLabel) return "";
       else sense = note;
     }
 
     sense = sense
-      .replace(/\\s*\\((?:as in|literally|of sb|of sth|esp\\.?|especially|usu\\.?|usually|taiwan pr\\.?|also pr\\.?|followed by|used after|used before|often used|commonly used|indicates|indicating).*?\\)/gi, "")
-      .replace(/\\s*\\([^)]*[\\u3400-\\u9fff][^)]*\\)/g, "")
-      .replace(/\\s+/g, " ")
-      .replace(/^[,;:.\\s]+|[,;:.\\s]+$/g, "")
+      .replace(/\s*\((?:as in|literally|of sb|of sth|esp\.?|especially|usu\.?|usually|taiwan pr\.?|also pr\.?|followed by|used after|used before|often used|commonly used|indicates|indicating).*?\)/gi, "")
+      .replace(/\s*\([^)]*[\u3400-\u9fff][^)]*\)/g, "")
+      .replace(/\s+/g, " ")
+      .replace(/^[,;:.\s]+|[,;:.\s]+$/g, "")
       .trim();
 
-    if (!sense || /\\b(surname|variant of|used in|abbr\\.? for|also pr\\.?|taiwan pr\\.?|obsolete variant|old variant)\\b/i.test(sense)) return "";
-    if (/[\\u3400-\\u9fff]/.test(sense)) return "";
+    if (!sense || /\b(surname|variant of|used in|abbr\.? for|also pr\.?|taiwan pr\.?|obsolete variant|old variant)\b/i.test(sense)) return "";
+    if (/[\u3400-\u9fff]/.test(sense)) return "";
     return sense;
   }
 
@@ -388,7 +388,7 @@
     let meaning = unique.slice(0, 3).join("; ");
     if (!meaning) meaning = "See full dictionary entry";
     if (meaning.length > 115) {
-      meaning = meaning.slice(0, 112).replace(/\\s+\\S*$/, "") + "…";
+      meaning = meaning.slice(0, 112).replace(/\s+\S*$/, "") + "…";
     }
     return { pinyin: selectedReading, meaning: meaning };
   }
@@ -397,7 +397,7 @@
     (Array.isArray(vocabulary) ? vocabulary : []).forEach(function (item) {
       if (!item || !item.h) return;
       const profile = deriveProfile(item);
-      item.learnerPinyin = profile.pinyin || String(item.p || "").split(/\\s*\\/\\s*/)[0] || "";
+      item.learnerPinyin = profile.pinyin || String(item.p || "").split(/\s*\/\s*/)[0] || "";
       item.learnerMeaning = profile.meaning || String(item.e || "See full dictionary entry");
     });
     return vocabulary;
