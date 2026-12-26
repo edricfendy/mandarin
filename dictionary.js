@@ -138,7 +138,7 @@
     "安眠药": [{
       p:"ān mián yào",
       t:["安眠藥"],
-      m:["Noun: sleeping medication used to treat insomnia or other sleep disorders"],
+      m:["Noun: a pill taken to help someone sleep"],
       cl:[{h:"粒",p:"lì",note:"used for individual pill or tablet units"}]
     }],
     "坝": [{
