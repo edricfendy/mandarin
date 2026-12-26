@@ -1,3 +1,58 @@
+/* Learner-first vocabulary meanings and expandable dictionary reference */
+.meaning-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-width: 170px;
+  max-width: 340px;
+  white-space: normal;
+}
+
+.meaning-primary {
+  display: block;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.meaning-details {
+  max-width: 100%;
+  color: #667085;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.meaning-details summary {
+  display: inline-block;
+  cursor: pointer;
+  color: #667085;
+  font-weight: 700;
+  user-select: none;
+}
+
+.meaning-details summary:hover {
+  color: #344054;
+}
+
+.meaning-details-body {
+  max-width: 420px;
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-weight: 400;
+}
+
+.meaning-details-body > div {
+  margin-top: 0.25rem;
+  font-weight: 400;
+}
+
+.sentence-word-popover .meaning-details {
+  margin-top: 0.45rem;
+}
+
+
 /* =========================================
    Mandarin Proficiency Trainer – Design System
    ========================================= */
