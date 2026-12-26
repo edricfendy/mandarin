@@ -2,6 +2,13 @@
 const LEARN_STARS_KEY = "mandarin-starred-words-v1";
 const LEARN_SEEN_KEY = "mandarin-topic-progress-v1";
 
+function learningMeaningText(item) {
+  return window.MandarinDictionary ? window.MandarinDictionary.primary(item) : String(item && item.e || "");
+}
+function learningMeaningHTML(item, options) {
+  return window.MandarinDictionary ? window.MandarinDictionary.render(item, options || {}) : escapeHtml(item && item.e || "");
+}
+
 const learn = { topics: [], topic: null, deck: [], index: 0, quiz: [], score: 0, answered: false, difficultyFilter: "All" };
 
 function learnRead(key, fallback) {
@@ -118,7 +125,7 @@ function renderCard() {
       '<button type="button" class="flash-star' + (starred ? " is-on" : "") + '" aria-pressed="' + starred + '" aria-label="Star this word">★</button>' +
       '<div class="flash-hanzi' + (word.h.length > 2 ? " is-long" : "") + '" lang="zh-CN">' + escapeHtml(word.h) + "</div>" +
       '<button type="button" class="flash-sound">' + escapeHtml(word.p) + ' <span aria-hidden="true">🔊</span></button>' +
-      '<div class="flash-meaning">' + escapeHtml(word.e) + "</div>" +
+      '<div class="flash-meaning">' + learningMeaningHTML(word) + "</div>" +
     "</div>" +
     '<p class="learn-count">Card ' + (learn.index + 1) + " of " + learn.deck.length + "</p>" +
     '<div class="learn-actions">' +
@@ -148,12 +155,13 @@ function renderCard() {
 
 function renderTopicQuestion() {
   const word = learn.quiz[learn.index];
-  const pool = new Map(learn.topics.flatMap((topic) => topic.words).map((item) => [item.e, item]));
-  pool.delete(word.e);
-  const sameTopic = shuffleList(learn.topic.words.filter((item) => item.e !== word.e));
+  const correctMeaning = learningMeaningText(word);
+  const pool = new Map(learn.topics.flatMap((topic) => topic.words).map((item) => [learningMeaningText(item), item]));
+  pool.delete(correctMeaning);
+  const sameTopic = shuffleList(learn.topic.words.filter((item) => learningMeaningText(item) !== correctMeaning));
   const others = shuffleList([...pool.values()]);
-  const wrong = [...new Set(sameTopic.concat(others).map((item) => item.e))].slice(0, 3);
-  const options = shuffleList([word.e, ...wrong]);
+  const wrong = [...new Set(sameTopic.concat(others).map((item) => learningMeaningText(item)))].slice(0, 3);
+  const options = shuffleList([correctMeaning, ...wrong]);
   learn.answered = false;
 
   learnScreen("Learning", (learn.index / learn.quiz.length) * 100,
@@ -170,14 +178,14 @@ function renderTopicQuestion() {
     button.addEventListener("click", () => {
       if (learn.answered) return;
       learn.answered = true;
-      const correct = button.dataset.answer === word.e;
+      const correct = button.dataset.answer === correctMeaning;
       if (correct) learn.score += 1;
       buttons.forEach((item) => {
         item.disabled = true;
-        if (item.dataset.answer === word.e) item.classList.add("is-correct");
+        if (item.dataset.answer === correctMeaning) item.classList.add("is-correct");
       });
       if (!correct) button.classList.add("is-wrong");
-      $("learn-feedback").textContent = (correct ? "Correct! " : "Not quite. ") + word.h + " (" + word.p + ") means " + word.e + ".";
+      $("learn-feedback").textContent = (correct ? "Correct! " : "Not quite. ") + word.h + " (" + word.p + ") means " + correctMeaning + ".";
       $("learn-next").disabled = false;
     });
   });
@@ -204,7 +212,24 @@ async function initLearn() {
   try {
     const response = await fetch("data/topics.json");
     if (!response.ok) throw new Error("Could not load the topics.");
-    learn.topics = await response.json();
+    const topics = await response.json();
+    let dictionary = typeof state !== "undefined" && Array.isArray(state.vocab) ? state.vocab : [];
+    if (!dictionary.length) {
+      try {
+        const vocabResponse = await fetch("data/vocab.json");
+        if (vocabResponse.ok) dictionary = await vocabResponse.json();
+      } catch (_) {
+        // Topic cards remain available with their built-in concise meanings.
+      }
+    }
+    const dictionaryByHanzi = new Map(dictionary.map((item) => [item.h, item]));
+    learn.topics = topics.map((topic) => ({
+      ...topic,
+      words: topic.words.map((word) => {
+        const fullEntry = dictionaryByHanzi.get(word.h);
+        return fullEntry ? { ...word, ...fullEntry } : word;
+      })
+    }));
     renderTopicHome();
   } catch (error) {
     $("learn-root").innerHTML = '<p class="panel-desc">' + escapeHtml(error.message) + "</p>";

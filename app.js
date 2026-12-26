@@ -1,6 +1,15 @@
 const DATA_URL = "data/vocab.json";
 const PAGE_SIZE = 100;
 
+function dictionaryMeaningHTML(item, options) {
+  if (window.MandarinDictionary && typeof window.MandarinDictionary.render === "function") return window.MandarinDictionary.render(item, options || {});
+  return escapeHtml(item && item.e || "Meaning not available");
+}
+function dictionaryMeaningText(item) {
+  if (window.MandarinDictionary && typeof window.MandarinDictionary.text === "function") return window.MandarinDictionary.text(item);
+  return String(item && item.e || "Meaning not available");
+}
+
 const state = {
   vocab: [],
   filtered: [],
@@ -164,16 +173,16 @@ function getPracticePool(level) {
 
 function buildPracticeOptions(item, type, source) {
   const useMeaning = type === "meaning" || type === "listen";
-  const correctLabel = useMeaning ? normalize(item.e) : item.h;
+  const correctLabel = useMeaning ? normalize(dictionaryMeaningText(item)) : item.h;
   const candidates = shuffleList(source.filter(function (candidate) {
     if (candidate.h === item.h) return false;
-    const label = useMeaning ? normalize(candidate.e) : candidate.h;
+    const label = useMeaning ? normalize(dictionaryMeaningText(candidate)) : candidate.h;
     return label && label !== correctLabel;
   }));
   const usedLabels = new Set([correctLabel]);
   const options = [item];
   for (const candidate of candidates) {
-    const label = useMeaning ? normalize(candidate.e) : candidate.h;
+    const label = useMeaning ? normalize(dictionaryMeaningText(candidate)) : candidate.h;
     if (!label || usedLabels.has(label)) continue;
     usedLabels.add(label);
     options.push(candidate);
@@ -233,7 +242,7 @@ function startPracticeQuest() {
 function practiceOptionMarkup(item, type) {
   const useMeaning = type === "meaning" || type === "listen";
   const label = useMeaning
-    ? '<span class="practice-option-meaning">' + escapeHtml(item.e) + '</span>'
+    ? '<div class="practice-option-meaning">' + dictionaryMeaningHTML(item, { compact: true }) + '</div>'
     : '<span class="practice-option-hanzi">' + escapeHtml(item.h) + '</span><small>' + escapeHtml(item.p || "") + '</small>';
   return '<button type="button" class="practice-option" data-practice-answer="' +
     escapeHtml(item.h) + '">' + label + '</button>';
@@ -264,11 +273,11 @@ function renderPracticeQuestion() {
   if (type === "hanzi") {
     label = "ENGLISH → MANDARIN";
     title = "How would you say this in Chinese?";
-    prompt = '<div class="practice-prompt-english">' + escapeHtml(item.e) + '</div><div class="practice-prompt-note">Choose the matching characters.</div>';
+    prompt = '<div class="practice-prompt-english">' + dictionaryMeaningHTML(item, { compact: true }) + '</div><div class="practice-prompt-note">Choose the matching characters.</div>';
   } else if (type === "typing") {
     label = "YOUR TURN TO TYPE";
     title = "Write the Mandarin word";
-    prompt = '<div class="practice-prompt-english">' + escapeHtml(item.e) + '</div><div class="practice-prompt-note">Type Hanzi or pinyin with or without tone marks.</div>';
+    prompt = '<div class="practice-prompt-english">' + dictionaryMeaningHTML(item, { compact: true }) + '</div><div class="practice-prompt-note">Type Hanzi or pinyin with or without tone marks.</div>';
     typing = '<form id="practice-answer-form" class="practice-answer-form"><input id="practice-typed-answer" class="practice-typed-answer" type="text" autocomplete="off" placeholder="Type 中文 or pinyin…" aria-label="Your Mandarin answer" required><button type="submit" class="btn btn-primary">Check answer</button></form>';
   } else if (type === "listen") {
     label = "LISTEN & CHOOSE";
@@ -391,7 +400,7 @@ function completePracticeAnswer(correct, selectedAnswer) {
     '</strong><span>+' + earned + ' XP</span></div>' +
     '<div class="practice-correct-answer"><span class="practice-answer-hanzi">' + escapeHtml(item.h) +
     '</span><span class="practice-answer-pinyin">' + escapeHtml(item.p || "") +
-    '</span><span class="practice-answer-meaning">' + escapeHtml(item.e) + '</span></div>' +
+    '</span><div class="practice-answer-meaning">' + dictionaryMeaningHTML(item) + '</div></div>' +
     (correct ? '<p>Nice work. Keep the momentum going!</p>' : '<p>No stress—seeing the answer now helps you remember it next time.</p>') +
     example +
     '<button type="button" id="practice-next" class="btn btn-primary">' +
@@ -1322,7 +1331,7 @@ function showSentenceWord(token, pin) {
     '<div class="sentence-popover-main"><span class="sentence-popover-hanzi">' + escapeHtml(item.h) + '</span>' +
       '<span class="sentence-popover-pinyin">' + escapeHtml(item.p || "Pinyin unavailable") + '</span>' +
     '</div>' +
-    '<div class="sentence-popover-meaning">' + escapeHtml(item.e || "Meaning not available") + '</div>' +
+    '<div class="sentence-popover-meaning">' + dictionaryMeaningHTML(item, { compact: false }) + '</div>' +
     '<div class="sentence-popover-footer"><span>' + (sentencePopoverPinned ? "Click the word again or × to close" : "Move away to dismiss · Click to keep open") + '</span>' +
       '<button type="button" class="sentence-popover-listen" aria-label="Listen to pronunciation">🔊 Listen</button></div>';
   popover.hidden = false;
@@ -1423,7 +1432,7 @@ function renderTable() {
       return "<tr>" +
         '<td class="col-hanzi">' + escapeHtml(item.h) + '</td>' +
         '<td class="col-pinyin">' + escapeHtml(item.p) + '</td>' +
-        '<td>' + escapeHtml(item.e) + '</td>' +
+        '<td class="dict-meaning-cell">' + dictionaryMeaningHTML(item) + '</td>' +
         '<td>' + escapeHtml(item.c) + '</td>' +
         '<td>' + escapeHtml(item.v) + '</td>' +
         '<td>' + (item.l == null ? "N/A" : escapeHtml(item.l)) + '</td>' +
@@ -1457,7 +1466,7 @@ function renderStroke() {
   const singles = state.filtered.filter((item) => item.c === 1).slice(0, 700);
   const current = picker.value || singles[0]?.h || "你";
   picker.innerHTML = singles
-    .map((item) => `<option value="${escapeHtml(item.h)}"${item.h === current ? " selected" : ""}>${escapeHtml(item.h)} - ${escapeHtml(item.p)} - ${escapeHtml(item.e).slice(0, 80)}</option>`)
+    .map((item) => `<option value="${escapeHtml(item.h)}"${item.h === current ? " selected" : ""}>${escapeHtml(item.h)} - ${escapeHtml(item.p)} - ${escapeHtml(dictionaryMeaningText(item)).slice(0, 80)}</option>`)
     .join("");
   renderStrokeChar(extractFirstHanzi($("stroke-custom").value) || picker.value || "你");
 }
@@ -1806,7 +1815,7 @@ function startHskTest() {
 function hskTableValue(item, field) {
   if (field === "hanzi") return item.h;
   if (field === "pinyin") return item.p;
-  return item.e;
+  return dictionaryMeaningText(item);
 }
 
 function hskAnswerMatches(field, answer, item) {
@@ -1823,10 +1832,12 @@ function hskAnswerMatches(field, answer, item) {
     });
     return options.includes(typedPinyin);
   }
-  const alternatives = String(item.e).split(/\s*\|\s*/).flatMap(function (group) {
-    const glosses = group.replace(/^[^:]+:\s*/, "");
-    return glosses.split(/[;；]/).map(function (part) { return normalize(part); }).filter(Boolean);
-  });
+  const alternatives = window.MandarinDictionary
+    ? window.MandarinDictionary.senseTexts(item).map(function (part) { return normalize(part); })
+    : String(item.e).split(/\s*\|\s*/).flatMap(function (group) {
+      const glosses = group.replace(/^[^:]+:\s*/, "");
+      return glosses.split(/[;；]/).map(function (part) { return normalize(part); }).filter(Boolean);
+    });
   return actual === expected || alternatives.includes(actual) || (actual.length >= 4 && expected.includes(actual));
 }
 function renderHskQuestions() {
@@ -2306,7 +2317,7 @@ function renderCueCards() {
   const modeNames = ["Meaning recall", "English → Chinese", "Sentence cloze"];
   const mode = (state.cueIndex + state.cueStyleOffset) % 3;
   const exampleZh = pair[0] || item.h;
-  const exampleEn = pair[1] || item.e;
+  const exampleEn = pair[1] || dictionaryMeaningText(item);
   let front = "";
   let back = "";
 
@@ -2315,12 +2326,12 @@ function renderCueCards() {
       '<div class="cue-face-front-hanzi">' + escapeHtml(item.h) + '</div>' +
       '<div class="cue-face-front-pinyin">' + escapeHtml(item.p || "") + '</div>' +
       '<div class="cue-prompt-hint">Try to recall the meaning before flipping.</div>';
-    back = '<div class="cue-back-label">Meaning</div><div class="cue-face-front-meaning">' + escapeHtml(item.e) + '</div>' +
+    back = '<div class="cue-back-label">Meaning</div><div class="cue-face-front-meaning">' + dictionaryMeaningHTML(item) + '</div>' +
       '<div class="cue-back-label cue-section-label">Example in context</div>' + interactiveSentenceMarkup(exampleZh) +
       '<div class="cue-back-en">' + escapeHtml(exampleEn) + '</div>';
   } else if (mode === 1) {
     front = '<div class="cue-mode-label">ENGLISH → MANDARIN</div>' +
-      '<div class="cue-front-english">' + escapeHtml(item.e) + '</div>' +
+      '<div class="cue-front-english">' + dictionaryMeaningHTML(item, { compact: true }) + '</div>' +
       '<div class="cue-prompt-hint">Recall the Chinese word and its pronunciation.</div>';
     back = '<div class="cue-back-label">Mandarin answer</div><div class="cue-face-front-hanzi">' + escapeHtml(item.h) + '</div>' +
       '<div class="cue-face-front-pinyin">' + escapeHtml(item.p || "") + '</div>' +
@@ -2332,7 +2343,7 @@ function renderCueCards() {
       '<div class="cue-prompt-hint">Which word completes this sentence?</div>';
     back = '<div class="cue-back-label">Missing word</div><div class="cue-face-front-hanzi">' + escapeHtml(item.h) + '</div>' +
       '<div class="cue-face-front-pinyin">' + escapeHtml(item.p || "") + '</div>' +
-      '<div class="cue-face-front-meaning">' + escapeHtml(item.e) + '</div>' +
+      '<div class="cue-face-front-meaning">' + dictionaryMeaningHTML(item) + '</div>' +
       '<div class="cue-back-label cue-section-label">Full sentence</div>' + interactiveSentenceMarkup(exampleZh) +
       '<div class="cue-back-en">' + escapeHtml(exampleEn) + '</div>';
   }
@@ -2436,7 +2447,7 @@ function downloadFilteredPdf() {
       '<tr class="vocab-row">' +
         '<td class="word">' + esc(item.h) + '</td>' +
         '<td class="pinyin">' + esc(pinyin || "—") + '</td>' +
-        '<td class="meaning">' + esc(item.e || "—") + '</td>' +
+        '<td class="meaning">' + dictionaryMeaningHTML(item, { all: true }) + '</td>' +
         '<td class="lesson">' + esc(lesson) + '</td>' +
       '</tr>'
     );
@@ -2475,6 +2486,7 @@ function downloadFilteredPdf() {
       '.word{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;font-size:12pt;font-weight:500;white-space:nowrap}' +
       '.pinyin{font-size:9.5pt;white-space:nowrap}' +
       '.meaning{font-size:9pt;line-height:1.38}' +
+      '.dict-meaning{display:block;font-size:8.8pt;line-height:1.35}.dict-reading{margin:0 0 2px}.dict-reading-title{font-size:7.5pt;font-weight:700;color:#59616a;margin:2px 0}.dict-sense{display:block;margin:0 0 1px}.dict-tag{display:inline-block;margin-left:4px;font-size:7pt;color:#59616a}.dict-traditional{font-size:7pt;color:#59616a}.dict-classifiers{margin-top:3px;font-size:7.5pt;color:#59616a}.dict-more{display:none}' +
       '.lesson{text-align:center;font-size:10pt;white-space:nowrap}' +
       '.pdf-footer{margin-top:8px;padding-top:5px;border-top:.6pt solid #cbd0d5;color:#66707a;font-size:7pt;line-height:1.35;break-inside:avoid;page-break-inside:avoid}' +
       '@media screen{' +
@@ -2535,7 +2547,7 @@ function downloadCsv() {
   const header = ["hanzi", "pinyin", "english", "chars", "level", "hsk", "example_zh", "example_en"];
   const rows = state.filtered.map((item, index) => {
     const pair = getVariedExamplePair(item, state.exampleSeed + index);
-    return [item.h, item.p, item.e, item.c, item.v, item.l ?? "", pair[0], pair[1]];
+    return [item.h, item.p, dictionaryMeaningText(item), item.c, item.v, item.l ?? "", pair[0], pair[1]];
   });
   const csv = [header, ...rows]
     .map((row) => row.map((cell) => `"${String(cell ?? "").replaceAll('"', '""')}"`).join(","))

@@ -1329,3 +1329,23 @@ body:has(#panel-learn.active) .app-tip { display: none; }
 @media (min-width: 861px) {
   body:has(#panel-learn.active) .main-content { margin: 16px auto; width: min(1120px, calc(100% - 32px)); flex: none; }
 }
+
+
+/* Structured dictionary meanings */
+.dict-meaning { display: flex; flex-direction: column; gap: 5px; min-width: 0; line-height: 1.45; text-transform: none; font-weight: 500; }
+.dict-reading { display: flex; flex-direction: column; gap: 3px; }
+.dict-reading-title { color: var(--muted, #68717d); font-size: .82em; font-weight: 700; letter-spacing: .01em; }
+.dict-sense { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+.dict-sense-text { min-width: 0; }
+.dict-tag { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #eef1f4; color: #4d5966; font-size: .76em; line-height: 1.5; white-space: nowrap; }
+.dict-traditional { color: var(--muted, #68717d); font-size: .78em; }
+.dict-classifiers { border-top: 1px solid rgba(120,130,145,.18); padding-top: 4px; color: var(--muted, #68717d); font-size: .82em; }
+.dict-classifiers strong { font-weight: 700; }
+.dict-classifier { color: var(--text, #202124); margin-left: 3px; }
+.dict-classifier small { color: var(--muted, #68717d); }
+.dict-more { margin-top: 3px; color: var(--muted, #68717d); font-size: .82em; }
+.dict-more summary { cursor: pointer; width: fit-content; font-weight: 600; }
+.dict-more-list { display: flex; flex-direction: column; gap: 3px; padding: 5px 0 0 9px; }
+.dict-meaning-cell { min-width: 220px; }
+.practice-option-meaning .dict-meaning { text-align: left; }
+.flash-meaning .dict-meaning { text-align: left; text-transform: none; font-size: .92em; font-weight: 500; }
