@@ -368,12 +368,14 @@
     sense = sense
       .replace(/\s*\((?:as in|literally|of sb|of sth|esp\.?|especially|usu\.?|usually|taiwan pr\.?|also pr\.?|followed by|used after|used before|often used|commonly used|indicates|indicating).*?\)/gi, "")
       .replace(/\s*\([^)]*[\u3400-\u9fff][^)]*\)/g, "")
+      .replace(/[\u3400-\u9fff]+/g, " ")
       .replace(/\s+/g, " ")
       .replace(/^[,;:.\s]+|[,;:.\s]+$/g, "")
       .trim();
 
     if (!sense || /\b(surname|variant of|used in|abbr\.? for|also pr\.?|taiwan pr\.?|obsolete variant|old variant)\b/i.test(sense)) return "";
-    if (/[\u3400-\u9fff]/.test(sense)) return "";
+    if (/^(?:see|cf\.?|abbr\.? for|dialectal equivalent of)\b/i.test(sense)) return "";
+    if (/\b(?:see|variant of|abbr\.? for|used in)\s*$/i.test(sense)) return "";
     return sense;
   }
 
