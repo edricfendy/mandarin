@@ -8,6 +8,7 @@ const entries = [
   ["index.html", "index.html"],
   ["style.css", "style.css"],
   ["app.js", "app.js"],
+  ["learn.js", "learn.js"],
   ["data", "data"],
 ];
 

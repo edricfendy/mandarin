@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>汉</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -79,7 +79,8 @@
 
       <!-- TABS -->
       <nav class="tab-bar" id="tab-bar">
-        <button class="tab-btn active" data-tab="practice">Daily Quest</button>
+        <button class="tab-btn active" data-tab="learn">Learn Words</button>
+        <button class="tab-btn" data-tab="practice">Daily Quest</button>
         <button class="tab-btn" data-tab="vocab">Vocabulary Explorer</button>
         <button class="tab-btn" data-tab="convo">Daily Conversation</button>
         <button class="tab-btn" data-tab="ai">AI Tutor</button>
@@ -89,7 +90,11 @@
       </nav>
 
       <!-- TAB PANELS -->
-      <section id="panel-practice" class="tab-panel active">
+      <section id="panel-learn" class="tab-panel active">
+        <div id="learn-root"></div>
+      </section>
+
+      <section id="panel-practice" class="tab-panel">
         <div class="quest-hero">
           <div class="quest-copy">
             <div class="quest-kicker">YOUR FIVE-MINUTE MANDARIN BREAK</div>
@@ -292,5 +297,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js"></script>
   <script src="app.js"></script>
+  <script src="learn.js"></script>
 </body>
 </html>
