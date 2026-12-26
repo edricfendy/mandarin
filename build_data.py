@@ -42,7 +42,7 @@ CURATED = {
         "m": [
             "Noun: a dam, dike or embankment",
             "Regional: a plain or flat area, especially in place names in Southwest China",
-            "Dialectal: a sandbar; a shoal"
+            "Dialectal: a sandbar or shoal"
         ],
         "cl": [{"h": "条", "p": "tiáo"}]
     }]
