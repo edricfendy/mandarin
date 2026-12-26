@@ -94,7 +94,7 @@
     return {
       p:String(group&&group.p||"").trim(),
       t:unique(Array.isArray(group&&group.t)?group.t:[group&&group.t]),
-      m:unique((Array.isArray(group&&group.m)?group.m:[]).flatMap(v=>String(v||"").split(/[;；]/).map(x=>x.trim()))),
+      m:unique(Array.isArray(group&&group.m)?group.m:[group&&group.m]),
       cl:(Array.isArray(group&&group.cl)?group.cl:[]).map(v=>typeof v==="string"?{h:v,p:"",note:""}:v&&v.h?{h:String(v.h),p:String(v.p||""),note:String(v.note||"")}:null).filter(Boolean)
     };
   }
@@ -147,38 +147,38 @@
       m:[
         "Noun: a dam, dike or embankment",
         "Regional: a plain or flat area, especially in place names in Southwest China",
-        "Dialectal: a sandbar; a shoal"
+        "Dialectal: a sandbar or shoal"
       ],
       cl:[{h:"条",p:"tiáo"}]
     }],
     "豆": [{
       p:"dòu",
       t:["豆"],
-      m:["Noun: bean; legume"],
+      m:["Noun: bean or legume"],
       cl:[]
     }],
     "牛肉": [{
       p:"niú ròu",
       t:["牛肉"],
-      m:["Noun: beef; meat from cattle"],
+      m:["Noun: beef (meat from cattle)"],
       cl:[]
     }],
     "猪肉": [{
       p:"zhū ròu",
       t:["豬肉"],
-      m:["Noun: pork; meat from a pig"],
+      m:["Noun: pork (meat from a pig)"],
       cl:[]
     }],
     "木": [{
       p:"mù",
       t:["木"],
-      m:["Noun: wood; timber","Noun: a tree or woody plant"],
+      m:["Noun: wood or timber","Noun: a tree or woody plant"],
       cl:[]
     }],
     "你好": [{
       p:"nǐ hǎo",
       t:["你好"],
-      m:["Greeting: hello; hi"],
+      m:["Greeting: hello or hi"],
       cl:[]
     }]
   };
