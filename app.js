@@ -1851,11 +1851,10 @@ function hskAnswerMatches(field, answer, item) {
     });
     return options.includes(typedPinyin);
   }
-  const alternatives = String(item.e).split(/\s*\|\s*/).flatMap(function (group) {
-    const glosses = group.replace(/^[^:]+:\s*/, "");
-    return glosses.split(/[;；]/).map(function (part) { return normalize(part); }).filter(Boolean);
-  });
-  return actual === expected || alternatives.includes(actual) || (actual.length >= 4 && expected.includes(actual));
+  const alternatives = learnerMeaning(item).split(/[;；]/)
+    .map(function (part) { return normalize(part); })
+    .filter(Boolean);
+  return actual === expected || alternatives.includes(actual);
 }
 function renderHskQuestions() {
   const test = state.hskTest;
