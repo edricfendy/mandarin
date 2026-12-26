@@ -13,14 +13,20 @@
       "搜索引擎通常会先发现网页，再分析网页的内容，并把重要的信息整理到索引里。",
       "当用户输入关键词时，系统会根据相关程度、内容质量和其他因素排列结果。",
       "排名靠前的网页不一定完全正确，因此阅读者应该比较不同来源，检查作者和发布日期。",
-      "学会判断信息是否可靠，是使用互联网时非常重要的一种能力。"
+      "学会判断信息是否可靠，是使用互联网时非常重要的一种能力。",
+      "搜索引擎也会考虑用户所在的地区和使用的语言，因此同一个关键词在不同地方可能出现不同结果。",
+      "广告有时会出现在自然搜索结果的上方，阅读时要留意页面是否标明了赞助或推广内容。",
+      "如果想找到更准确的资料，可以改变关键词、加入时间范围，或者使用引号寻找完整的词组。"
     ],
     "translation": [
       "Every day, millions of people use search engines to find information, compare products or learn something new.",
       "A search engine usually discovers web pages, analyses their content and organises useful information in an index.",
       "When a user enters keywords, the system ranks results according to relevance, content quality and other factors.",
       "A page near the top of the results is not necessarily correct, so readers should compare sources and check the author and publication date.",
-      "Learning to judge whether information is reliable is an important skill when using the internet."
+      "Learning to judge whether information is reliable is an important skill when using the internet.",
+      "Search engines may consider a user's location and language, so the same keyword can produce different results in different places.",
+      "Advertisements sometimes appear above organic search results, so readers should check whether a page is labelled as sponsored or promoted content.",
+      "To find more precise information, you can adjust your keywords, add a date range or use quotation marks to search for an exact phrase."
     ]
   },
   {
@@ -37,14 +43,20 @@
       "这些信息有时会被用来改善服务，例如推荐更符合兴趣的内容，或者帮助平台发现异常活动。",
       "不过，个性化服务也带来隐私问题，因为用户未必清楚自己的资料会保存多久，或与哪些机构分享。",
       "保护个人信息并不代表完全不使用网络，而是要了解隐私设置，谨慎授权，并避免公开敏感资料。",
-      "在分享任何内容之前，先想一想它可能产生什么影响，是一种值得培养的网络习惯。"
+      "在分享任何内容之前，先想一想它可能产生什么影响，是一种值得培养的网络习惯。",
+      "删除一张照片并不一定代表它的所有副本都会立即消失，因为别人可能已经下载或转发了内容。",
+      "使用公共无线网络时，尽量避免进行重要的账户操作，也不要随意下载来历不明的文件。",
+      "养成定期检查账户权限的习惯，可以知道哪些应用仍然能够读取位置、相片或其他个人资料。"
     ],
     "translation": [
       "The records we leave online include more than the photos and articles we publish. They can also include searches, comments and data created when we use different platforms.",
       "This information is sometimes used to improve services, such as recommending content that better matches our interests or helping a platform detect unusual activity.",
       "However, personalised services also raise privacy concerns because users may not know how long their information is stored or which organisations it is shared with.",
       "Protecting personal information does not mean avoiding the internet completely. It means understanding privacy settings, granting permissions carefully and avoiding the public disclosure of sensitive information.",
-      "Thinking about the possible impact before sharing anything is a useful online habit."
+      "Thinking about the possible impact before sharing anything is a useful online habit.",
+      "Deleting a photo does not mean every copy disappears immediately, because others may already have downloaded or shared it.",
+      "When using public Wi-Fi, avoid important account activities and do not download files from unknown sources.",
+      "Regularly checking account permissions helps you see which apps can still access your location, photos or other personal information."
     ]
   },
   {
@@ -61,14 +73,20 @@
       "中央处理器负责执行指令和进行计算，可以把它想成电脑的主要控制中心。",
       "内存用来暂时保存正在使用的信息，而硬盘或其他存储设备则可以长期保存文件和程序。",
       "操作系统负责管理硬件、软件和用户之间的沟通，让我们能够打开应用程序、保存资料和连接网络。",
-      "当这些部分一起工作时，电脑就能快速完成许多复杂的任务。"
+      "当这些部分一起工作时，电脑就能快速完成许多复杂的任务。",
+      "当我们同时打开很多程序时，电脑需要更多内存来保存正在使用的数据，因此内存大小会影响多任务处理的表现。",
+      "储存设备的速度也会影响开机和打开文件的时间，不过容量、价格和耐用程度同样值得考虑。",
+      "如果电脑运行得很慢，可以先检查是否有太多程序在后台运行，再考虑清理空间或升级硬件。"
     ],
     "translation": [
       "Computers help us process text, images, sound and large amounts of data, but different hardware components must work together to complete tasks.",
       "The central processing unit executes instructions and performs calculations. It can be thought of as the computer's main control centre.",
       "Memory temporarily holds information that is currently being used, while a hard drive or another storage device keeps files and programs for longer periods.",
       "The operating system manages communication between hardware, software and the user, allowing us to open applications, save information and connect to networks.",
-      "When these parts work together, a computer can complete many complex tasks quickly."
+      "When these parts work together, a computer can complete many complex tasks quickly.",
+      "When we open many programs at once, the computer needs more memory to hold the data in use, so memory capacity affects multitasking.",
+      "Storage speed affects how long it takes to start a computer and open files, but capacity, price and durability matter too.",
+      "If a computer runs slowly, first check whether too many programs are running in the background before clearing space or upgrading hardware."
     ]
   },
   {
@@ -85,14 +103,20 @@
       "如果多个网站都使用同一个简单密码，一旦其中一个账号被盗，其他账号也可能受到影响。",
       "使用独特而复杂的密码，并开启双重验证，可以增加未经授权登录的难度。",
       "软件更新除了增加新功能，也常常修复已经发现的安全漏洞，因此不应该长期忽略更新提醒。",
-      "收到可疑链接或要求提供个人资料的消息时，先核实来源，不要因为时间紧迫就马上点击。"
+      "收到可疑链接或要求提供个人资料的消息时，先核实来源，不要因为时间紧迫就马上点击。",
+      "钓鱼信息常常假装来自银行、快递公司或熟悉的同事，目的是让收件人主动提供密码或验证码。",
+      "真正的网站地址通常可以在官方应用或文件中找到，不要只根据短信里的链接判断来源是否可信。",
+      "一旦发现账户出现不认识的登录记录，应尽快更改密码、退出其他设备，并联系平台寻求帮助。"
     ],
     "translation": [
       "Cybersecurity is not only a concern for large companies or technical specialists. Ordinary users face risks every day as well.",
       "When the same simple password is used on several websites, a stolen account may put other accounts at risk too.",
       "Using unique, complex passwords and enabling two-factor authentication can make unauthorised logins more difficult.",
       "Software updates add new features, but they also often repair known security vulnerabilities, so update reminders should not be ignored for long periods.",
-      "When you receive a suspicious link or a message asking for personal information, verify its source before clicking. Do not act immediately just because the message creates urgency."
+      "When you receive a suspicious link or a message asking for personal information, verify its source before clicking. Do not act immediately just because the message creates urgency.",
+      "Phishing messages often pretend to come from banks, delivery companies or familiar colleagues to make recipients reveal passwords or verification codes.",
+      "A genuine website address can usually be found in an official app or document. Do not judge a source only by the link in a text message.",
+      "If you notice an unfamiliar login to your account, change the password, sign out of other devices and contact the platform for help promptly."
     ]
   },
   {
@@ -109,14 +133,20 @@
       "地球大约每二十四小时自转一圈，因此不同地区会在不同时间迎来白天和夜晚。",
       "为了方便交通、商业和日常生活，人们把世界划分成不同的时区，并以协调世界时作为重要参考。",
       "有些国家面积很大，所以境内可能使用不止一个时区；也有些地区会根据季节调整时钟。",
-      "旅行时确认目的地的当地时间，可以帮助我们安排航班、预订住宿，也能减少沟通上的误会。"
+      "旅行时确认目的地的当地时间，可以帮助我们安排航班、预订住宿，也能减少沟通上的误会。",
+      "时区边界不一定完全按照经线划分，因为国家也会根据行政管理、经济联系和居民生活来决定采用哪一种时间。",
+      "安排跨国会议时，最好同时写出两个城市的当地时间，并确认日期是否因为时差而发生变化。",
+      "手机和电脑通常可以自动调整时区，但旅行者仍然应该检查车票和预订确认信上的时间。"
     ],
     "translation": [
       "When we fly from one country to another, we often discover that the local time is different from the time at our departure point. This is related to Earth's rotation.",
       "Earth rotates once approximately every twenty-four hours, so different regions experience daytime and night-time at different moments.",
       "To make transport, business and daily life easier, people divide the world into time zones and use Coordinated Universal Time as an important reference.",
       "Some countries are large enough to use more than one time zone, while some regions adjust their clocks according to the season.",
-      "Checking the local time at a destination helps travellers plan flights and accommodation and avoid communication mistakes."
+      "Checking the local time at a destination helps travellers plan flights and accommodation and avoid communication mistakes.",
+      "Time-zone boundaries do not always follow meridians exactly, because countries also consider administration, economic links and residents' daily lives.",
+      "When arranging an international meeting, write the local time for both cities and check whether the date changes because of the time difference.",
+      "Phones and computers can usually adjust time zones automatically, but travellers should still check the times on tickets and booking confirmations."
     ]
   },
   {
@@ -133,14 +163,20 @@
       "但是，如果某个地方在短时间内接待太多游客，交通、环境和居民的日常生活都可能受到影响。",
       "负责任的旅行者会尊重当地习俗，减少垃圾，选择合适的交通方式，并支持当地经营的小商店。",
       "参观历史建筑或自然景点时，也应该遵守规定，不随意触摸文物或破坏生态环境。",
-      "旅游的价值不只是拍下漂亮的照片，还包括理解一个地方，并尽量让自己的行程带来正面的影响。"
+      "旅游的价值不只是拍下漂亮的照片，还包括理解一个地方，并尽量让自己的行程带来正面的影响。",
+      "选择当地经营的住宿和餐馆，可以让旅游收入更多地留在社区，而不是全部流向大型连锁企业。",
+      "在热门景点参观时，遵守人数限制和拍照规定，既能保护环境，也能让其他游客有更好的体验。",
+      "旅行结束以后，我们也可以反思自己的消费和交通选择，看看下一次能不能减少浪费。"
     ],
     "translation": [
       "Travel allows people to encounter different cultures and can bring income to local restaurants, hotels and tour guides.",
       "However, when a place receives too many visitors in a short period, transport, the environment and residents' daily lives may all be affected.",
       "Responsible travellers respect local customs, reduce waste, choose suitable forms of transport and support small local businesses.",
       "When visiting historic buildings or natural attractions, visitors should follow the rules and avoid touching artefacts or damaging the environment.",
-      "The value of travel is not only taking beautiful photographs. It also includes understanding a place and trying to make a positive impact through our visit."
+      "The value of travel is not only taking beautiful photographs. It also includes understanding a place and trying to make a positive impact through our visit.",
+      "Choosing locally run accommodation and restaurants can help more tourism income stay in the community instead of flowing entirely to large chains.",
+      "Following visitor limits and photography rules at popular attractions protects the environment and gives other visitors a better experience.",
+      "After a trip, we can reflect on our spending and transport choices and consider how to reduce waste next time."
     ]
   },
   {
@@ -157,14 +193,20 @@
       "商人沿着这些路线运输丝绸、香料、瓷器和其他商品，也把新的知识、宗教和生活方式带到不同地区。",
       "这些交流影响了语言、饮食、艺术和技术的发展，让原本相距遥远的社会产生联系。",
       "旅行者通常需要经过沙漠、山脉和繁忙的城市，因此贸易不仅需要商品，也需要合作、信任和组织能力。",
-      "今天研究丝绸之路，可以帮助我们理解全球交流并不是现代互联网出现以后才开始的。"
+      "今天研究丝绸之路，可以帮助我们理解全球交流并不是现代互联网出现以后才开始的。",
+      "丝绸之路上的商人并不是每个人都走完整段路线，商品往往经过许多中间商，才从一个地区到达另一个地区。",
+      "骆驼能够适应干燥环境，因此在沙漠贸易中发挥了重要作用，也帮助商队运输较重的货物。",
+      "考古发现的陶器、钱币和纺织品，为研究人员提供线索，让他们了解过去不同地区之间的联系。"
     ],
     "translation": [
       "The Silk Road was not one fixed road. It is a general name for many trade routes connecting Asia, the Middle East and Europe.",
       "Merchants transported silk, spices, porcelain and other goods along these routes. They also carried new knowledge, religions and ways of life to different regions.",
       "These exchanges influenced the development of languages, food, art and technology, connecting societies that were once far apart.",
       "Travellers often had to cross deserts, mountains and busy cities, so trade required not only goods but also cooperation, trust and organisation.",
-      "Studying the Silk Road today helps us understand that global exchange did not begin only after the arrival of the modern internet."
+      "Studying the Silk Road today helps us understand that global exchange did not begin only after the arrival of the modern internet.",
+      "Merchants on the Silk Road did not all travel the entire route. Goods often passed through many intermediaries before reaching another region.",
+      "Camels could adapt to dry environments, so they played an important role in desert trade and helped caravans carry heavy goods.",
+      "Archaeological finds of pottery, coins and textiles give researchers clues about connections between different regions in the past."
     ]
   },
   {
@@ -181,14 +223,20 @@
       "中国古代发展出的雕版印刷，让文字和图案可以刻在木板上，再重复印在纸上。",
       "后来出现的活字印刷进一步改变了制作方式，因为单个字可以重新排列，用来印刷不同的内容。",
       "印刷技术逐渐传播到其他地区，帮助书籍、教育材料和科学知识更广泛地流通。",
-      "今天我们只需要点击屏幕就能阅读资料，但信息传播方式的变化，背后有着很长的历史。"
+      "今天我们只需要点击屏幕就能阅读资料，但信息传播方式的变化，背后有着很长的历史。",
+      "印刷品数量增加以后，书籍不再只是少数人能够接触的资源，更多学生和普通家庭也有机会阅读。",
+      "印刷也推动了知识标准化，因为相同版本的内容可以在不同学校和城市之间传播。",
+      "从报纸、杂志到今天的电子书，传播工具不断改变，但人们记录和分享知识的需求一直存在。"
     ],
     "translation": [
       "Before computers and the internet existed, books often had to be copied by hand. The process took time and made it difficult to produce many copies.",
       "Woodblock printing, developed in ancient China, allowed characters and images to be carved into wooden blocks and printed repeatedly on paper.",
       "Movable type later changed the process further because individual characters could be rearranged to print different content.",
       "Printing technology gradually spread to other regions and helped books, educational materials and scientific knowledge circulate more widely.",
-      "Today we can read information with a single tap, but the changing ways in which information is shared have a long history."
+      "Today we can read information with a single tap, but the changing ways in which information is shared have a long history.",
+      "As printed materials became more common, books were no longer available only to a small group; more students and families could read them.",
+      "Printing also encouraged standardisation because the same version of a text could be shared between schools and cities.",
+      "From newspapers and magazines to today's e-books, communication tools keep changing, but the need to record and share knowledge remains."
     ]
   },
   {
@@ -205,14 +253,20 @@
       "当蜜蜂在花朵之间寻找花蜜时，花粉可能附着在它们的身体上，再被带到另一朵花上。",
       "这个过程叫作授粉，可以帮助许多植物形成种子和果实，也与部分农作物的生产有关。",
       "如果自然环境减少，或者农药使用不当，蜜蜂和其他授粉昆虫可能失去食物来源和栖息地。",
-      "保护花园、森林和其他自然空间，不只是为了昆虫，也有助于维持生态系统的平衡。"
+      "保护花园、森林和其他自然空间，不只是为了昆虫，也有助于维持生态系统的平衡。",
+      "农田周围保留不同种类的花草，可以为昆虫提供连续的食物来源，而不是只在某一个季节有花可采。",
+      "科学家会观察蜜蜂的数量、健康状况和活动范围，从这些变化了解环境是否受到压力。",
+      "保护授粉昆虫并不一定需要很大的工程，在阳台种植适合当地气候的花草也是一种简单做法。"
     ],
     "translation": [
       "Although bees are small, they play an important role in many ecosystems because they help transfer pollen between plants.",
       "When bees search for nectar between flowers, pollen may attach to their bodies and then be carried to another flower.",
       "This process is called pollination. It helps many plants produce seeds and fruit and is important for the production of some crops.",
       "When natural habitats disappear or pesticides are used carelessly, bees and other pollinating insects may lose food sources and places to live.",
-      "Protecting gardens, forests and other natural spaces benefits not only insects but also helps maintain the balance of ecosystems."
+      "Protecting gardens, forests and other natural spaces benefits not only insects but also helps maintain the balance of ecosystems.",
+      "Keeping different kinds of flowers and plants around farmland can give insects a continuous food source instead of providing flowers in only one season.",
+      "Scientists monitor bee populations, health and activity ranges to understand whether the environment is under pressure.",
+      "Protecting pollinating insects does not always require a large project. Growing climate-appropriate flowers on a balcony is one simple action."
     ]
   },
   {
@@ -229,14 +283,20 @@
       "气象站会记录温度、湿度、气压和风速，卫星则可以帮助科学家观察云层和大型天气系统的变化。",
       "电脑模型会根据这些数据模拟大气运动，再计算不同地区未来可能出现的天气情况。",
       "由于大气非常复杂，预报时间越长，不确定性通常也越高，因此降雨概率并不代表一定会下雨。",
-      "了解预报背后的原理，可以帮助我们更合理地安排出行，也能正确理解天气信息。"
+      "了解预报背后的原理，可以帮助我们更合理地安排出行，也能正确理解天气信息。",
+      "气象人员还会比较过去的天气记录，了解某种天气通常在什么条件下出现，以及模型可能有哪些偏差。",
+      "山区和海边的天气变化可能很快，即使同一个城市，不同地点的温度和降雨量也会有明显差异。",
+      "面对强风、暴雨或高温预警时，应参考当地政府发布的信息，并及时调整出行计划。"
     ],
     "translation": [
       "A weather forecast is not simply based on looking at the sky. It combines large amounts of observational data and scientific models to estimate future atmospheric conditions.",
       "Weather stations record temperature, humidity, air pressure and wind speed, while satellites help scientists observe changes in clouds and large weather systems.",
       "Computer models use these data to simulate atmospheric movement and calculate the weather that may occur in different regions.",
       "Because the atmosphere is very complex, uncertainty usually increases the further ahead a forecast looks. A probability of rain does not mean that rain is guaranteed.",
-      "Understanding how forecasts work can help us plan journeys more sensibly and interpret weather information correctly."
+      "Understanding how forecasts work can help us plan journeys more sensibly and interpret weather information correctly.",
+      "Meteorologists compare historical weather records to understand the conditions under which weather patterns occur and where models may be biased.",
+      "Weather can change quickly in mountains and coastal areas. Even within one city, temperature and rainfall may differ considerably from place to place.",
+      "When strong wind, heavy rain or heat warnings are issued, follow local government information and adjust travel plans promptly."
     ]
   },
   {
@@ -253,14 +313,20 @@
       "不同地区有自己的乐器、演唱方式和传统音乐，这些特色反映了当地的历史和生活习惯。",
       "今天，网络让音乐传播得更快，人们可以在网上发现其他国家的歌手，也能分享自己喜欢的专辑。",
       "现场演出则提供另一种体验，观众不仅能听到音乐，还能感受到舞台气氛，并与其他人一起参与表演。",
-      "欣赏不同文化的音乐，可以让我们更开放地理解世界，也能发现彼此之间意想不到的共同点。"
+      "欣赏不同文化的音乐，可以让我们更开放地理解世界，也能发现彼此之间意想不到的共同点。",
+      "音乐交流也会影响创作方式，有些歌手把传统乐器和现代电子节拍结合，形成新的声音。",
+      "同一首歌在不同语言中重新演唱时，歌词可能会改变，但旋律仍然让听众产生熟悉的感觉。",
+      "音乐节和小型现场演出让观众有机会认识不同风格的音乐，也能支持当地的创作者。"
     ],
     "translation": [
       "Music is a special form of expression because even when listeners do not understand the lyrics, they may still feel the emotion of a song through its melody and rhythm.",
       "Different regions have their own instruments, singing styles and traditional music. These characteristics reflect local history and ways of life.",
       "Today, the internet allows music to spread faster. People can discover singers from other countries and share albums they enjoy online.",
       "Live performances offer a different experience. The audience can hear the music, feel the atmosphere of the stage and take part in the event with others.",
-      "Appreciating music from different cultures can help us understand the world more openly and discover unexpected things we have in common."
+      "Appreciating music from different cultures can help us understand the world more openly and discover unexpected things we have in common.",
+      "Musical exchange also influences creativity. Some musicians combine traditional instruments with modern electronic beats to create new sounds.",
+      "When a song is performed in another language, the lyrics may change, but the melody can still feel familiar to listeners.",
+      "Music festivals and small live performances let audiences discover different styles of music and support local creators."
     ]
   },
   {
@@ -277,14 +343,20 @@
       "公园和树木可以为居民提供休息和运动的空间，也能帮助降低周围环境的温度。",
       "绿色空间还为鸟类、昆虫和其他动物提供栖息地，让城市保留一部分自然生态。",
       "不过，维护公园需要长期投入，城市规划也应该考虑不同社区居民是否都能方便地使用这些空间。",
-      "一个适合居住的城市不只需要高楼和交通设施，也需要让人们能够接近自然、交流和放松的地方。"
+      "一个适合居住的城市不只需要高楼和交通设施，也需要让人们能够接近自然、交流和放松的地方。",
+      "树木可以提供阴凉，也能帮助雨水渗入土壤，因此街道绿化除了美观，还有实际的环境作用。",
+      "设计公园时还要考虑老人、儿童和行动不便的人是否容易进入，公共空间应该让不同居民都能使用。",
+      "城市若能把公园、自行车道和公共交通连接起来，居民就更容易选择步行或骑车完成短途出行。"
     ],
     "translation": [
       "As urban populations grow, more land is used for housing, roads and businesses. This makes public green spaces increasingly important.",
       "Parks and trees provide residents with places to rest and exercise, and they can also help lower the temperature of the surrounding environment.",
       "Green spaces provide habitats for birds, insects and other animals, allowing cities to preserve part of their natural ecosystems.",
       "However, maintaining parks requires long-term investment, and city planning should consider whether residents in different neighbourhoods can access these spaces easily.",
-      "A liveable city needs more than tall buildings and transport facilities. It also needs places where people can connect with nature, communicate and relax."
+      "A liveable city needs more than tall buildings and transport facilities. It also needs places where people can connect with nature, communicate and relax.",
+      "Trees provide shade and help rainwater enter the soil, so street greenery has practical environmental benefits as well as looking attractive.",
+      "When designing parks, planners should consider whether older people, children and people with limited mobility can access them. Public spaces should work for different residents.",
+      "When a city connects parks, cycle lanes and public transport, residents can more easily choose to walk or cycle for short journeys."
     ]
   },
   {
@@ -301,14 +373,20 @@
       "白天接触新的信息以后，大脑需要时间整理和巩固这些内容，因此熬夜学习不一定能带来更好的结果。",
       "如果长期睡眠不足，人可能更容易疲劳，也比较难集中精神处理复杂的事情。",
       "建立规律的作息、减少睡前使用电子设备，并让卧室保持安静，可以帮助我们改善睡眠习惯。",
-      "学习需要时间和坚持，而足够的休息也是学习过程的一部分。"
+      "学习需要时间和坚持，而足够的休息也是学习过程的一部分。",
+      "睡眠不足时，人可能仍然能够完成简单任务，但处理复杂信息和控制情绪会变得更加困难。",
+      "睡前减少强光和长时间使用手机，有助于建立固定的休息习惯，让身体逐渐进入睡眠状态。",
+      "如果长期感到疲倦，即使已经调整作息也没有改善，就应该留意原因并寻求适当的专业意见。"
     ],
     "translation": [
       "Many people think sleep only allows the body to rest, but it is also closely related to memory, attention and the ability to learn.",
       "After encountering new information during the day, the brain needs time to organise and consolidate it. Staying up late to study does not necessarily lead to better results.",
       "When someone regularly gets too little sleep, they may become tired more easily and find it harder to concentrate on complex tasks.",
       "Keeping a regular schedule, reducing screen use before bedtime and making the bedroom quiet can help improve sleeping habits.",
-      "Learning takes time and persistence, and getting enough rest is also part of the learning process."
+      "Learning takes time and persistence, and getting enough rest is also part of the learning process.",
+      "When people do not get enough sleep, they may still complete simple tasks, but processing complex information and regulating emotions becomes harder.",
+      "Reducing bright light and prolonged phone use before bed can help establish a regular rest routine and allow the body to prepare for sleep.",
+      "If tiredness continues despite changes to your routine, pay attention to possible causes and seek appropriate professional advice."
     ]
   },
   {
@@ -459,6 +537,276 @@
       "Avoiding unnecessary single-use items, reusing suitable containers and sorting recyclable materials correctly are practical actions people can take.",
       "Companies also need to consider packaging design so that materials are easier to recycle and difficult-to-process combinations are reduced.",
       "Improving the marine environment requires governments, businesses and consumers to participate because waste management begins during production and use."
+    ]
+  },
+  {
+    "id": "coffee-from-bean-to-cup",
+    "categoryId": "food",
+    "category": "Food & Food Culture",
+    "icon": "🍵",
+    "categoryDescription": "Ingredients, cooking traditions, food science and eating habits.",
+    "title": "From Coffee Beans to Your Morning Cup",
+    "level": "Intermediate",
+    "summary": "Follow the journey of coffee from farms to cafés, and learn why origin and preparation change its flavour.",
+    "paragraphs": [
+      "每天早上，很多人会先喝一杯咖啡，再开始工作或学习。对有些人来说，咖啡是一种提神饮料；对另一些人来说，准备咖啡本身就是一种放松的习惯。",
+      "咖啡来自咖啡树的果实。成熟的果实通常被称为咖啡樱桃，里面有两颗种子，人们把种子取出来、清洗并干燥，之后再进行烘焙。",
+      "咖啡豆的产地会影响它的风味。气候、海拔、土壤和降雨量都可能改变咖啡的生长速度，也会影响最终闻起来和喝起来的感觉。",
+      "烘焙时，咖啡豆会因为温度和时间不同而产生变化。浅烘焙通常保留较明显的果香和酸味，深烘焙则可能出现更浓的焦糖或烘烤味。",
+      "冲煮方式也很重要。手冲咖啡需要控制水温、注水速度和研磨粗细；浓缩咖啡则使用压力，让热水快速通过细磨的咖啡粉。",
+      "咖啡的味道不只取决于豆子，也和水质、器具清洁程度以及冲煮比例有关。如果每次都改变很多条件，就很难知道是哪一个因素造成差异。",
+      "有些人喜欢加牛奶或糖，让口感更柔和；也有人选择黑咖啡，希望尝到咖啡豆本身的特点。没有一种喝法适合所有人，重点是找到自己喜欢的平衡。",
+      "从种植、采收到烘焙和冲煮，一杯咖啡经过许多人的工作才来到我们手上。了解这个过程，会让日常的一杯饮料变得更有意思。"
+    ],
+    "translation": [
+      "Every morning, many people drink a cup of coffee before starting work or study. For some, coffee helps them feel alert; for others, preparing it is a relaxing ritual.",
+      "Coffee comes from the fruit of the coffee plant. Ripe fruit is often called a coffee cherry. It usually contains two seeds, which are removed, cleaned and dried before roasting.",
+      "The origin of coffee beans influences their flavour. Climate, altitude, soil and rainfall affect how coffee grows and how it smells and tastes.",
+      "During roasting, coffee beans change according to temperature and time. Light roasts often retain clearer fruit notes and acidity, while dark roasts may develop stronger caramel or toasted flavours.",
+      "The brewing method matters too. Pour-over coffee requires control of water temperature, pouring speed and grind size. Espresso uses pressure to push hot water through finely ground coffee.",
+      "Coffee flavour depends not only on the beans but also on water quality, equipment cleanliness and the brewing ratio. If many conditions change at once, it is difficult to know which factor caused the difference.",
+      "Some people add milk or sugar for a softer taste, while others choose black coffee to experience the beans' character. There is no single method for everyone; the key is finding a balance you enjoy.",
+      "From farming and harvesting to roasting and brewing, many people contribute to a cup of coffee. Understanding this journey can make an everyday drink more interesting."
+    ]
+  },
+  {
+    "id": "food-labels",
+    "categoryId": "food",
+    "category": "Food & Food Culture",
+    "icon": "🍵",
+    "categoryDescription": "Ingredients, cooking traditions, food science and eating habits.",
+    "title": "How to Read a Food Label",
+    "level": "Intermediate",
+    "summary": "Learn how ingredients, nutrition information and serving sizes help shoppers compare packaged foods.",
+    "paragraphs": [
+      "走进超市时，我们会看到各种包装食品。不同产品的包装设计可能很吸引人，但如果想知道食品真正包含什么，营养标签和配料表往往更有参考价值。",
+      "配料表通常按照加入产品时的重量从多到少排列。因此，排在前面的成分一般占比较高。不过，复合配料也可能在括号里列出更详细的组成。",
+      "营养标签会提供能量、蛋白质、脂肪、碳水化合物和钠等信息。阅读时要留意数据是以每一百克、每一份，还是整包产品为基础。",
+      "有些包装会特别强调低糖、高蛋白或添加维生素，但这些宣传并不能说明产品的所有特点。比较产品时，最好同时查看整体营养组成和实际食用份量。",
+      "配料名称有时不太熟悉，例如稳定剂、乳化剂或酸度调节剂。这些成分可能用于改善口感、保持均匀，或帮助产品在保存期间维持品质。",
+      "过敏原信息尤其值得注意。含有花生、牛奶、蛋、坚果或其他常见过敏原的食品，可能不适合某些消费者，因此购买前应该仔细阅读相关声明。",
+      "保存方式和有效日期也不能忽略。开封后需要冷藏的产品，应按照包装说明存放；如果包装破损、气味异常或保存条件不合适，就不应该只看日期决定是否食用。",
+      "学会阅读标签，并不代表每次购物都要花很多时间。先确认自己最关心的项目，再比较相同份量的数据，就能做出更清楚、更适合自己的选择。"
+    ],
+    "translation": [
+      "When we enter a supermarket, we see many packaged foods. Their designs may be attractive, but the nutrition panel and ingredient list are often more useful for understanding what the food contains.",
+      "Ingredients are usually listed in descending order by weight when they are added to the product. Ingredients near the top generally make up a larger proportion. Compound ingredients may list their components in brackets.",
+      "A nutrition label provides information such as energy, protein, fat, carbohydrates and sodium. Check whether figures are given per 100 grams, per serving or for the whole package.",
+      "Some packages highlight low sugar, high protein or added vitamins, but these claims do not describe every aspect of a product. When comparing foods, check the overall nutrition profile and the amount actually eaten.",
+      "Some ingredient names may be unfamiliar, such as stabilisers, emulsifiers or acidity regulators. These ingredients may improve texture, keep a mixture uniform or help maintain product quality during storage.",
+      "Allergen information deserves particular attention. Foods containing peanuts, milk, eggs, nuts or other common allergens may not suit some consumers, so relevant statements should be read carefully before purchase.",
+      "Storage instructions and date markings should not be ignored. Products that require refrigeration after opening should be stored as directed. Damaged packaging, unusual smells or unsuitable storage conditions also matter.",
+      "Learning to read labels does not mean spending a long time on every shopping trip. Identify the information that matters to you and compare products using the same serving basis."
+    ]
+  },
+  {
+    "id": "workplace-communication",
+    "categoryId": "work",
+    "category": "Work & Professional Life",
+    "icon": "💼",
+    "categoryDescription": "Workplace communication, planning, collaboration and professional skills.",
+    "title": "Clear Communication at Work",
+    "level": "Intermediate",
+    "summary": "Explore how clear requests, active listening and written follow-ups make teamwork more effective.",
+    "paragraphs": [
+      "在工作中，沟通不只是把自己的想法说出来，还要确认对方是否理解，以及双方是否对目标有相同的认识。很多问题并不是因为能力不足，而是因为信息没有传达清楚。",
+      "提出请求时，最好说明背景、需要完成的事情和期望的时间。例如，与其只说尽快处理，不如说明具体需要哪一份文件，以及什么时候之前需要收到。",
+      "倾听也是沟通的重要部分。别人说明情况时，不要急着打断或准备反驳，可以先听完整个重点，再用自己的话确认是否理解正确。",
+      "如果讨论比较复杂，可以把问题分成几个部分。先确认已经知道的事实，再列出还需要查证的内容，最后决定由谁负责下一步行动。",
+      "电子邮件适合记录正式信息，但标题应该清楚，正文也要有重点。重要的决定、负责人和截止日期可以放在容易找到的位置，减少反复询问的情况。",
+      "面对意见不同的情况，先讨论事实和影响，再比较不同方案，通常比直接判断谁对谁错更有效。保持礼貌并不代表不能表达不同意见，而是要用尊重的方式说明理由。",
+      "会议结束时，最好用几分钟总结结论。把已经决定的事情、还没有解决的问题和下一步行动写下来，可以让没有参加会议的人也了解进度。",
+      "良好的沟通需要持续练习。表达越清楚，倾听越认真，团队就越容易建立信任，也更有机会在遇到困难时一起找到解决方法。"
+    ],
+    "translation": [
+      "At work, communication is not simply expressing your ideas. It also means checking whether others understand and whether everyone shares the same goal. Many problems occur because information was not communicated clearly.",
+      "When making a request, explain the background, the task and the expected timing. Instead of saying only 'please handle this soon', specify which document is needed and when it should be received.",
+      "Listening is another important part of communication. When someone explains a situation, avoid interrupting or preparing an argument. Hear the main points first, then restate them to check your understanding.",
+      "If a discussion is complicated, divide the issue into smaller parts. Confirm the facts already known, list what still needs checking, and decide who is responsible for the next action.",
+      "Email is useful for recording formal information, but the subject line should be clear and the message focused. Important decisions, owners and deadlines should be easy to find.",
+      "When opinions differ, discussing facts and impact before comparing options is often more effective than deciding immediately who is right. Being polite does not mean avoiding disagreement; it means explaining your reasons respectfully.",
+      "At the end of a meeting, spend a few minutes summarising the conclusions. Recording decisions, unresolved issues and next actions helps people who did not attend understand the progress.",
+      "Good communication requires continuous practice. The more clearly people express themselves and the more carefully they listen, the easier it is to build trust and solve difficulties together."
+    ]
+  },
+  {
+    "id": "managing-time",
+    "categoryId": "work",
+    "category": "Work & Professional Life",
+    "icon": "💼",
+    "categoryDescription": "Workplace communication, planning, collaboration and professional skills.",
+    "title": "Managing Time Without Rushing",
+    "level": "Intermediate",
+    "summary": "Learn practical ways to prioritise tasks, avoid unnecessary interruptions and protect time for focused work.",
+    "paragraphs": [
+      "每天开始工作时，待办事项可能很多，如果没有先整理，很容易被不断出现的消息和临时要求带着走。忙了一整天，却不一定完成了最重要的任务。",
+      "一个简单的方法是把任务分成重要、紧急和可以稍后处理的部分。真正紧急的事项需要及时回应，而重要但不紧急的工作也应该安排固定时间完成。",
+      "大型任务可以拆成较小的步骤，例如先收集资料，再整理内容，最后检查结果。每完成一个步骤，就能更清楚地看到进度，也比较容易发现哪里遇到困难。",
+      "专注工作时，频繁查看手机或电子邮件会打断思路。可以为处理消息设定固定时间，在需要高度集中注意力的时候暂时关闭不重要的提醒。",
+      "休息并不是浪费时间。长时间坐着工作容易让人疲劳，短暂站起来走动、喝水或看看远处，反而可能让接下来的工作更有效率。",
+      "如果某项任务需要别人提供资料，就应该尽早提出请求，并说明最迟需要收到的时间。把依赖关系提前处理，可以避免自己到了最后一刻才发现无法继续。",
+      "每天结束前，可以花几分钟检查哪些事情已经完成，哪些需要转到明天。这样既能保留清楚的记录，也能让第二天开始工作时更有方向。",
+      "时间管理并不是把每一分钟都排满，而是把有限的注意力用在真正重要的事情上，同时给休息和意外情况留出空间。"
+    ],
+    "translation": [
+      "At the start of a workday, there may be many things to do. Without organising them first, messages and urgent requests can take over. You may stay busy all day without completing the most important tasks.",
+      "A simple method is to divide tasks into important, urgent and less time-sensitive groups. Urgent matters need a timely response, while important but non-urgent work should also be scheduled.",
+      "Large tasks can be broken into smaller steps, such as gathering information, organising the content and checking the result. Completing each step makes progress easier to see and helps identify difficulties.",
+      "Checking a phone or email repeatedly can interrupt concentration. Set specific times for handling messages and temporarily turn off unimportant notifications during focused work.",
+      "Taking a break is not a waste of time. Sitting for long periods can cause fatigue, and briefly standing up, walking, drinking water or looking into the distance may make the next work period more effective.",
+      "If a task depends on information from someone else, make the request early and state the latest time it is needed. Handling dependencies in advance prevents last-minute delays.",
+      "Before finishing the day, review what has been completed and what needs to move to tomorrow. This keeps a clear record and gives you direction at the start of the next day.",
+      "Time management is not about filling every minute. It is about using limited attention on what matters most while leaving room for rest and unexpected events."
+    ]
+  },
+  {
+    "id": "personal-budget",
+    "categoryId": "money",
+    "category": "Money & Personal Finance",
+    "icon": "💰",
+    "categoryDescription": "Everyday spending, saving, budgeting and financial decisions.",
+    "title": "Building a Simple Monthly Budget",
+    "level": "Intermediate",
+    "summary": "See how tracking income and expenses can help people plan spending and build savings.",
+    "paragraphs": [
+      "个人预算是一种安排收入和支出的工具，目的不是禁止所有消费，而是让我们清楚知道钱去了哪里，以及哪些事情最值得优先考虑。",
+      "开始做预算时，可以先记录每个月稳定的收入，再整理固定支出，例如房租、交通、保险和电话费用。固定支出通常比较容易预测，适合先纳入计划。",
+      "接下来记录日常消费，包括外出吃饭、购物、娱乐和订阅服务。很多小额支出单独看起来不多，但累积一个月以后，可能会占去相当大的比例。",
+      "把支出分成必要和非必要的类别，有助于发现可以调整的地方。不过，每个人的生活情况不同，预算应该根据自己的需要来安排，而不是照搬别人的比例。",
+      "储蓄最好也列入每月计划，而不是等到月底看看还剩多少钱。有些人会在收到收入后先存下一部分，再使用剩余的钱支付其他支出。",
+      "预算不需要第一次就做得很准确。连续记录几个月以后，可以比较实际支出和原来的估计，找出经常超出预算的项目，再决定是否需要改变习惯。",
+      "遇到医疗、维修或临时失业等意外情况时，预留的应急资金可以提供缓冲，减少突然需要借钱的压力。准备多少应急资金，要考虑收入稳定程度和家庭责任。",
+      "定期检查预算，可以让我们更了解自己的消费选择。它不一定让每个人变得节俭，但能帮助人们更有意识地决定怎样使用自己的收入。"
+    ],
+    "translation": [
+      "A personal budget is a tool for organising income and expenses. Its purpose is not to prevent all spending, but to show where money goes and which things deserve priority.",
+      "When starting a budget, record regular monthly income and list fixed expenses such as rent, transport, insurance and phone bills. Fixed expenses are usually easier to predict.",
+      "Next, track everyday spending, including eating out, shopping, entertainment and subscriptions. Small purchases may not seem significant individually, but can add up over a month.",
+      "Separating expenses into essential and non-essential categories can reveal areas for adjustment. Everyone's circumstances are different, so a budget should reflect personal needs rather than copying someone else's percentages.",
+      "Savings should be included in the monthly plan rather than relying on whatever remains at the end of the month. Some people set aside part of their income first and use the rest for expenses.",
+      "A budget does not need to be perfect from the beginning. After tracking expenses for several months, compare actual spending with estimates, identify categories that often go over budget and decide whether habits need to change.",
+      "An emergency fund can provide a buffer for unexpected events such as medical costs, repairs or temporary unemployment. The amount to prepare depends on income stability and family responsibilities.",
+      "Reviewing a budget regularly helps us understand our spending choices. It may not make everyone more frugal, but it can help people decide more consciously how to use their income."
+    ]
+  },
+  {
+    "id": "compound-interest",
+    "categoryId": "money",
+    "category": "Money & Personal Finance",
+    "icon": "💰",
+    "categoryDescription": "Everyday spending, saving, budgeting and financial decisions.",
+    "title": "Understanding Compound Interest",
+    "level": "Advanced",
+    "summary": "Discover the basic idea of compound interest and why time and regular saving can affect long-term growth.",
+    "paragraphs": [
+      "利息是使用资金所产生的费用或回报，具体取决于借款还是存款。计算利息时，除了利率，也要注意本金、计算周期和相关条件。",
+      "简单利息通常只根据最初的本金计算。例如，一笔存款每年按照固定比例产生利息，后续的利息不会自动加入本金继续计算。",
+      "复利则不同，已经产生的利息会加入账户余额，之后的利息可能根据新的余额继续计算。因此，时间越长，复利的影响通常越明显。",
+      "举例来说，如果一笔存款持续保留在账户里，每个计算周期都会产生新的利息。实际增长速度仍然取决于利率、费用、税务和账户规定，并不一定每年相同。",
+      "复利也可能出现在债务中。如果没有按时偿还，利息和费用可能增加未偿还金额，使之后需要支付的总额变得更高。",
+      "理解复利时，不应该只看一个漂亮的数字，还要考虑通货膨胀会怎样影响购买力，以及资金是否能够随时取出。",
+      "不同金融产品的风险、费用和条件可能差别很大。比较时要阅读正式文件，弄清楚回报是否固定、是否有保障，以及提前退出会不会产生费用。",
+      "复利说明时间会影响资金增长，但它并不保证获利，也不能取代对风险的判断。做任何财务决定以前，都应该结合自己的目标和实际情况。"
+    ],
+    "translation": [
+      "Interest is a cost or return associated with using money, depending on whether someone borrows or saves. Consider the principal, rate, calculation period and relevant terms.",
+      "Simple interest is usually calculated only on the original principal. A deposit may earn interest at a fixed annual rate without adding later interest to the principal.",
+      "Compound interest works differently: interest already earned is added to the account balance, and future interest may be calculated on the new balance. Its effect often becomes more noticeable over time.",
+      "If money remains in an account, each compounding period may generate additional interest. Actual growth depends on the rate, fees, taxes and account rules, and may not be the same every year.",
+      "Compound effects can also appear in debt. If payments are not made on time, interest and fees may increase the outstanding balance and make the total amount owed larger.",
+      "When considering compound interest, do not focus only on an attractive number. Consider how inflation affects purchasing power and whether the money can be withdrawn when needed.",
+      "Financial products can differ greatly in risk, fees and conditions. Read the official documents and understand whether returns are fixed or guaranteed and whether early withdrawal creates a fee.",
+      "Compound interest shows how time can affect the growth of money, but it does not guarantee a profit or replace risk assessment. Consider your goals and circumstances before making a financial decision."
+    ]
+  },
+  {
+    "id": "spaced-repetition",
+    "categoryId": "learning",
+    "category": "Language & Learning",
+    "icon": "📚",
+    "categoryDescription": "Language learning, memory, study strategies and lifelong curiosity.",
+    "title": "Why Reviewing at Intervals Helps Memory",
+    "level": "Intermediate",
+    "summary": "Learn why spaced repetition and active recall can make vocabulary practice more effective.",
+    "paragraphs": [
+      "学习新词时，我们常常觉得刚看过的内容很容易记住，但过几天以后，很多细节可能就变得模糊。这是因为记忆需要经过多次提取和巩固，才会更加稳定。",
+      "间隔复习的做法，是把练习分散在不同时间，而不是在短时间内重复背诵很多次。第一次学习以后，可以隔一段时间再测试自己，之后逐渐拉长复习间隔。",
+      "主动回忆比只是重新阅读更能检查自己是否真正记得。看到中文词语时，先试着说出意思；看到英文意思时，也可以尝试回想汉字和发音。",
+      "答错并不代表练习失败。错误可以告诉我们哪些内容还不熟悉，因此应该把这些词语标记起来，并在下一轮复习中再次出现。",
+      "复习时间也应该根据难度调整。简单的词语可能很快就能记住，容易混淆的词语则需要更多例句，帮助我们理解它们在不同语境中的用法。",
+      "把新词放进真实句子里，可以让记忆和生活经验产生联系。例如，学习餐厅相关词语时，可以想象自己点菜、询问价格或结账的过程。",
+      "学习工具可以帮助我们安排复习，但不应该完全代替思考。最重要的是尝试自己表达，并观察哪些词语已经能够自然地使用。",
+      "稳定的学习习惯通常比偶尔长时间学习更容易坚持。每天花一点时间听、读、说和回忆，慢慢就能建立更扎实的语言基础。"
+    ],
+    "translation": [
+      "When learning new words, recently studied material often feels easy to remember, but details may become unclear after a few days. Memory becomes more stable through repeated retrieval and consolidation.",
+      "Spaced repetition means spreading practice across different times instead of repeating material many times in a short period. Test yourself after the first study session, then gradually extend the review intervals.",
+      "Active recall checks whether you truly remember something better than simply reading it again. When you see a Chinese word, recall its meaning; when you see the English meaning, recall the characters and pronunciation.",
+      "Getting an answer wrong does not mean the practice has failed. Mistakes show which items are not familiar yet, so mark those words and bring them back in the next review round.",
+      "Review time should reflect difficulty. Simple words may be learned quickly, while easily confused words need more example sentences to show how they are used in different contexts.",
+      "Putting new words into realistic sentences connects memory with everyday experience. When learning restaurant vocabulary, imagine ordering food, asking about prices or paying the bill.",
+      "Learning tools can help organise review, but should not replace thinking. The most important step is to express yourself and notice which words you can already use naturally.",
+      "A consistent study habit is usually easier to maintain than occasional long study sessions. Spending a little time each day listening, reading, speaking and recalling can build a stronger language foundation."
+    ]
+  },
+  {
+    "id": "language-learning",
+    "categoryId": "learning",
+    "category": "Language & Learning",
+    "icon": "📚",
+    "categoryDescription": "Language learning, memory, study strategies and lifelong curiosity.",
+    "title": "Learning a Language Beyond Memorising Words",
+    "level": "Advanced",
+    "summary": "Explore how listening, reading, speaking and cultural context work together in language learning.",
+    "paragraphs": [
+      "学习一门语言，最初可能从发音和常用词语开始，但真正的沟通还需要理解句子怎样组织，以及人们在不同场合怎样表达自己的意思。",
+      "背单词能够增加词汇量，不过只记住一个词的翻译，未必知道它应该和哪些词一起使用。例句可以展示搭配、语气和语法，让词语更容易被正确运用。",
+      "听力练习应该包含不同的说话速度和真实情境。刚开始可以选择较短、较清楚的内容，熟悉以后再听访谈、新闻或日常对话。",
+      "阅读时不必每遇到一个生词就马上查词典。先根据上下文猜测大意，再选择真正影响理解的词语查询，可以让阅读过程保持连贯。",
+      "口语练习最重要的是让语言从记忆变成表达。可以先描述每天做的事情，再练习提出问题、说明理由和分享个人经验，不必一开始就追求复杂句子。",
+      "语法提供表达的结构，但不应该只靠背规则学习。观察真实文章和对话中的句子，可以帮助我们理解某个结构在什么情况下自然出现。",
+      "文化背景也会影响语言。一个表达在朋友之间可能很自然，但在正式邮件或商务会议中就需要更礼貌的说法，因此学习时应该注意对象和场合。",
+      "每个人的学习速度不同，最有效的方法也可能不一样。定期检查自己的困难，调整材料和练习方式，比盲目追求每天完成很多内容更有帮助。"
+    ],
+    "translation": [
+      "Learning a language may begin with pronunciation and common words, but real communication also requires understanding sentence structure and how people express themselves in different situations.",
+      "Memorising words can expand vocabulary, but knowing only a translation does not show which words it naturally combines with. Example sentences demonstrate collocations, tone and grammar.",
+      "Listening practice should include different speaking speeds and realistic situations. Beginners can start with short, clear material and move on to interviews, news or everyday conversations.",
+      "When reading, you do not need to look up every unfamiliar word immediately. Guess from context first, then look up words that genuinely affect your understanding.",
+      "Speaking practice turns remembered language into expression. Start by describing everyday activities, then practise asking questions, giving reasons and sharing experiences without aiming for complex sentences immediately.",
+      "Grammar provides structure, but learning should not rely only on memorising rules. Observing sentences in real articles and conversations shows when a structure sounds natural.",
+      "Cultural background also affects language. An expression may sound natural between friends but require a more polite form in a formal email or business meeting.",
+      "Everyone learns at a different pace, and the most effective method may vary. Reviewing difficulties and adjusting materials and practice is more useful than trying to complete a large amount every day."
+    ]
+  },
+  {
+    "id": "photography-everyday",
+    "categoryId": "arts",
+    "category": "Film & Storytelling",
+    "icon": "🎬",
+    "categoryDescription": "Films, books, visual storytelling and creative expression.",
+    "title": "Photography and the Stories Behind Pictures",
+    "level": "Intermediate",
+    "summary": "Learn how composition, light and perspective influence the way a photograph communicates.",
+    "paragraphs": [
+      "现在用手机拍照非常方便，旅行、聚餐或日常生活中的小事情，都可以很快记录下来。不过，一张照片是否能够让别人理解当时的感觉，并不只取决于相机有多好。",
+      "构图是安排画面内容的方法。摄影者可以利用线条、形状和空间，引导观众先看见最重要的部分，再慢慢注意其他细节。",
+      "光线会改变照片的气氛。清晨和傍晚的自然光通常比较柔和，中午阳光强烈时则容易产生明显的阴影，因此拍摄时间值得提前考虑。",
+      "拍摄人物时，背景也很重要。如果背景太杂乱，观众可能无法集中注意力；适当改变角度，往往就能让主体更加清楚。",
+      "不同的镜头和距离会带来不同效果。靠近主体可以记录细节，站远一点则能够说明人物所在的环境，让照片包含更多故事信息。",
+      "编辑照片时，可以调整亮度、对比度和颜色，但过度修改可能让画面失去自然感。编辑的目标应该是突出照片本身的重点，而不是完全改变事实。",
+      "分享照片也涉及隐私。发布别人清楚可见的脸、家庭住址或工作资料以前，应该考虑他们是否同意，以及这些信息可能带来的影响。",
+      "练习摄影不一定需要昂贵的设备。观察日常光线，尝试不同角度，并思考自己想表达什么，就能逐渐培养更敏锐的观察力。"
+    ],
+    "translation": [
+      "Taking photos with a phone is convenient. We can quickly record trips, meals and everyday moments. However, whether a photo communicates the feeling of a moment does not depend only on camera quality.",
+      "Composition is the way visual elements are arranged in a picture. Photographers can use lines, shapes and space to guide viewers towards the most important part before they notice other details.",
+      "Light changes the mood of a photograph. Natural light in the early morning and late afternoon is often softer, while strong midday sunlight can create sharp shadows.",
+      "The background matters when photographing people. If it is too busy, viewers may struggle to focus. Changing the angle slightly can often make the subject clearer.",
+      "Different lenses and distances create different effects. Moving closer captures details, while stepping back shows the subject's surroundings and includes more of the story.",
+      "When editing a photo, brightness, contrast and colour can be adjusted, but excessive editing may make the image look unnatural. The goal should be to highlight the photograph rather than change reality.",
+      "Sharing photographs also involves privacy. Before posting recognisable faces, home addresses or workplace information, consider whether the people involved agree and what effects the information may have.",
+      "Practising photography does not require expensive equipment. Observing everyday light, trying different angles and thinking about what you want to communicate can gradually develop a sharper eye."
     ]
   }
 ]
