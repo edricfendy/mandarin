@@ -75,7 +75,7 @@
       t:["按鍵"],
       m:[
         "Noun: a key or button on a device",
-        "Noun: a keystroke (pressing a keyboard key)",
+        "Noun: a keystroke (one press of a keyboard key)",
         "Verb: to press a key or button"
       ],
       cl:[{h:"个",p:"gè"}]
