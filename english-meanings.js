@@ -478,7 +478,7 @@ window.MandarinEnglish = (function () {
         .split(/[;；]/)
         .map(function (sense) {
           // Remove the classifier label only; preserve later English senses.
-          return sense.replace(/\\s*\\bCL\\s*:.*/i, "").trim();
+          return sense.replace(/\s*\bCL\s*:.*/i, "").trim();
         })
         .filter(Boolean);
       const text = senses.join("; ");
