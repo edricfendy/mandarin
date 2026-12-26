@@ -150,6 +150,36 @@
         "Dialectal: a sandbar; a shoal"
       ],
       cl:[{h:"条",p:"tiáo"}]
+    }],
+    "豆": [{
+      p:"dòu",
+      t:["豆"],
+      m:["Noun: bean; legume"],
+      cl:[]
+    }],
+    "牛肉": [{
+      p:"niú ròu",
+      t:["牛肉"],
+      m:["Noun: beef; meat from cattle"],
+      cl:[]
+    }],
+    "猪肉": [{
+      p:"zhū ròu",
+      t:["豬肉"],
+      m:["Noun: pork; meat from a pig"],
+      cl:[]
+    }],
+    "木": [{
+      p:"mù",
+      t:["木"],
+      m:["Noun: wood; timber","Noun: a tree or woody plant"],
+      cl:[]
+    }],
+    "你好": [{
+      p:"nǐ hǎo",
+      t:["你好"],
+      m:["Greeting: hello; hi"],
+      cl:[]
     }]
   };
   function groups(item) {
