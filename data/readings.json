@@ -238,5 +238,77 @@
       "Because the atmosphere is very complex, uncertainty usually increases the further ahead a forecast looks. A probability of rain does not mean that rain is guaranteed.",
       "Understanding how forecasts work can help us plan journeys more sensibly and interpret weather information correctly."
     ]
+  },
+  {
+    "id": "music-across-cultures",
+    "categoryId": "music",
+    "category": "Music & Culture",
+    "icon": "🎵",
+    "categoryDescription": "Music, art and the ways creative ideas connect people.",
+    "title": "How Music Brings People Together",
+    "level": "Intermediate",
+    "summary": "Discover how songs, instruments and performances can connect people across languages.",
+    "paragraphs": [
+      "音乐是一种很特别的表达方式，因为即使听众听不懂歌词，也可能通过旋律和节奏感受到歌曲的情绪。",
+      "不同地区有自己的乐器、演唱方式和传统音乐，这些特色反映了当地的历史和生活习惯。",
+      "今天，网络让音乐传播得更快，人们可以在网上发现其他国家的歌手，也能分享自己喜欢的专辑。",
+      "现场演出则提供另一种体验，观众不仅能听到音乐，还能感受到舞台气氛，并与其他人一起参与表演。",
+      "欣赏不同文化的音乐，可以让我们更开放地理解世界，也能发现彼此之间意想不到的共同点。"
+    ],
+    "translation": [
+      "Music is a special form of expression because even when listeners do not understand the lyrics, they may still feel the emotion of a song through its melody and rhythm.",
+      "Different regions have their own instruments, singing styles and traditional music. These characteristics reflect local history and ways of life.",
+      "Today, the internet allows music to spread faster. People can discover singers from other countries and share albums they enjoy online.",
+      "Live performances offer a different experience. The audience can hear the music, feel the atmosphere of the stage and take part in the event with others.",
+      "Appreciating music from different cultures can help us understand the world more openly and discover unexpected things we have in common."
+    ]
+  },
+  {
+    "id": "green-cities",
+    "categoryId": "society",
+    "category": "Society & Environment",
+    "icon": "🌱",
+    "categoryDescription": "Everyday social questions, the environment and shared responsibility.",
+    "title": "Why Cities Need Green Spaces",
+    "level": "Intermediate",
+    "summary": "Learn how parks and trees support healthier and more liveable urban communities.",
+    "paragraphs": [
+      "随着城市人口增加，越来越多的土地被用来建设住宅、道路和商业设施，因此公共绿地变得更加重要。",
+      "公园和树木可以为居民提供休息和运动的空间，也能帮助降低周围环境的温度。",
+      "绿色空间还为鸟类、昆虫和其他动物提供栖息地，让城市保留一部分自然生态。",
+      "不过，维护公园需要长期投入，城市规划也应该考虑不同社区居民是否都能方便地使用这些空间。",
+      "一个适合居住的城市不只需要高楼和交通设施，也需要让人们能够接近自然、交流和放松的地方。"
+    ],
+    "translation": [
+      "As urban populations grow, more land is used for housing, roads and businesses. This makes public green spaces increasingly important.",
+      "Parks and trees provide residents with places to rest and exercise, and they can also help lower the temperature of the surrounding environment.",
+      "Green spaces provide habitats for birds, insects and other animals, allowing cities to preserve part of their natural ecosystems.",
+      "However, maintaining parks requires long-term investment, and city planning should consider whether residents in different neighbourhoods can access these spaces easily.",
+      "A liveable city needs more than tall buildings and transport facilities. It also needs places where people can connect with nature, communicate and relax."
+    ]
+  },
+  {
+    "id": "sleep-and-learning",
+    "categoryId": "health",
+    "category": "Health & Wellbeing",
+    "icon": "🌿",
+    "categoryDescription": "Health, habits and practical knowledge for everyday life.",
+    "title": "Why Sleep Matters for Learning",
+    "level": "Intermediate",
+    "summary": "Explore how regular sleep supports memory, attention and daily wellbeing.",
+    "paragraphs": [
+      "很多人觉得睡眠只是让身体休息，但它也与记忆、注意力和学习能力有密切关系。",
+      "白天接触新的信息以后，大脑需要时间整理和巩固这些内容，因此熬夜学习不一定能带来更好的结果。",
+      "如果长期睡眠不足，人可能更容易疲劳，也比较难集中精神处理复杂的事情。",
+      "建立规律的作息、减少睡前使用电子设备，并让卧室保持安静，可以帮助我们改善睡眠习惯。",
+      "学习需要时间和坚持，而足够的休息也是学习过程的一部分。"
+    ],
+    "translation": [
+      "Many people think sleep only allows the body to rest, but it is also closely related to memory, attention and the ability to learn.",
+      "After encountering new information during the day, the brain needs time to organise and consolidate it. Staying up late to study does not necessarily lead to better results.",
+      "When someone regularly gets too little sleep, they may become tired more easily and find it harder to concentrate on complex tasks.",
+      "Keeping a regular schedule, reducing screen use before bedtime and making the bedroom quiet can help improve sleeping habits.",
+      "Learning takes time and persistence, and getting enough rest is also part of the learning process."
+    ]
   }
 ]
