@@ -45,6 +45,19 @@ def main():
         for row in reader:
             rows.append(row)
 
+    # Preserve the richer CC-CEDICT definitions already in vocab.json.
+    # The CSV remains the source for HSK, frequency and example metadata;
+    # its English gloss column can contain a single contextually wrong sense.
+    existing_by_hanzi = {}
+    if DST.exists():
+        with open(DST, encoding="utf-8") as f:
+            existing_vocab = json.load(f)
+        existing_by_hanzi = {
+            str(item.get("h", "")).strip(): item
+            for item in existing_vocab
+            if isinstance(item, dict) and str(item.get("h", "")).strip()
+        }
+
     # Parse frequency_rank
     freq_ranks = []
     for r in rows:
@@ -73,8 +86,9 @@ def main():
         hanzi = (r.get("hanzi_simplified") or "").strip()
         if not hanzi:
             continue
-        pinyin = (r.get("pinyin") or "").strip()
-        english = (r.get("english_meanings") or "").strip()
+        existing = existing_by_hanzi.get(hanzi, {})
+        pinyin = str(existing.get("p") or r.get("pinyin") or "").strip()
+        english = str(existing.get("e") or r.get("english_meanings") or "").strip()
         char_count = 0
         try:
             char_count = int(r.get("character_count", 0))
