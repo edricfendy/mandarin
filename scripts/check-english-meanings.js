@@ -42,7 +42,7 @@ assert.equal(missing.length, 0, "Every vocabulary entry must have a learner mean
 const overlong = vocabulary.filter((item) => item.learnerMeaning.length > 115);
 assert.equal(overlong.length, 0, "Learner meanings should remain concise");
 
-const embeddedHanzi = vocabulary.filter((item) => /[\\u3400-\\u9fff]/.test(item.learnerMeaning));
+const embeddedHanzi = vocabulary.filter((item) => /[\u3400-\u9fff]/.test(item.learnerMeaning));
 assert.equal(embeddedHanzi.length, 0, "English learner meanings should not contain Hanzi");
 
 console.log(`English meanings verified for ${vocabulary.length.toLocaleString()} vocabulary entries.`);
