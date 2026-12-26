@@ -53,7 +53,9 @@ function learnerPinyin(item) {
 }
 
 function dictionaryDetailsMarkup(item) {
-  const fullMeaning = String(item && item.e || "").trim();
+  const fullMeaning = window.MandarinEnglish
+    ? window.MandarinEnglish.dictionaryMeaning(item)
+    : String(item && item.e || "").trim();
   const mainMeaning = learnerMeaning(item);
   const readings = String(item && item.p || "").trim();
   if (!fullMeaning || (fullMeaning === mainMeaning && !readings.includes("/"))) return "";
@@ -2334,7 +2336,7 @@ function renderCueCards() {
   const modeNames = ["Meaning recall", "English → Chinese", "Sentence cloze"];
   const mode = (state.cueIndex + state.cueStyleOffset) % 3;
   const exampleZh = pair[0] || item.h;
-  const exampleEn = pair[1] || item.e;
+  const exampleEn = pair[1] || learnerMeaning(item);
   let front = "";
   let back = "";
 
