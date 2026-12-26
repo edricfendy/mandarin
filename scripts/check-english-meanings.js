@@ -46,7 +46,7 @@ assert.equal(overlong.length, 0, "Learner meanings should remain concise");
 const embeddedHanzi = vocabulary.filter((item) => /[\u3400-\u9fff]/.test(item.learnerMeaning));
 assert.equal(embeddedHanzi.length, 0, "English learner meanings should not contain Hanzi");
 
-const classifierLabels = vocabulary.filter((item) => /\\bCL\\s*:/i.test(item.learnerMeaning));
+const classifierLabels = vocabulary.filter((item) => /\bCL\s*:/i.test(item.learnerMeaning));
 assert.equal(classifierLabels.length, 0, "Learner meanings should not contain dictionary classifier labels");
 
 const classifierEntry = byHanzi.get("按键");
