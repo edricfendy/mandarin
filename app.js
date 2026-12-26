@@ -2164,7 +2164,7 @@ function downloadFilteredPdf() {
   const bodyRows = [];
   let currentLetter = "";
   rows.forEach(function (item) {
-    const pinyin = String(item.p || "").replace(/\\s+/g, "");
+    const pinyin = String(item.p || "").replace(/\s+/g, "");
     const normalizedPinyin = stripPinyinForSort(pinyin);
     const firstLetter = (normalizedPinyin.match(/[a-z]/i) || ["#"])[0].toUpperCase();
     if (firstLetter !== currentLetter) {
@@ -2232,7 +2232,7 @@ function downloadFilteredPdf() {
 function stripPinyinForSort(value) {
   return String(value || "")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/ü/g, "v")
     .toLowerCase();
 }
