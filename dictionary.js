@@ -50,7 +50,7 @@
       p:String(group&&group.p||"").trim(),
       t:unique(Array.isArray(group&&group.t)?group.t:[group&&group.t]),
       m:unique((Array.isArray(group&&group.m)?group.m:[]).flatMap(v=>String(v||"").split(/[;；]/).map(x=>x.trim()))),
-      cl:(Array.isArray(group&&group.cl)?group.cl:[]).map(v=>typeof v==="string"?{h:v,p:""}:v&&v.h?{h:String(v.h),p:String(v.p||"")}:null).filter(Boolean)
+      cl:(Array.isArray(group&&group.cl)?group.cl:[]).map(v=>typeof v==="string"?{h:v,p:"",note:""}:v&&v.h?{h:String(v.h),p:String(v.p||""),note:String(v.note||"")}:null).filter(Boolean)
     };
   }
   function parseFlatEntry(item) {
@@ -79,6 +79,16 @@
         "Verb: to press a key or button"
       ],
       cl:[{h:"个",p:"gè"}]
+    }],
+    "爱心": [{
+      p:"ài xīn",
+      t:["愛心"],
+      m:[
+        "Noun: compassion — a caring concern for others",
+        "Usage: describes charitable activities, e.g. 爱心义卖 (charity bazaar)",
+        "Symbol: a heart symbol (♥)"
+      ],
+      cl:[{h:"片",p:"piàn",note:"used in 一片爱心"}]
     }]
   };
   function groups(item) {
@@ -98,7 +108,7 @@
     const out=[],seen=new Set();
     groups(item).forEach(group=>group.cl.forEach(cl=>{
       const key=cl.h+"|"+(cl.p||"");
-      if(cl.h&&!seen.has(key)){seen.add(key);out.push(cl);}
+      if(cl.h&&!seen.has(key)){seen.add(key);out.push({h:cl.h,p:cl.p||"",note:cl.note||""});}
     }));
     return out;
   }
@@ -109,7 +119,7 @@
   }
   function text(item) {
     const meanings=unique(senses(item).map(s=>s.text+(s.tag?" ("+s.tag+")":"")));
-    const cls=unique(classifiers(item).map(c=>c.h+(c.p?" ("+c.p+")":"")));
+    const cls=unique(classifiers(item).map(c=>c.h+(c.p?" ("+c.p+")":"")+(c.note?" — "+c.note:"")));
     let result=meanings.join("; ");
     if(cls.length)result+=(result?". ":"")+"Classifier: "+cls.join(", ");
     return result||String(item&&item.e||"");
@@ -145,7 +155,7 @@
     let html='<div class="dict-meaning">'+visible.join("");
     if(hiddenCount&&!opts.all)html+='<details class="dict-more"><summary>+'+hiddenCount+' more meaning'+(hiddenCount===1?"":"s")+'</summary><div class="dict-more-list">'+hidden.join("")+'</div></details>';
     const cls=Array.from(classifierMap.values());
-    if(cls.length)html+='<div class="dict-classifiers"><strong>Classifier'+(cls.length>1?"s":"")+':</strong> '+cls.map(c=>'<span class="dict-classifier">'+escapeHtml(c.h)+(c.p?' <small>('+escapeHtml(c.p)+')</small>':"")+'</span>').join(", ")+'</div>';
+    if(cls.length)html+='<div class="dict-classifiers"><strong>Classifier'+(cls.length>1?"s":"")+':</strong> '+cls.map(c=>'<span class="dict-classifier">'+escapeHtml(c.h)+(c.p?' <small>('+escapeHtml(c.p)+')</small>':"")+(c.note?' <small>— '+escapeHtml(c.note)+'</small>':"")+'</span>').join(", ")+'</div>';
     return html+'</div>';
   }
   global.MandarinDictionary={render,text,primary,senseTexts,groups};
