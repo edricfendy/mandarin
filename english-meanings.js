@@ -41,7 +41,7 @@ window.MandarinEnglish = (function () {
     "想": ["xiǎng", "to think; to want; to miss"],
     "给": ["gěi", "to give; to; for"],
     "能": ["néng", "can; to be able to"],
-    "把": ["bǎ", "to hold; to take; object marker in the 把 construction"],
+    "把": ["bǎ", "to hold; to take; object marker used to introduce the object before the verb"],
     "看": ["kàn", "to see; to look at; to watch; to read"],
     "做": ["zuò", "to do; to make"],
     "被": ["bèi", "passive marker; by; quilt"],
