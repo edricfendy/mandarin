@@ -2471,7 +2471,7 @@ function downloadFilteredPdf() {
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>Mandarin Vocabulary List</title>' +
     '<style>' +
-      '@page{size:A4 landscape;margin:9mm 9mm 11mm}' +
+      '@page{size:A4 portrait;margin:9mm 9mm 11mm}' +
       '*{box-sizing:border-box}' +
       'html,body{width:100%;margin:0;padding:0;background:#fff;color:#202124;font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       'body{font-size:9.5pt;line-height:1.35}' +
@@ -2496,7 +2496,7 @@ function downloadFilteredPdf() {
       '.pdf-footer{margin-top:8px;padding-top:5px;border-top:.6pt solid #cbd0d5;color:#66707a;font-size:7pt;line-height:1.35;break-inside:avoid;page-break-inside:avoid}' +
       '@media screen{' +
         'body{padding:20px;background:#edf0f4}' +
-        '.pdf-page{max-width:1180px;margin:0 auto;padding:22px 24px;background:#fff;box-shadow:0 4px 20px rgba(20,30,45,.10)}' +
+        '.pdf-page{max-width:794px;margin:0 auto;padding:22px 24px;background:#fff;box-shadow:0 4px 20px rgba(20,30,45,.10)}' +
       '}' +
       '@media print{' +
         'html,body{width:auto;margin:0!important;padding:0!important;background:#fff!important}' +
