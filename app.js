@@ -1,4 +1,5 @@
 const DATA_URL = "data/vocab.json";
+const EXAMPLES_URL = "data/examples.json";
 const PAGE_SIZE = 100;
 
 const state = {
@@ -13,6 +14,7 @@ const state = {
   cueFlipped: false,
   cueStyleOffset: 0,
   exampleSeed: 0,
+  examples: {},
   sentenceWordMap: new Map(),
   sentenceWordsByFirst: new Map(),
   readings: [],
@@ -1113,16 +1115,14 @@ function buildFallbackExamplePair(item, seed) {
 function getVariedExamplePair(item, seed) {
   const hanzi = String(item.h || "").trim();
   const pair = [String(item.xz || "").trim(), String(item.xe || "").trim()];
-  const hanziCount = Array.from(pair[0]).filter(function (ch) { return /[\u3400-\u9fff]/.test(ch); }).length;
-  const longBank = LONG_EXAMPLE_OVERRIDES[hanzi];
-  const bank = CRITICAL_EXAMPLE_OVERRIDES[hanzi] || HIGH_FREQUENCY_EXAMPLE_OVERRIDES[hanzi] || REAL_LIFE_EXAMPLE_OVERRIDES[hanzi] || longBank || EXAMPLE_BANK[hanzi];
-  const weak = isWeakExample(item, pair);
-  if (Array.isArray(bank) && bank.length && (weak || hanziCount < 18 || state.exampleSeed > 0)) {
-    const idx = seededValue(hanzi + ":" + String(seed || 0), state.exampleSeed + 1) % bank.length;
-    return bank[idx];
-  }
-  if (weak) return buildFallbackExamplePair(item, seed);
-  return pair;
+  const bank = CRITICAL_EXAMPLE_OVERRIDES[hanzi] || HIGH_FREQUENCY_EXAMPLE_OVERRIDES[hanzi] || REAL_LIFE_EXAMPLE_OVERRIDES[hanzi] || LONG_EXAMPLE_OVERRIDES[hanzi] || EXAMPLE_BANK[hanzi] || [];
+  const real = Object.prototype.hasOwnProperty.call(state.examples, hanzi) ? state.examples[hanzi] : [];
+  const pool = bank.concat(real);
+  if (!isWeakExample(item, pair)) pool.push(pair);
+  if (!pool.length) return buildFallbackExamplePair(item, seed);
+  // Start with a hand-written sentence if there is one; each shuffle moves to the next.
+  const start = bank.length ? 0 : seededValue(hanzi, 31);
+  return pool[(start + state.exampleSeed) % pool.length];
 }
 
 function makeSentenceCloze(sentence, target) {
@@ -2605,12 +2605,22 @@ function wireEvents() {
   renderAiChat();
 }
 
+async function loadExamples() {
+  try {
+    const response = await fetch(EXAMPLES_URL);
+    if (response.ok) state.examples = await response.json();
+  } catch (error) {
+    console.warn("Could not load example sentences", error);
+  }
+}
+
 async function init() {
   try {
     wireEvents();
     const response = await fetch(DATA_URL);
     if (!response.ok) throw new Error(`Could not load ${DATA_URL}`);
     state.vocab = await response.json();
+    await loadExamples();
     if (window.MandarinEnglish) window.MandarinEnglish.prepare(state.vocab);
     prepareSentenceWordIndex();
     state.filtered = state.vocab;

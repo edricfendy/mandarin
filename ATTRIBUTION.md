@@ -10,3 +10,14 @@ The vocabulary fields `p` (pinyin), `pk` (searchable pinyin) and `e` (English me
 The adapted fields have been reorganised for the app: common lowercase lexical readings are prioritised, multiple pronunciations are retained and labelled separately, and definitions are grouped under the matching pronunciation. The original app's proficiency, HSK, frequency and example fields are not sourced from CC-CEDICT.
 
 The adapted dictionary fields are distributed under CC BY-SA 4.0. Credit belongs to MDBG, the CC-CEDICT editors and contributors, and the original CEDICT project created by Paul Andrew Denisowski.
+
+## Example sentences
+
+`data/examples.json` contains Chinese-English sentence pairs from the **Tatoeba Project** and its contributors.
+
+- Source: https://tatoeba.org/
+- Obtained through the npm package `tatoeba-sentence-pairs-in-mandarin-chinese-english`, version 0.20260520.0
+- License: Creative Commons Attribution 2.0 France (CC BY 2.0 FR)
+- License text: https://creativecommons.org/licenses/by/2.0/fr/
+
+Changes made: traditional characters were converted to simplified, sentences were filtered and grouped by vocabulary word (see `scripts/build-examples.py`).
