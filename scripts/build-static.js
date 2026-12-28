@@ -8,9 +8,11 @@ const entries = [
   ["index.html", "index.html"],
   ["style.css", "style.css"],
   ["learning-enhancements.css", "learning-enhancements.css"],
+  ["writing-test.css", "writing-test.css"],
   ["english-meanings.js", "english-meanings.js"],
   ["app.js", "app.js"],
   ["learn.js", "learn.js"],
+  ["writing-test.js", "writing-test.js"],
   ["data", "data"],
 ];
 
