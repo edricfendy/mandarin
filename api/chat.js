@@ -114,18 +114,21 @@ function buildInstructions(level, inputMode, topic) {
   ].join(" ");
 }
 
-function buildSentenceCheckInstructions(level) {
+function buildSentenceCheckInstructions(level, hskLevel) {
+  const targetLevel = hskLevel ? "HSK " + hskLevel : level;
   return [
     "You are a careful Mandarin Chinese writing assessor.",
-    "The learner's level is " + level + ".",
+    "The learner's target level is " + targetLevel + " (" + level + " difficulty).",
     "Evaluate the learner's sentence against the requested writing prompt and required connecting expression.",
-    "Check whether the Chinese is grammatical, meaningful, natural, correctly ordered, and uses the connecting expression correctly.",
+    "Judge grammar, word order, vocabulary, sentence completeness, meaning, naturalness and connector use at the selected HSK level.",
+    "Do not demand vocabulary or grammar that belongs to a higher HSK level. Accept simple, accurate sentences at beginner levels and expect more precise, developed expression at advanced levels.",
+    "For paired connectors, check that the required parts are used in the correct relationship. For single-word connectors, check that the word performs the requested linking function.",
     "Accept reasonable alternative wording and do not penalise minor typos that do not change meaning.",
     "Return only one valid JSON object with exactly these keys: score, correct, feedback, correction, pinyin, translation.",
     "score must be an integer from 0 to 10. Award points for grammar, natural word choice, correct connector use, sentence completeness and relevance to the prompt.",
-    "correct must be true only if the sentence is understandable, sufficiently grammatical, and uses the connector correctly.",
+    "correct must be true only if the sentence is understandable, sufficiently grammatical for the selected HSK level, relevant to the prompt, and uses the connector correctly.",
     "feedback must be concise English feedback. correction must be a corrected natural simplified-Chinese sentence, or an empty string if no correction is needed. pinyin must be tone-marked Hanyu Pinyin for correction. translation must be its concise English translation.",
-    "If the learner's sentence is too short, not Chinese, or does not use the required connector, explain that clearly and award a proportionate score.",
+    "If the learner's sentence is too short, not Chinese, irrelevant to the prompt, or does not use the required connector, explain that clearly and award a proportionate score.",
     "Do not include Markdown fences or any text outside the JSON object."
   ].join(" ");
 }
@@ -248,7 +251,11 @@ module.exports = async function handler(req, res) {
       role: "user",
       content: "Required connector: " + connector + "\nWriting prompt: " + prompt + "\nLearner sentence: " + sentence
     }];
-    instructions = buildSentenceCheckInstructions(level);
+    const requestedHskLevel = Number(body.hskLevel);
+    const hskLevel = Number.isInteger(requestedHskLevel) && requestedHskLevel >= 1 && requestedHskLevel <= 9
+      ? requestedHskLevel
+      : null;
+    instructions = buildSentenceCheckInstructions(level, hskLevel);
   } else {
     const inputMode = ["typed", "speech"].includes(body.inputMode) ? body.inputMode : "typed";
     const topic = ["surprise", "daily", "food", "work", "travel", "friends", "shopping", "culture"].includes(body.topic) ? body.topic : "surprise";
