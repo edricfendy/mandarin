@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="learning-enhancements.css" />
+  <link rel="stylesheet" href="writing-test.css" />
 </head>
 <body>
   <div id="app-loader" class="loader-overlay">
@@ -86,6 +87,7 @@
         <button class="tab-btn" data-tab="convo">Daily Reading</button>
         <button class="tab-btn" data-tab="ai">AI Tutor</button>
         <button class="tab-btn" data-tab="hsk">HSK Test</button>
+        <button class="tab-btn" data-tab="writing">Writing Test</button>
         <button class="tab-btn" data-tab="stroke">Stroke Order</button>
         <button class="tab-btn" data-tab="cue">Cue Cards</button>
       </nav>
@@ -287,6 +289,12 @@
         <div id="hsk-test-area"></div>
       </section>
 
+      <section id="panel-writing" class="tab-panel">
+        <h2 class="panel-title">Mandarin Writing Test</h2>
+        <p class="panel-desc">Choose an HSK level, use the assigned connecting word in your own sentence, and receive a score with corrections.</p>
+        <div id="writing-test-root"></div>
+      </section>
+
       <section id="panel-cue" class="tab-panel">
         <h2 class="panel-title">Cue Cards</h2>
         <p class="panel-desc">Front: Hanzi + pinyin + meaning. Back: usage sentence + pinyin + English.</p>
@@ -304,5 +312,6 @@
   <script src="english-meanings.js"></script>
   <script src="app.js"></script>
   <script src="learn.js"></script>
+  <script src="writing-test.js"></script>
 </body>
 </html>
