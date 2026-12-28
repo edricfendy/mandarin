@@ -163,6 +163,11 @@
     byId("writing-mark").addEventListener("click", markSentence);
     byId("writing-answer").addEventListener("input", function () {
       byId("writing-char-count").textContent = this.value.length + " / 800";
+      if (SESSION && SESSION.results[SESSION.index]) {
+        delete SESSION.results[SESSION.index];
+        byId("writing-feedback").innerHTML =
+          '<p class="writing-edit-notice">Your sentence has changed. Mark the revised version again before moving on.</p>';
+      }
     });
   }
 
