@@ -2622,6 +2622,8 @@ async function init() {
     state.vocab = await response.json();
     await loadExamples();
     if (window.MandarinEnglish) window.MandarinEnglish.prepare(state.vocab);
+    // Share the prepared vocabulary with the Writing Test Pinyin selector.
+    window.MandarinWritingVocabulary = state.vocab;
     prepareSentenceWordIndex();
     state.filtered = state.vocab;
     applyFilters();
