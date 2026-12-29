@@ -76,3 +76,20 @@
 @media(max-width:480px){.writing-hero{gap:12px;padding:18px}.writing-hero-symbol{flex-basis:52px;width:52px;height:52px;font-size:1.7rem}.writing-setup-card{grid-template-columns:1fr;padding:17px}.writing-start{grid-column:auto}.writing-session-header{align-items:flex-start}.writing-task-card{padding:18px}.writing-task-meta{font-size:.63rem}.writing-connector{padding:16px}.writing-summary-stats{gap:8px}.writing-summary-stats>div{min-width:0;flex:1;padding:12px}.writing-summary-actions{flex-direction:column}.writing-summary-actions .btn{width:100%}}
 
 .writing-edit-notice{padding:12px 14px;border-radius:10px;background:#f2f5fb;color:#5e6e91;font-size:.88rem;line-height:1.5}
+
+
+/* In-place Pinyin-to-Hanzi suggestions for learners without a Chinese keyboard. */
+.writing-pinyin-helper{display:flex;flex-direction:column;gap:10px;margin:-4px 0 16px}
+.writing-pinyin-helper>span{color:var(--text-secondary,#687184);font-size:.82rem;line-height:1.55}
+.writing-pinyin-candidates[hidden]{display:none!important}
+.writing-pinyin-candidates{padding:12px;border:1px solid var(--border-color,#e7eaf0);border-radius:14px;background:var(--card-bg,#fff)}
+.writing-pinyin-match-label{margin-bottom:10px;color:var(--text-secondary,#687184);font-size:.8rem}
+.writing-pinyin-match-label strong{color:var(--text-primary,#202637);font-weight:800}
+.writing-pinyin-candidate-list{display:flex;flex-wrap:wrap;gap:8px}
+.writing-pinyin-candidate{display:flex;align-items:center;gap:9px;min-width:112px;max-width:100%;padding:8px 11px;border:1px solid var(--border-color,#e7eaf0);border-radius:11px;background:var(--card-bg,#fff);color:var(--text-primary,#202637);text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.writing-pinyin-candidate:hover,.writing-pinyin-candidate:focus-visible{border-color:#8294c5;background:#f4f6fc;outline:none}
+.writing-pinyin-candidate>strong{font-family:"Noto Sans SC",sans-serif;font-size:1.35rem;line-height:1.2}
+.writing-pinyin-candidate>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.writing-pinyin-candidate small{color:#6878a5;font-size:.72rem}
+.writing-pinyin-candidate em{max-width:220px;overflow:hidden;color:var(--text-secondary,#687184);font-size:.68rem;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){.writing-pinyin-candidates{padding:10px}.writing-pinyin-candidate{flex:1 1 44%;min-width:0}.writing-pinyin-candidate em{max-width:140px}}
