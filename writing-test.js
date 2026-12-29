@@ -3,6 +3,8 @@
 
   var ROOT_ID = "writing-test-root";
   var SESSION = null;
+  var PINYIN_INDEX = null;
+  var ACTIVE_PINYIN_RANGE = null;
   var BANKS = {
     1: [
       { value: "和", pinyin: "hé", meaning: "and (joining people or things)", prompt: "Write one simple sentence about two people or things you like. Use 和 to join them." },
@@ -80,6 +82,130 @@
     return "advanced";
   }
 
+
+  function normalizePinyinKey(value) {
+    var normalized = String(value || "")
+      .toLowerCase()
+      .replace(/[üǖǘǚǜ]/g, "v")
+      .replace(/u:/g, "v");
+    if (typeof normalized.normalize === "function") {
+      normalized = normalized.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    return normalized.replace(/[1-5]/g, "").replace(/[^a-zv]/g, "");
+  }
+
+  function buildPinyinIndex() {
+    var vocabulary = window.MandarinWritingVocabulary;
+    if (!Array.isArray(vocabulary) || !vocabulary.length) return null;
+
+    var index = Object.create(null);
+    vocabulary.forEach(function (item) {
+      if (!item || !item.h) return;
+      var readings = [];
+      [item.pk, item.learnerPinyin, item.p].forEach(function (raw) {
+        String(raw || "").split(/\s*\/\s*/).forEach(function (reading) {
+          var key = normalizePinyinKey(reading);
+          if (key && readings.indexOf(key) === -1) readings.push(key);
+        });
+      });
+      if (!readings.length) return;
+
+      var candidate = {
+        hanzi: String(item.h),
+        pinyin: String(item.learnerPinyin || item.p || item.pk || ""),
+        meaning: String(item.learnerMeaning || item.e || "").replace(/\s+/g, " ").trim(),
+        frequency: Number(item.f) > 0 ? Number(item.f) : 100000000
+      };
+
+      readings.forEach(function (key) {
+        if (!index[key]) index[key] = [];
+        if (!index[key].some(function (existing) { return existing.hanzi === candidate.hanzi; })) {
+          index[key].push(candidate);
+        }
+      });
+    });
+
+    Object.keys(index).forEach(function (key) {
+      index[key].sort(function (a, b) {
+        return a.frequency - b.frequency || a.hanzi.localeCompare(b.hanzi);
+      });
+    });
+    return index;
+  }
+
+  function getPinyinIndex() {
+    if (!PINYIN_INDEX) PINYIN_INDEX = buildPinyinIndex();
+    return PINYIN_INDEX;
+  }
+
+  function renderPinyinCandidates() {
+    var textarea = byId("writing-answer");
+    var panel = byId("writing-pinyin-candidates");
+    if (!textarea || !panel) return;
+
+    var cursor = textarea.selectionStart;
+    var beforeCursor = textarea.value.slice(0, cursor);
+    var token = beforeCursor.match(/[A-Za-züÜvV:1-5]+$/);
+    if (!token) {
+      ACTIVE_PINYIN_RANGE = null;
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+
+    var key = normalizePinyinKey(token[0]);
+    if (key.length < 2) {
+      ACTIVE_PINYIN_RANGE = null;
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+
+    var index = getPinyinIndex();
+    var matches = index && index[key] ? index[key] : [];
+    if (!matches.length) {
+      ACTIVE_PINYIN_RANGE = null;
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+
+    ACTIVE_PINYIN_RANGE = {
+      start: cursor - token[0].length,
+      end: cursor
+    };
+
+    var visible = matches.slice(0, 12);
+    panel.innerHTML =
+      '<div class="writing-pinyin-match-label">Choose the intended Hanzi for <strong>' +
+        escapeHtml(token[0]) + '</strong></div>' +
+      '<div class="writing-pinyin-candidate-list">' +
+        visible.map(function (candidate) {
+          var meaning = candidate.meaning.length > 62
+            ? candidate.meaning.slice(0, 59) + "…"
+            : candidate.meaning;
+          return '<button type="button" class="writing-pinyin-candidate" data-writing-hanzi="' +
+            escapeHtml(candidate.hanzi) + '" title="' + escapeHtml(candidate.meaning) + '">' +
+            '<strong lang="zh-CN">' + escapeHtml(candidate.hanzi) + '</strong>' +
+            '<span><small>' + escapeHtml(candidate.pinyin) + '</small>' +
+            (meaning ? '<em>' + escapeHtml(meaning) + '</em>' : '') + '</span>' +
+          '</button>';
+        }).join("") +
+      '</div>';
+    panel.hidden = false;
+  }
+
+  function insertPinyinCandidate(hanzi) {
+    var textarea = byId("writing-answer");
+    var range = ACTIVE_PINYIN_RANGE;
+    if (!textarea || !range || !hanzi) return;
+
+    textarea.setRangeText(hanzi, range.start, range.end, "end");
+    ACTIVE_PINYIN_RANGE = null;
+    textarea.dispatchEvent(new Event("input", { bubbles: true }));
+    textarea.focus();
+  }
+
   function connectorDeck(level, count) {
     var source = BANKS[level] || BANKS[1];
     var deck = [];
@@ -152,7 +278,9 @@
           '<span class="writing-connector-meaning">' + escapeHtml(task.meaning) + '</span></div>' +
         '<p class="writing-prompt">' + escapeHtml(task.prompt) + '</p>' +
         '<label class="writing-answer-label" for="writing-answer">Write your sentence in Mandarin</label>' +
-        '<textarea id="writing-answer" class="writing-answer" rows="4" maxlength="800" placeholder="请用中文写一个完整的句子……" lang="zh-CN"></textarea>' +
+        '<textarea id="writing-answer" class="writing-answer" rows="4" maxlength="800" placeholder="Type Pinyin here, then choose a Hanzi suggestion…" lang="zh-CN"></textarea>' +
+        '<div class="writing-pinyin-helper"><span>Type Pinyin directly in the answer box (for example: wo, ni, xuexi). Choose a suggestion to replace it with Hanzi. For longer phrases, select one word at a time.</span>' +
+          '<div id="writing-pinyin-candidates" class="writing-pinyin-candidates" hidden aria-live="polite"></div></div>' +
         '<div class="writing-answer-footer"><span>' + escapeHtml(guidance) + '</span><span id="writing-char-count">0 / 800</span></div>' +
         '<div class="writing-submit-row"><button type="button" class="btn btn-primary" id="writing-mark">Mark my sentence</button></div>' +
         '<div id="writing-feedback" class="writing-feedback" aria-live="polite"></div>' +
@@ -168,6 +296,15 @@
         byId("writing-feedback").innerHTML =
           '<p class="writing-edit-notice">Your sentence has changed. Mark the revised version again before moving on.</p>';
       }
+      renderPinyinCandidates();
+    });
+    var candidatePanel = byId("writing-pinyin-candidates");
+    candidatePanel.addEventListener("mousedown", function (event) {
+      if (event.target.closest && event.target.closest(".writing-pinyin-candidate")) event.preventDefault();
+    });
+    candidatePanel.addEventListener("click", function (event) {
+      var candidate = event.target.closest ? event.target.closest(".writing-pinyin-candidate") : null;
+      if (candidate) insertPinyinCandidate(candidate.getAttribute("data-writing-hanzi"));
     });
   }
 
