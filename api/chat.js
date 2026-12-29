@@ -9,7 +9,7 @@ const PROVIDERS = {
   openrouter: {
     keyEnv: "OPENROUTER_API_KEY",
     modelEnv: "OPENROUTER_MODEL",
-    defaultModel: "openai/gpt-oss-20b:free",
+    defaultModel: "openai/gpt-oss-20b",
     url: "https://openrouter.ai/api/v1/chat/completions",
     mode: "chat",
   },
